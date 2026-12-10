@@ -140,6 +140,10 @@ header p{
     background:linear-gradient(90deg,#7c3aed,#c084fc)
 }
 
+.card-sky::before{
+    background:linear-gradient(90deg,#0369a1,#38bdf8)
+}
+
 /* BIỂU TƯỢNG HỌC LIỆU */
 
 .icon-box{
@@ -171,14 +175,14 @@ header p{
     color:#7c3aed
 }
 
-.icon-indigo svg{
-    display:block;
-    width:42px;
-    height:42px;
-    flex-shrink:0
+.icon-sky{
+    background:#e0f2fe;
+    color:#0369a1
 }
 
-.icon-violet svg{
+.icon-indigo svg,
+.icon-violet svg,
+.icon-sky svg{
     display:block;
     width:44px;
     height:44px;
@@ -239,6 +243,11 @@ header p{
     color:#6d28d9
 }
 
+.tag-sky{
+    background:#e0f2fe;
+    color:#075985
+}
+
 /* TIÊU ĐỀ VÀ NỘI DUNG */
 
 .card h3{
@@ -256,6 +265,7 @@ header p{
 .card-rose h3{color:#a52f59}
 .card-indigo h3{color:#4338ca}
 .card-violet h3{color:#6d28d9}
+.card-sky h3{color:#075985}
 
 .card p{
     margin:0 0 23px;
@@ -331,6 +341,12 @@ header p{
     border:1px solid #ddc5fc
 }
 
+.btn-sky{
+    color:#075985;
+    background:#eaf7ff;
+    border:1px solid #bae6fd
+}
+
 .btn-blue:hover{background:#e1f0fb}
 .btn-orange:hover{background:#ffecd5}
 .btn-green:hover{background:#def2ef}
@@ -354,6 +370,10 @@ header p{
 .btn-violet:hover{
     background:#ede0ff;
     box-shadow:0 4px 10px rgba(124,58,237,.12)
+}
+
+.btn-sky:hover{
+    background:#dbeffe
 }
 
 /* GHI CHÚ SỬ DỤNG */
@@ -456,7 +476,7 @@ footer{
     margin-top:2px
 }
 
-/* TƯƠNG THÍCH THIẾT BỊ */
+/* TƯƠNG THÍCH MÁY TÍNH BẢNG VÀ ĐIỆN THOẠI */
 
 @media(max-width:950px){
     .grid{
@@ -676,7 +696,7 @@ footer{
 
     </article>
 
-    <!-- HỌC LIỆU 7 -->
+    <!-- HỌC LIỆU 7: TOÁN 9 - BẢN MỚI -->
 
     <article class="card card-indigo">
 
@@ -724,13 +744,13 @@ footer{
         </p>
 
         <a class="btn btn-indigo"
-           href="Bai7Canbachai.Canthucbachai.html">
+           href="Toan9Bai7.Canbachaivacanthucbachai.html">
             Khám phá học liệu&nbsp; →
         </a>
 
     </article>
 
-    <!-- HỌC LIỆU 8: BÀI 9 -->
+    <!-- HỌC LIỆU 8: TOÁN 9 - BẢN MỚI -->
 
     <article class="card card-violet">
 
@@ -745,7 +765,7 @@ footer{
                  aria-hidden="true"
                  focusable="false">
 
-                <path d="M4 27 L10 24 L17 42 L25 10 H48"
+                <path d="M4 27 L10 24 L17 42 L25 10 H50"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.8"
@@ -785,7 +805,71 @@ footer{
         </p>
 
         <a class="btn btn-violet"
-           href="Bai9.Biendoivarutgonbieuthucchuacanthucbachai.html">
+           href="Toan9Bai9.Biendoivarutgonbieuthucchuacan.html">
+            Khám phá học liệu&nbsp; →
+        </a>
+
+    </article>
+
+    <!-- HỌC LIỆU 9: KHTN 8 - KHỐI LƯỢNG RIÊNG -->
+
+    <article class="card card-sky">
+
+        <div class="icon-box icon-sky"
+             role="img"
+             aria-label="Ba khối vật có thể tích khác nhau">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="44"
+                 height="44"
+                 viewBox="0 0 48 48"
+                 aria-hidden="true"
+                 focusable="false">
+
+                <rect x="5" y="26"
+                      width="10" height="13" rx="2"
+                      fill="#bae6fd"
+                      stroke="currentColor"
+                      stroke-width="1.5"/>
+
+                <rect x="19" y="17"
+                      width="10" height="22" rx="2"
+                      fill="#7dd3fc"
+                      stroke="currentColor"
+                      stroke-width="1.5"/>
+
+                <rect x="33" y="8"
+                      width="10" height="31" rx="2"
+                      fill="#38bdf8"
+                      stroke="currentColor"
+                      stroke-width="1.5"/>
+
+                <path d="M4 42 H44"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </div>
+
+        <span class="tag tag-sky">
+            KHTN 8 · Mô phỏng và luyện tập
+        </span>
+
+        <h3>Bài 13. Khối lượng riêng</h3>
+
+        <p>
+            Học liệu tương tác dành cho 2 tiết học,
+            mô phỏng thí nghiệm cân ba thỏi sắt có thể tích
+            khác nhau và ba thỏi sắt, nhôm, đồng có cùng thể tích.
+            Học sinh thu thập số liệu, khám phá công thức
+            khối lượng riêng, tra cứu bảng khối lượng riêng
+            và luyện tập, vận dụng qua các bài 13.1 – 13.10.
+        </p>
+
+        <a class="btn btn-sky"
+           href="Bai13.khoiluongrieng.html">
             Khám phá học liệu&nbsp; →
         </a>
 
