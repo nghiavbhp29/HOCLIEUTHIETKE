@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Liệu Số: Bài 13 - Khối Lượng Riêng (KHTN 8 - 2 Tiết)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            touch-action: pan-y;
+        }
+        #simulationCanvas {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+            background-color: #ffffff;
+            cursor: grab;
+            display: block;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 0.75rem;
+            touch-action: none;
+        }
+        #simulationCanvas:active {
+            cursor: grabbing;
+        }
+        .instruction-panel {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            border-left: 4px solid #0284c7;
+        }
+        .math-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            line-height: 1.08;
+            margin: 0 2px;
+        }
+        .math-frac span.num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 4px;
+        }
+        .math-frac span.den {
+            padding: 0 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start">
+
+    <!-- HEADER BÀI HỌC -->
+    <div class="max-w-5xl w-full bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden mb-6">
+        <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-sky-900 to-teal-800 px-5 sm:px-8 py-5 sm:py-6 text-white">
+            <!-- Họa tiết trang trí khoa học chìm nhẹ -->
+            <div class="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-sky-400/15 blur-2xl"></div>
+            <div class="pointer-events-none absolute -bottom-20 left-1/3 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+            <svg class="pointer-events-none absolute right-4 bottom-2 w-40 h-28 opacity-[0.07]" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="18" y="66" width="28" height="36" rx="4" stroke="white" stroke-width="3"/>
+                <rect x="64" y="42" width="28" height="60" rx="4" stroke="white" stroke-width="3"/>
+                <rect x="110" y="18" width="28" height="84" rx="4" stroke="white" stroke-width="3"/>
+                <line x1="8" y1="108" x2="152" y2="108" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <!-- Khối biểu tượng & tiêu đề bài học -->
+                <div class="flex items-start sm:items-center gap-4">
+                    <!-- Biểu tượng sư phạm minh họa 3 khối thể tích V, 2V, 3V -->
+                    <div class="hidden sm:flex w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-inner items-center justify-center shrink-0">
+                        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="6" y="27" width="9" height="12" rx="2" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <rect x="19.5" y="18" width="9" height="21" rx="2" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <rect x="33" y="9" width="9" height="30" rx="2" fill="#FBBF24" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <line x1="4" y1="42" x2="44" y2="42" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+                            <span class="bg-sky-400/20 text-sky-100 border border-sky-300/30 px-2.5 py-0.5 rounded-full">Khoa học tự nhiên 8</span>
+                            <span class="text-sky-200/90">Chương III. Khối lượng riêng và áp suất</span>
+                            <span class="bg-teal-400/20 text-teal-100 border border-teal-300/30 px-2 py-0.5 rounded-full">2 Tiết</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2 flex flex-wrap items-center gap-2.5 tracking-tight">
+                            <span class="bg-amber-400 text-slate-950 px-3 py-0.5 rounded-lg text-base sm:text-xl font-black shadow-sm">BÀI 13</span>
+                            <span class="text-white drop-shadow-sm">KHỐI LƯỢNG RIÊNG</span>
+                        </h1>
+                        <div class="mt-2.5 inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1 rounded-lg text-xs sm:text-sm text-sky-100">
+                            <span class="text-amber-300 font-bold">Kiến thức cốt lõi:</span>
+                            <span class="font-extrabold text-white"><i>D</i> = <span class="math-frac text-xs"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span></span>
+                            <span class="text-sky-200/80 hidden sm:inline">• Đơn vị: kg/m<sup>3</sup>, g/cm<sup>3</sup> (g/mL)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khối thông tin trường, người thiết kế & nút hồ sơ -->
+                <div class="flex flex-row md:flex-col items-center md:items-end justify-between gap-2.5 shrink-0 border-t border-white/15 pt-3 md:border-t-0 md:pt-0">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-xl text-left md:text-right shadow-sm">
+                        <p class="text-xs sm:text-sm font-extrabold text-amber-300 leading-snug">
+                            Học liệu Trường THCS Vinh Quang
+                        </p>
+                        <p class="text-xs font-semibold text-sky-100 mt-0.5">
+                            Thiết kế: Bùi Thị Nghĩa
+                        </p>
+                    </div>
+                    <button onclick="openInfoModal()" class="px-4 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shadow-md flex items-center gap-1.5" title="Xem hồ sơ học liệu & hướng dẫn khai thác">
+                        <span>ℹ️</span>
+                        <span>Hồ sơ &amp; Hướng dẫn</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mục tiêu & Tình huống mở đầu SGK (Trang 56) -->
+        <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-4 bg-slate-50/70">
+            <div class="lg:col-span-2 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-sm font-extrabold text-sky-800 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                    🎯 Mục tiêu bài học (Trang 56 SGK):
+                </h2>
+                <ul class="list-disc list-inside text-slate-700 text-sm space-y-1.5">
+                    <li>Nêu được định nghĩa khối lượng riêng, xác định được khối lượng riêng qua khối lượng và thể tích tương ứng:
+                        <strong>Khối lượng riêng = <span class="math-frac text-xs font-bold"><span class="num">Khối lượng</span><span class="den">Thể tích</span></span></strong>.
+                    </li>
+                    <li>Liệt kê được một số đơn vị đo khối lượng riêng thường dùng.</li>
+                </ul>
+            </div>
+            <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 shadow-sm flex flex-col justify-center">
+                <p class="text-xs font-extrabold text-amber-800 uppercase mb-1">💡 Câu hỏi khởi động (Trang 56 SGK):</p>
+                <p class="text-sm italic text-slate-800 leading-relaxed">
+                    “Trong đời sống, ta thường nói sắt nặng hơn nhôm. Nói như thế có đúng không? Làm thế nào để trả lời câu hỏi này?”
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- THANH ĐIỀU HƯỚNG TIẾN TRÌNH DẠY HỌC 2 TIẾT -->
+    <div class="max-w-5xl w-full flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-6">
+        <button id="btnTab1" onclick="switchMainTab(1)" class="px-4 sm:px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-blue-600 text-white shadow-md">
+            🧪 Tiết 1: Thí nghiệm 1 &amp; 2
+        </button>
+        <button id="btnTab2" onclick="switchMainTab(2)" class="px-4 sm:px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 shadow-sm">
+            📘 Tiết 2: Kiến thức &amp; Bảng tra cứu
+        </button>
+        <button id="btnTab3" onclick="switchMainTab(3)" class="px-4 sm:px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 shadow-sm">
+            📝 Luyện tập - Vận dụng (Bài 13.1 – 13.10)
+        </button>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PHẦN 1 (TIẾT 1): THỰC HÀNH THÍ NGHIỆM 1 & THÍ NGHIỆM 2                    -->
+    <!-- ========================================================================= -->
+    <div id="tab1View" class="max-w-5xl w-full flex flex-col items-center">
+
+        <!-- Bộ chọn Thí nghiệm 1 / Thí nghiệm 2 -->
+        <div class="w-full bg-white p-3 sm:p-4 rounded-xl shadow-sm border border-slate-200 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-slate-700 mr-1">Chọn thí nghiệm:</span>
+                <button id="btnExp1" onclick="setExperimentMode(1)" class="px-4 py-2 rounded-lg text-sm font-bold bg-sky-600 text-white shadow-sm transition">
+                    1️⃣ Thí nghiệm 1: Ba thỏi sắt (V, 2V, 3V)
+                </button>
+                <button id="btnExp2" onclick="setExperimentMode(2)" class="px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 transition">
+                    2️⃣ Thí nghiệm 2: Sắt, Nhôm, Đồng (Cùng V)
+                </button>
+            </div>
+
+            <!-- Điều khiển âm thanh & nhạc nền -->
+            <div class="flex items-center gap-2">
+                <button id="btnToggleSound" onclick="toggleAudio()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition flex items-center gap-1">
+                    🔊 Âm thanh
+                </button>
+                <button id="btnToggleMusic" onclick="toggleBackgroundMusic()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition flex items-center gap-1">
+                    🎵 Nhạc nền: Tắt
+                </button>
+            </div>
+        </div>
+
+        <!-- Bảng hướng dẫn tiến hành (Đổi động theo TN1 / TN2) -->
+        <div class="w-full instruction-panel p-4 md:p-5 rounded-xl mb-4 shadow-sm">
+            <h3 id="expInstructionTitle" class="text-lg font-bold text-sky-900 mb-1.5 flex items-center">
+                📋 Thí nghiệm 1 — Chuẩn bị &amp; Tiến hành (Trang 56 SGK):
+            </h3>
+            <ul id="expInstructionList" class="list-disc list-inside text-sky-900 space-y-1 text-sm sm:text-base">
+                <li><strong>Chuẩn bị:</strong> Ba thỏi sắt (đặc) có thể tích lần lượt là <i>V</i><sub>1</sub> = <i>V</i>, <i>V</i><sub>2</sub> = 2<i>V</i>, <i>V</i><sub>3</sub> = 3<i>V</i> (Hình 13.1); cân điện tử.</li>
+                <li><strong>Bước 1:</strong> Dùng cân điện tử để xác định khối lượng từng thỏi sắt tương ứng <i>m</i><sub>1</sub>, <i>m</i><sub>2</sub>, <i>m</i><sub>3</sub> (kéo thả từng thỏi lên đĩa cân hoặc bấm nút cân nhanh).</li>
+                <li><strong>Bước 2:</strong> Ghi số liệu, tính tỉ số khối lượng và thể tích tương ứng <span class="math-frac text-xs font-bold"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span> vào bảng theo mẫu <strong>Bảng 13.1</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- Thanh thao tác nhanh trên phòng thí nghiệm -->
+        <div class="w-full bg-white p-3 md:px-5 rounded-xl mb-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div id="quickActionButtons" class="flex flex-wrap items-center gap-2">
+                <!-- Nút thao tác được render tự động theo TN1 hoặc TN2 -->
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="flex items-center gap-1.5 text-sm text-slate-700">
+                    <label for="unitVolumeSelect" class="font-semibold">Giá trị thể tích <i>V</i>:</label>
+                    <select id="unitVolumeSelect" onchange="changeBaseVolume(this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-slate-50 font-bold text-sky-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <option value="10">10 cm³</option>
+                        <option value="20" selected>20 cm³</option>
+                        <option value="50">50 cm³</option>
+                    </select>
+                </div>
+                <button onclick="resetCurrentExperiment()" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+                    🔄 Đặt lại
+                </button>
+            </div>
+        </div>
+
+        <!-- CANVAS MÔ PHỎNG PHÒNG THÍ NGHIỆM -->
+        <div class="w-full relative flex justify-center">
+            <canvas id="simulationCanvas" width="900" height="450"></canvas>
+        </div>
+
+        <!-- BẢNG SỐ LIỆU TƯƠNG TÁC (BẢNG 13.1 HOẶC BẢNG 13.2) -->
+        <div class="w-full bg-white p-5 sm:p-6 rounded-xl mt-5 shadow-sm border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 id="tableTitle" class="text-base sm:text-lg font-bold text-slate-800">
+                    Bảng 13.1. Tỉ số giữa khối lượng và thể tích của ba thỏi sắt
+                </h3>
+                <span id="measureProgressBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                    Đã cân: 0 / 3 mẫu vật
+                </span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-slate-300 text-center text-sm md:text-base">
+                    <thead>
+                        <tr class="bg-[#e7e5e0] text-slate-800 font-bold">
+                            <th class="border border-slate-300 p-3 w-1/4">Đại lượng</th>
+                            <th id="th-col1" class="border border-slate-300 p-3 w-1/4">Thỏi 1</th>
+                            <th id="th-col2" class="border border-slate-300 p-3 w-1/4">Thỏi 2</th>
+                            <th id="th-col3" class="border border-slate-300 p-3 w-1/4">Thỏi 3</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-[#f8f7f4]">
+                        <tr>
+                            <td class="border border-slate-300 p-3 font-bold text-slate-800 bg-[#f1efe9]">Thể tích (cm<sup>3</sup>)</td>
+                            <td id="tbl-v1" class="border border-slate-300 p-3 font-semibold text-slate-700"></td>
+                            <td id="tbl-v2" class="border border-slate-300 p-3 font-semibold text-slate-700"></td>
+                            <td id="tbl-v3" class="border border-slate-300 p-3 font-semibold text-slate-700"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-3 font-bold text-slate-800 bg-[#f1efe9]">Khối lượng (g)</td>
+                            <td id="tbl-m1" class="border border-slate-300 p-3 font-semibold text-slate-500"></td>
+                            <td id="tbl-m2" class="border border-slate-300 p-3 font-semibold text-slate-500"></td>
+                            <td id="tbl-m3" class="border border-slate-300 p-3 font-semibold text-slate-500"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-3 font-bold text-slate-800 bg-[#f1efe9]">
+                                Tỉ số <span class="math-frac"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span> (g/cm<sup>3</sup>)
+                            </td>
+                            <td id="tbl-r1" class="border border-slate-300 p-3 font-semibold text-slate-500"></td>
+                            <td id="tbl-r2" class="border border-slate-300 p-3 font-semibold text-slate-500"></td>
+                            <td id="tbl-r3" class="border border-slate-300 p-3 font-semibold text-slate-500"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-xs text-slate-500 italic">* Kéo thả từng mẫu vật lên đĩa cân điện tử để tự động ghi số liệu vào bảng.</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="calculateAllRatios()" class="px-4 py-2 rounded-lg text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                        🧮 Tính tỉ số <i>m</i> / <i>V</i>
+                    </button>
+                    <button id="btnToggleDiscussion" onclick="toggleDiscussionBox()" class="px-4 py-2 rounded-lg text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition">
+                        💡 Xem gợi ý trả lời câu hỏi SGK
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hộp câu hỏi thảo luận SGK ngay dưới bảng -->
+            <div id="discussionBox" class="hidden mt-5 pt-4 border-t border-slate-200">
+                <div id="discussionContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PHẦN 2 (TIẾT 2): KIẾN THỨC TRỌNG TÂM & BẢNG TRA CỨU SGK (TRANG 57-58)     -->
+    <!-- ========================================================================= -->
+    <div id="tab2View" class="hidden max-w-5xl w-full space-y-6 mb-10">
+
+        <!-- Mục II: Khối lượng riêng, đơn vị khối lượng riêng (Trang 57 SGK) -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-xl font-extrabold text-orange-600 uppercase mb-4 border-b border-orange-100 pb-2">
+                II – Khối lượng riêng, đơn vị khối lượng riêng (Trang 57 SGK)
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <p class="text-slate-800 text-base leading-relaxed">
+                        • <strong>Khối lượng riêng của một chất</strong> cho ta biết khối lượng của một đơn vị thể tích chất đó.
+                    </p>
+
+                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-center">
+                        <p class="text-base sm:text-lg font-bold text-slate-800 mb-1">
+                            Khối lượng riêng = <span class="math-frac text-base"><span class="num">khối lượng</span><span class="den">thể tích</span></span>
+                        </p>
+                        <p class="text-2xl font-extrabold text-sky-800 mt-1">
+                            <i>D</i> = <span class="math-frac"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span>
+                        </p>
+                    </div>
+
+                    <!-- Bảng đơn vị đo trang 57 -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse border border-orange-300 text-center text-sm">
+                            <tbody>
+                                <tr>
+                                    <td class="border border-orange-300 bg-orange-100 font-bold text-slate-800 p-2.5 w-2/5">Đơn vị khối lượng</td>
+                                    <td class="border border-orange-300 bg-orange-50 font-semibold p-2.5 w-[30%]">kg</td>
+                                    <td class="border border-orange-300 bg-orange-50 font-semibold p-2.5 w-[30%]">g</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-orange-300 bg-orange-100 font-bold text-slate-800 p-2.5">Đơn vị thể tích</td>
+                                    <td class="border border-orange-300 bg-orange-50 font-semibold p-2.5">m<sup>3</sup></td>
+                                    <td class="border border-orange-300 bg-orange-50 font-semibold p-2.5">cm<sup>3</sup> (hoặc mL)</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-orange-300 bg-orange-200 font-bold text-slate-900 p-2.5">Đơn vị khối lượng riêng</td>
+                                    <td class="border border-orange-300 bg-orange-100 font-extrabold text-orange-900 p-2.5">kg/m<sup>3</sup></td>
+                                    <td class="border border-orange-300 bg-orange-100 font-extrabold text-orange-900 p-2.5">g/cm<sup>3</sup> (hoặc g/mL)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bg-slate-100 p-3.5 rounded-xl font-bold text-slate-800 text-sm sm:text-base flex flex-wrap justify-around gap-2">
+                        <span>1 kg/m<sup>3</sup> = 0,001 g/cm<sup>3</sup></span>
+                        <span>1 g/cm<sup>3</sup> = 1 g/mL = 1 000 kg/m<sup>3</sup></span>
+                    </div>
+
+                    <p class="text-slate-700 text-sm italic">
+                        Khi biết khối lượng riêng của một vật liệu đơn chất, ta có thể biết vật đó được cấu tạo bằng chất gì bằng cách đối chiếu với bảng khối lượng riêng của các chất.
+                    </p>
+                </div>
+
+                <!-- Minh họa Hình 13.3 SGK: Khối lượng của 1 cm³ nhôm, đồng và sắt -->
+                <div class="lg:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center">
+                    <div class="grid grid-cols-3 gap-4 w-full text-center my-2">
+                        <!-- Khối Nhôm 1 cm³ -->
+                        <div class="flex flex-col items-center">
+                            <span class="font-extrabold text-slate-800 text-sm mb-2">2,7 g</span>
+                            <div class="w-16 h-16 rounded-lg shadow-md border border-slate-400 flex items-center justify-center text-xs font-bold text-slate-700" style="background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 55%, #94a3b8 100%);">
+                                1 cm<sup>3</sup>
+                            </div>
+                            <span class="font-bold text-slate-800 text-sm mt-2">Nhôm</span>
+                        </div>
+                        <!-- Khối Đồng 1 cm³ -->
+                        <div class="flex flex-col items-center">
+                            <span class="font-extrabold text-amber-900 text-sm mb-2">8,96 g</span>
+                            <div class="w-16 h-16 rounded-lg shadow-md border border-amber-700 flex items-center justify-center text-xs font-bold text-amber-950" style="background: linear-gradient(135deg, #fef08a 0%, #d97706 55%, #92400e 100%);">
+                                1 cm<sup>3</sup>
+                            </div>
+                            <span class="font-bold text-slate-800 text-sm mt-2">Đồng</span>
+                        </div>
+                        <!-- Khối Sắt 1 cm³ -->
+                        <div class="flex flex-col items-center">
+                            <span class="font-extrabold text-slate-800 text-sm mb-2">7,8 g</span>
+                            <div class="w-16 h-16 rounded-lg shadow-md border border-slate-500 flex items-center justify-center text-xs font-bold text-slate-900" style="background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 55%, #475569 100%);">
+                                1 cm<sup>3</sup>
+                            </div>
+                            <span class="font-bold text-slate-800 text-sm mt-2">Sắt</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2">
+                        <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">Hình 13.3</span>
+                        <span class="text-xs sm:text-sm font-semibold text-slate-700">Khối lượng của 1 cm<sup>3</sup> nhôm, đồng và sắt</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bảng 13.3: Khối lượng riêng của một số chất ở nhiệt độ phòng (Trang 58 SGK) -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-800 mb-3">
+                Bảng 13.3. Khối lượng riêng của một số chất ở nhiệt độ phòng (Trang 58 SGK)
+            </h3>
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-orange-300 text-sm sm:text-base">
+                    <thead>
+                        <tr class="bg-orange-200 text-slate-900 font-bold">
+                            <th class="border border-orange-300 p-2.5 text-left">Chất rắn</th>
+                            <th class="border border-orange-300 p-2.5 text-left">Khối lượng riêng (kg/m<sup>3</sup>)</th>
+                            <th class="border border-orange-300 p-2.5 text-left">Chất lỏng</th>
+                            <th class="border border-orange-300 p-2.5 text-left">Khối lượng riêng (kg/m<sup>3</sup>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-orange-50/60">
+                            <td class="border border-orange-300 p-2.5 font-semibold">Chì</td>
+                            <td class="border border-orange-300 p-2.5">11 300</td>
+                            <td class="border border-orange-300 p-2.5 font-semibold">Thuỷ ngân</td>
+                            <td class="border border-orange-300 p-2.5">13 600</td>
+                        </tr>
+                        <tr class="bg-white">
+                            <td class="border border-orange-300 p-2.5 font-semibold">Sắt</td>
+                            <td class="border border-orange-300 p-2.5">7 800</td>
+                            <td class="border border-orange-300 p-2.5 font-semibold">Nước</td>
+                            <td class="border border-orange-300 p-2.5">1 000</td>
+                        </tr>
+                        <tr class="bg-orange-50/60">
+                            <td class="border border-orange-300 p-2.5 font-semibold">Nhôm</td>
+                            <td class="border border-orange-300 p-2.5">2 700</td>
+                            <td class="border border-orange-300 p-2.5 font-semibold">Xăng</td>
+                            <td class="border border-orange-300 p-2.5">700</td>
+                        </tr>
+                        <tr class="bg-white">
+                            <td class="border border-orange-300 p-2.5 font-semibold">Đá</td>
+                            <td class="border border-orange-300 p-2.5">Khoảng 2 600</td>
+                            <td class="border border-orange-300 p-2.5 font-semibold">Dầu hoả</td>
+                            <td class="border border-orange-300 p-2.5">Khoảng 800</td>
+                        </tr>
+                        <tr class="bg-orange-50/60">
+                            <td class="border border-orange-300 p-2.5 font-semibold">Gạo</td>
+                            <td class="border border-orange-300 p-2.5">Khoảng 1 200</td>
+                            <td class="border border-orange-300 p-2.5 font-semibold">Dầu ăn</td>
+                            <td class="border border-orange-300 p-2.5">Khoảng 800</td>
+                        </tr>
+                        <tr class="bg-white">
+                            <td class="border border-orange-300 p-2.5 font-semibold">Gỗ tốt</td>
+                            <td class="border border-orange-300 p-2.5">Khoảng 800</td>
+                            <td class="border border-orange-300 p-2.5 font-semibold">Rượu, cồn</td>
+                            <td class="border border-orange-300 p-2.5">Khoảng 790</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Câu hỏi hoạt động Trang 58 SGK -->
+            <div class="mt-5 bg-[#f3f1ec] border border-slate-300 rounded-xl p-4 sm:p-5">
+                <p class="font-bold text-slate-800 mb-2">❓ Câu hỏi thảo luận (Trang 58 SGK):</p>
+                <ol class="list-decimal list-inside text-slate-800 space-y-1.5 text-sm sm:text-base mb-3">
+                    <li>Dựa vào đại lượng nào, người ta nói sắt nặng hơn nhôm?</li>
+                    <li>Một khối gang hình hộp chữ nhật có chiều dài các cạnh tương ứng là 2 cm, 3 cm, 5 cm và có khối lượng 210 g. Hãy tính khối lượng riêng của gang.</li>
+                </ol>
+                <button onclick="document.getElementById('sgk58Answer').classList.toggle('hidden')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white transition">
+                    👁️ Xem lời giải chuẩn SGK
+                </button>
+                <div id="sgk58Answer" class="hidden mt-3 bg-white p-4 rounded-lg border border-sky-200 text-sm space-y-2 text-slate-700">
+                    <p><strong>1.</strong> Người ta dựa vào đại lượng <strong>khối lượng riêng</strong> (<i>D</i><sub>sắt</sub> = 7 800 kg/m<sup>3</sup> &gt; <i>D</i><sub>nhôm</sub> = 2 700 kg/m<sup>3</sup>), nghĩa là xét trên cùng một đơn vị thể tích thì sắt có khối lượng lớn hơn nhôm.</p>
+                    <p><strong>2.</strong> Thể tích khối gang: <i>V</i> = 2 &middot; 3 &middot; 5 = 30 cm<sup>3</sup>.<br>
+                    Khối lượng riêng của gang: <i>D</i> = <span class="math-frac text-xs font-bold"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span> = <span class="math-frac text-xs font-bold"><span class="num">210</span><span class="den">30</span></span> = <strong>7 g/cm<sup>3</sup></strong> (hay <strong>7 000 kg/m<sup>3</sup></strong>).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phần mở rộng: Trọng lượng riêng & Ghi nhớ EM ĐÃ HỌC (Trang 58 SGK) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Mở rộng Trọng lượng riêng -->
+            <div class="bg-[#e3f2f8] border border-sky-200 rounded-2xl p-5 shadow-sm">
+                <h4 class="font-extrabold text-sky-900 text-base mb-2 flex items-center gap-2">
+                    🔭 Mở rộng: Trọng lượng riêng (Trang 58 SGK)
+                </h4>
+                <p class="text-sm text-slate-800 leading-relaxed mb-2">
+                    Ngoài đại lượng khối lượng riêng của một chất, người ta còn sử dụng đại lượng khác là <strong>trọng lượng riêng</strong>.<br>
+                    Trọng lượng của một mét khối một chất gọi là trọng lượng riêng <i>d</i> của chất đó.
+                </p>
+                <div class="bg-white/80 rounded-xl p-3 text-center my-2">
+                    <span class="text-lg font-extrabold text-sky-900"><i>d</i> = <span class="math-frac text-base"><span class="num"><i>P</i></span><span class="den"><i>V</i></span></span></span>
+                </div>
+                <ul class="text-xs sm:text-sm text-slate-700 space-y-1">
+                    <li>– <i>P</i> là trọng lượng (N);</li>
+                    <li>– <i>V</i> là thể tích (m<sup>3</sup>);</li>
+                    <li>– Đơn vị của trọng lượng riêng là <strong>N/m<sup>3</sup></strong>.</li>
+                </ul>
+            </div>
+
+            <!-- EM ĐÃ HỌC & EM CÓ THỂ -->
+            <div class="space-y-4">
+                <div class="bg-[#d9edf7] border border-sky-300 rounded-2xl p-5 shadow-sm">
+                    <div class="flex justify-center mb-3">
+                        <span class="bg-[#4b8db1] text-white font-extrabold px-6 py-1 rounded-full text-sm uppercase tracking-wider">Em đã học</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-800">
+                        <li>▪ Khối lượng riêng của một chất được xác định bằng khối lượng của một đơn vị thể tích chất đó:
+                            <strong class="block text-center text-base text-sky-950 my-1"><i>D</i> = <span class="math-frac text-sm"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span></strong>
+                        </li>
+                        <li>▪ Đơn vị thường dùng đo khối lượng riêng là <strong>kg/m<sup>3</sup></strong> hoặc <strong>g/cm<sup>3</sup></strong> hay <strong>g/mL</strong>:<br>
+                            <span class="font-semibold text-sky-950">1 kg/m<sup>3</sup> = 0,001 g/cm<sup>3</sup>; &nbsp; 1 g/cm<sup>3</sup> = 1 g/mL</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#f4d9e6] border border-pink-300 rounded-2xl p-4 shadow-sm">
+                    <div class="flex justify-center mb-2">
+                        <span class="bg-[#8e3b63] text-white font-extrabold px-5 py-0.5 rounded-full text-xs uppercase tracking-wider">Em có thể</span>
+                    </div>
+                    <p class="text-sm text-slate-800 text-center">
+                        Tính được khối lượng của vật khi biết khối lượng riêng và thể tích. Ví dụ, tính khối lượng nước trong một bể hình hộp chữ nhật,...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PHẦN 3: LUYỆN TẬP - VẬN DỤNG (BÀI 13.1 ĐẾN 13.10 TRONG SBT)              -->
+    <!-- ========================================================================= -->
+    <div id="tab3View" class="hidden max-w-5xl w-full bg-white p-5 sm:p-8 rounded-2xl mb-12 shadow-sm border border-slate-200">
+        <div class="border-b border-slate-200 pb-4 mb-6 flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <h2 class="text-2xl font-extrabold text-sky-900">Bài Tập Luyện Tập &amp; Vận Dụng — Bài 13. Khối Lượng Riêng</h2>
+                <p class="text-sm text-slate-600 mt-1">Hệ thống đầy đủ 10 bài tập (13.1 – 13.10) theo đúng sách bài tập đã cung cấp.</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">10 Bài tập tương tác</span>
+        </div>
+
+        <div class="space-y-6">
+
+            <!-- BÀI 13.1 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                    <span class="text-sky-700 font-extrabold">13.1.</span> Đổi các giá trị của khối lượng riêng dưới đây ra đơn vị <strong>g/cm<sup>3</sup></strong>:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-sm">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>a) 11 300 kg/m<sup>3</sup> =</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_1a" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>g/cm<sup>3</sup></span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>b) 2 600 kg/m<sup>3</sup> =</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_1b" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>g/cm<sup>3</sup></span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>c) 1 200 kg/m<sup>3</sup> =</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_1c" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>g/cm<sup>3</sup></span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>d) 800 kg/m<sup>3</sup> =</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_1d" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>g/cm<sup>3</sup></span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="checkMultiInputs('fb13_1', [
+                    {id:'ex13_1a', ans:11.3}, {id:'ex13_1b', ans:2.6}, {id:'ex13_1c', ans:1.2}, {id:'ex13_1d', ans:0.8}
+                ], 'Quy tắc: 1 kg/m³ = 0,001 g/cm³ (chia cho 1 000). Đáp án: a) 11,3 g/cm³; b) 2,6 g/cm³; c) 1,2 g/cm³; d) 0,8 g/cm³.')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg text-sm transition">
+                    Kiểm tra &amp; Xem giải
+                </button>
+                <div id="fb13_1" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+            <!-- BÀI 13.2 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                    <span class="text-sky-700 font-extrabold">13.2.</span> Đổi các giá trị của khối lượng riêng dưới đây ra đơn vị <strong>kg/m<sup>3</sup></strong>:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-sm">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>a) 13,6 g/cm<sup>3</sup> =</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_2a" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>kg/m<sup>3</sup></span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>b) 1,0 g/cm<sup>3</sup> =</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_2b" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>kg/m<sup>3</sup></span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>c) 0,79 g/cm<sup>3</sup> =</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_2c" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>kg/m<sup>3</sup></span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>d) 0,5 g/cm<sup>3</sup> =</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_2d" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>kg/m<sup>3</sup></span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="checkMultiInputs('fb13_2', [
+                    {id:'ex13_2a', ans:13600}, {id:'ex13_2b', ans:1000}, {id:'ex13_2c', ans:790}, {id:'ex13_2d', ans:500}
+                ], 'Quy tắc: 1 g/cm³ = 1 000 kg/m³ (nhân với 1 000). Đáp án: a) 13 600 kg/m³; b) 1 000 kg/m³; c) 790 kg/m³; d) 500 kg/m³.')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg text-sm transition">
+                    Kiểm tra &amp; Xem giải
+                </button>
+                <div id="fb13_2" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+            <!-- BÀI 13.3 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                    <span class="text-sky-700 font-extrabold">13.3.</span> Bảng dưới đây liệt kê khối lượng riêng của 7 vật liệu:
+                </p>
+                <div class="overflow-x-auto max-w-md mx-auto mb-4">
+                    <table class="w-full border-collapse border border-slate-400 text-center text-sm bg-white">
+                        <thead>
+                            <tr class="bg-sky-200 font-bold text-slate-900">
+                                <th class="border border-slate-400 p-2">Vật liệu</th>
+                                <th class="border border-slate-400 p-2">Khối lượng riêng (g/cm<sup>3</sup>)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="border border-slate-400 p-1.5">Nylon</td><td class="border border-slate-400 p-1.5">1,2</td></tr>
+                            <tr><td class="border border-slate-400 p-1.5">Đá hoa cương</td><td class="border border-slate-400 p-1.5">2,6</td></tr>
+                            <tr><td class="border border-slate-400 p-1.5">Gỗ tốt</td><td class="border border-slate-400 p-1.5">0,8</td></tr>
+                            <tr><td class="border border-slate-400 p-1.5">Đồng</td><td class="border border-slate-400 p-1.5">8,9</td></tr>
+                            <tr><td class="border border-slate-400 p-1.5">Chì</td><td class="border border-slate-400 p-1.5">11,3</td></tr>
+                            <tr><td class="border border-slate-400 p-1.5">Vàng</td><td class="border border-slate-400 p-1.5">19,3</td></tr>
+                            <tr><td class="border border-slate-400 p-1.5">Bạc</td><td class="border border-slate-400 p-1.5">10,5</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-sm font-semibold text-slate-800 mb-2">Dựa vào bảng số liệu trên, hãy:</p>
+                <p class="text-sm text-slate-700 mb-1">a) Sắp xếp lại các vật liệu trên theo thứ tự khối lượng riêng từ nhỏ đến lớn.</p>
+                <p class="text-sm text-slate-700 mb-3">b) Tính khối lượng 2 m<sup>3</sup> (đặc) của đồng và chì.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-sm">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>Khối lượng 2 m<sup>3</sup> đồng:</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_3_cu" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>kg</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>Khối lượng 2 m<sup>3</sup> chì:</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_3_pb" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>kg</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="checkMultiInputs('fb13_3', [
+                    {id:'ex13_3_cu', ans:17800}, {id:'ex13_3_pb', ans:22600}
+                ], 'a) Thứ tự từ nhỏ đến lớn: Gỗ tốt (0,8) &lt; Nylon (1,2) &lt; Đá hoa cương (2,6) &lt; Đồng (8,9) &lt; Bạc (10,5) &lt; Chì (11,3) &lt; Vàng (19,3).<br>b) Đổi: D<sub>đồng</sub> = 8 900 kg/m³, D<sub>chì</sub> = 11 300 kg/m³. Khối lượng 2 m³ đồng: m = 8 900 × 2 = <strong>17 800 kg</strong>; Khối lượng 2 m³ chì: m = 11 300 × 2 = <strong>22 600 kg</strong>.')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg text-sm transition">
+                    Kiểm tra &amp; Xem lời giải đầy đủ
+                </button>
+                <div id="fb13_3" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+            <!-- BÀI 13.4 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200" id="q13_4" data-answer="0,8 g/cm3">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                    <span class="text-sky-700 font-extrabold">13.4.</span> Một khối hình hộp chữ nhật có kích thước 3 cm &times; 4 cm &times; 5 cm, khối lượng 48 g. Khối lượng riêng của vật liệu làm khối hình hộp là:
+                </p>
+                <div class="quiz-options grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 text-sm">
+                    <label class="flex items-center p-3 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-sky-50">
+                        <input type="radio" name="q13_4" value="0,48 g/cm3" class="w-4 h-4 text-sky-600 mr-2.5"> <span><strong class="opt-letter">A.</strong> 0,48 g/cm<sup>3</sup></span>
+                    </label>
+                    <label class="flex items-center p-3 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-sky-50">
+                        <input type="radio" name="q13_4" value="0,8 g/cm3" class="w-4 h-4 text-sky-600 mr-2.5"> <span><strong class="opt-letter">B.</strong> 0,8 g/cm<sup>3</sup></span>
+                    </label>
+                    <label class="flex items-center p-3 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-sky-50">
+                        <input type="radio" name="q13_4" value="0,6 g/cm3" class="w-4 h-4 text-sky-600 mr-2.5"> <span><strong class="opt-letter">C.</strong> 0,6 g/cm<sup>3</sup></span>
+                    </label>
+                    <label class="flex items-center p-3 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-sky-50">
+                        <input type="radio" name="q13_4" value="2,88 g/cm3" class="w-4 h-4 text-sky-600 mr-2.5"> <span><strong class="opt-letter">D.</strong> 2,88 g/cm<sup>3</sup></span>
+                    </label>
+                </div>
+                <button onclick="checkQuizQuestion('q13_4', 'Thể tích khối hình hộp: V = 3 × 4 × 5 = 60 cm³. Khối lượng riêng: D = m / V = 48 / 60 = 0,8 g/cm³.')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg text-sm transition">
+                    Xác nhận
+                </button>
+                <div class="feedback hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+            <!-- BÀI 13.5 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200" id="q13_5" data-answer="1 290 kg">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                    <span class="text-sky-700 font-extrabold">13.5.</span> Một khối đá có thể tích 0,5 m<sup>3</sup> và khối lượng riêng là 2 580 kg/m<sup>3</sup>. Khối lượng của khối đá là:
+                </p>
+                <div class="quiz-options grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 text-sm">
+                    <label class="flex items-center p-3 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-sky-50">
+                        <input type="radio" name="q13_5" value="5 160 kg" class="w-4 h-4 text-sky-600 mr-2.5"> <span><strong class="opt-letter">A.</strong> 5 160 kg</span>
+                    </label>
+                    <label class="flex items-center p-3 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-sky-50">
+                        <input type="radio" name="q13_5" value="1 938 kg" class="w-4 h-4 text-sky-600 mr-2.5"> <span><strong class="opt-letter">B.</strong> 1 938 kg</span>
+                    </label>
+                    <label class="flex items-center p-3 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-sky-50">
+                        <input type="radio" name="q13_5" value="1 290 kg" class="w-4 h-4 text-sky-600 mr-2.5"> <span><strong class="opt-letter">C.</strong> 1 290 kg</span>
+                    </label>
+                    <label class="flex items-center p-3 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-sky-50">
+                        <input type="radio" name="q13_5" value="0,1938 kg" class="w-4 h-4 text-sky-600 mr-2.5"> <span><strong class="opt-letter">D.</strong> 0,1938 kg</span>
+                    </label>
+                </div>
+                <button onclick="checkQuizQuestion('q13_5', 'Khối lượng của khối đá: m = D × V = 2 580 × 0,5 = 1 290 kg.')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg text-sm transition">
+                    Xác nhận
+                </button>
+                <div class="feedback hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+            <!-- BÀI 13.6 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                    <span class="text-sky-700 font-extrabold">13.6.</span> Một cái dầm sắt có thể tích là 60 dm<sup>3</sup>, biết khối lượng riêng của sắt là 7,8 g/cm<sup>3</sup>. Tính khối lượng của dầm sắt này.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 mb-3 text-sm">
+                    <span class="font-semibold">Đáp số (kg):</span>
+                    <input id="ex13_6" type="text" placeholder="Nhập kết quả..." class="w-36 border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-sky-800 bg-white">
+                    <span>kg</span>
+                    <button onclick="checkMultiInputs('fb13_6', [{id:'ex13_6', ans:468}], 'Đổi đơn vị: V = 60 dm³ = 0,06 m³; D = 7,8 g/cm³ = 7 800 kg/m³.<br>Khối lượng của dầm sắt: m = D × V = 7 800 × 0,06 = <strong>468 kg</strong>.')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg transition">
+                        Kiểm tra &amp; Xem giải
+                    </button>
+                </div>
+                <div id="fb13_6" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+            <!-- BÀI 13.7 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                    <span class="text-sky-700 font-extrabold">13.7.</span> Một bể nước có kích thước bên trong là 80 cm &times; 20 cm &times; 25 cm. Cho biết khối lượng riêng của nước là 1,0 g/cm<sup>3</sup>. Tính khối lượng nước trong bể khi bể chứa đầy nước.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 mb-3 text-sm">
+                    <span class="font-semibold">Đáp số (kg):</span>
+                    <input id="ex13_7" type="text" placeholder="Nhập kết quả..." class="w-36 border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-sky-800 bg-white">
+                    <span>kg</span>
+                    <button onclick="checkMultiInputs('fb13_7', [{id:'ex13_7', ans:40}], 'Thể tích lòng bể nước: V = 80 × 20 × 25 = 40 000 cm³.<br>Khối lượng nước trong bể: m = D × V = 1,0 × 40 000 = 40 000 g = <strong>40 kg</strong>.')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg transition">
+                        Kiểm tra &amp; Xem giải
+                    </button>
+                </div>
+                <div id="fb13_7" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+            <!-- BÀI 13.8 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                    <span class="text-sky-700 font-extrabold">13.8.</span> Một đồng xu có khối lượng 0,9 g, được làm từ hợp kim có khối lượng riêng là 5,6 g/cm<sup>3</sup>. Tính thể tích của đồng xu.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 mb-3 text-sm">
+                    <span class="font-semibold">Đáp số (cm<sup>3</sup>):</span>
+                    <input id="ex13_8" type="text" placeholder="Nhập kết quả..." class="w-36 border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-sky-800 bg-white">
+                    <span>cm<sup>3</sup></span>
+                    <button onclick="checkMultiInputs('fb13_8', [{id:'ex13_8', ans:0.16}], 'Thể tích của đồng xu: V = m / D = 0,9 / 5,6 ≈ <strong>0,16 cm³</strong>.')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg transition">
+                        Kiểm tra &amp; Xem giải
+                    </button>
+                </div>
+                <div id="fb13_8" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+            <!-- BÀI 13.9 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-2">
+                    <span class="text-sky-700 font-extrabold">13.9.</span> Một vỏ chai có khối lượng 100 g, có thể chứa được 500 cm<sup>3</sup> chất lỏng khi đầy. Chai chứa đầy dầu ăn có khối lượng riêng 880 kg/m<sup>3</sup>.
+                </p>
+                <p class="text-sm text-slate-700 mb-1">a) Tính khối lượng của dầu chứa trong bình.</p>
+                <p class="text-sm text-slate-700 mb-3">b) Tính khối lượng của cả chai khi chứa đầy dầu.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-sm">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>a) Khối lượng dầu:</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_9a" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>g</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                        <span>b) Khối lượng cả chai:</span>
+                        <div class="flex items-center gap-1">
+                            <input id="ex13_9b" type="text" placeholder="..." class="w-24 border border-slate-300 rounded px-2 py-1 text-center font-bold text-sky-800">
+                            <span>g</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="checkMultiInputs('fb13_9', [
+                    {id:'ex13_9a', ans:440}, {id:'ex13_9b', ans:540}
+                ], 'Đổi: D<sub>dầu</sub> = 880 kg/m³ = 0,88 g/cm³.<br>a) Khối lượng dầu chứa trong bình: m<sub>dầu</sub> = D × V = 0,88 × 500 = <strong>440 g</strong> (hay 0,44 kg).<br>b) Khối lượng cả chai khi chứa đầy dầu: m<sub>cả chai</sub> = 100 + 440 = <strong>540 g</strong> (hay 0,54 kg).')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg text-sm transition">
+                    Kiểm tra &amp; Xem giải
+                </button>
+                <div id="fb13_9" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+            <!-- BÀI 13.10 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                    <span class="text-sky-700 font-extrabold">13.10.</span> Một người thợ xây cần 25 tấn cát để trộn vữa. Mỗi bao cát chứa 0,5 m<sup>3</sup> cát. Biết khối lượng riêng của cát là 2 500 kg/m<sup>3</sup>. Hỏi người này phải cần bao nhiêu bao cát như trên?
+                </p>
+                <div class="flex flex-wrap items-center gap-2 mb-3 text-sm">
+                    <span class="font-semibold">Đáp số:</span>
+                    <input id="ex13_10" type="text" placeholder="Nhập số bao..." class="w-36 border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-sky-800 bg-white">
+                    <span>bao cát</span>
+                    <button onclick="checkMultiInputs('fb13_10', [{id:'ex13_10', ans:20}], 'Đổi: 25 tấn = 25 000 kg.<br>Khối lượng mỗi bao cát: m<sub>1 bao</sub> = D × V<sub>1 bao</sub> = 2 500 × 0,5 = 1 250 kg.<br>Số bao cát người thợ xây cần dùng: N = 25 000 / 1 250 = <strong>20 bao</strong>.')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg transition">
+                        Kiểm tra &amp; Xem giải
+                    </button>
+                </div>
+                <div id="fb13_10" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL HỒ SƠ THÔNG TIN HỌC LIỆU & HƯỚNG DẪN KHAI THÁC (TIÊU CHÍ 5)        -->
+    <!-- ========================================================================= -->
+    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="text-lg font-extrabold text-sky-900">📋 Hồ Sơ Thông Tin Học Liệu &amp; Hướng Dẫn Khai Thác</h3>
+                <button onclick="closeInfoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+            </div>
+            <div class="text-sm text-slate-700 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <p><strong>Tên học liệu:</strong> Bài 13: Khối lượng riêng</p>
+                    <p><strong>Môn học / Cấp học:</strong> Khoa học tự nhiên 8 (THCS)</p>
+                    <p><strong>Thời lượng giảng dạy:</strong> 02 tiết (SGK, tr. 56–58)</p>
+                    <p><strong>Đơn vị sử dụng:</strong> Trường THCS Vinh Quang</p>
+                    <p><strong>Người thiết kế:</strong> Bùi Thị Nghĩa</p>
+                    <p><strong>Phiên bản cập nhật:</strong> v1.2 (Tháng 12/2026)</p>
+                    <p class="sm:col-span-2"><strong>Hình thức tổ chức:</strong> Phù hợp khai thác trong dạy học trực tiếp trên lớp, dạy học trực tuyến và học sinh tự học tại nhà.</p>
+                    <p class="sm:col-span-2"><strong>Môi trường &amp; Nền tảng:</strong> Truy cập trực tiếp qua đường dẫn (link) trên các trình duyệt web phổ biến (Chrome, Edge, Safari...), không cần cài đặt phần mềm; tương thích máy tính, bảng tương tác, máy tính bảng và điện thoại.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-1">1. Hướng dẫn khai thác cho Giáo viên &amp; Học sinh:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>Khởi động:</strong> Thảo luận câu hỏi tình huống mở đầu trang 56 SGK về nhận định “sắt nặng hơn nhôm”.</li>
+                        <li><strong>Tiết 1 (Thực hành Thí nghiệm 1 &amp; 2):</strong> Chuyển đổi linh hoạt giữa Thí nghiệm 1 (ba thỏi sắt <i>V</i>, 2<i>V</i>, 3<i>V</i>) và Thí nghiệm 2 (ba thỏi sắt, nhôm, đồng cùng thể tích <i>V</i>); kéo thả từng mẫu vật lên đĩa cân điện tử để tự động ghi số liệu vào Bảng 13.1, Bảng 13.2 và rút ra nhận xét.</li>
+                        <li><strong>Tiết 2 (Kiến thức trọng tâm &amp; Bảng tra cứu):</strong> Khai thác định nghĩa, công thức <i>D</i> = <i>m</i>/<i>V</i>, đơn vị đo, minh họa khối 1 cm<sup>3</sup> (Hình 13.3), Bảng 13.3 và phần mở rộng trọng lượng riêng <i>d</i> = <i>P</i>/<i>V</i>.</li>
+                        <li><strong>Luyện tập - Vận dụng:</strong> Hoàn thành hệ thống 10 bài tập (13.1 – 13.10) có chấm điểm tự động và lời giải chi tiết từng bước.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-1">2. Bản quyền &amp; An toàn sử dụng:</h4>
+                    <p>Nội dung kiến thức và bài tập bám sát SGK, SBT Khoa học tự nhiên 8. Toàn bộ đồ hoạ mô phỏng và hiệu ứng âm thanh được xây dựng độc lập trên nền tảng web; không yêu cầu đăng nhập, không thu thập dữ liệu cá nhân của người học, không chứa quảng cáo và không có liên kết ngoài không phù hợp.</p>
+                </div>
+            </div>
+            <div class="text-right pt-2 border-t border-slate-200">
+                <button onclick="closeInfoModal()" class="px-5 py-2 bg-sky-700 hover:bg-sky-800 text-white font-bold rounded-lg text-sm">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. HỆ THỐNG ÂM THANH & NHẠC NỀN (WEB AUDIO API)
+        // =====================================================================
+        const soundEngine = {
+            ctx: null,
+            sfxEnabled: true,
+            bgmEnabled: false,
+            bgmTimer: null,
+            noteIndex: 0,
+            melody: [261.63, 329.63, 392.00, 493.88, 587.33, 523.25, 392.00, 329.63]
+        };
+
+        function initAudioContext() {
+            if (!soundEngine.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) soundEngine.ctx = new AudioCtx();
+            }
+            if (soundEngine.ctx && soundEngine.ctx.state === 'suspended') {
+                soundEngine.ctx.resume();
+            }
+        }
+
+        function playSfx(type, param = 1) {
+            if (!soundEngine.sfxEnabled) return;
+            initAudioContext();
+            if (!soundEngine.ctx) return;
+
+            const ctx = soundEngine.ctx;
+            const now = ctx.currentTime;
+
+            if (type === 'pickup') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(340, now);
+                osc.frequency.exponentialRampToValueAtTime(530, now + 0.08);
+                gain.gain.setValueAtTime(0.07, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            } else if (type === 'clink') {
+                // Âm thanh kim loại va chạm đĩa cân thay đổi theo khối lượng/chất liệu
+                const baseFreq = Math.max(480, Math.min(1080, 960 - param * 45));
+                [baseFreq, baseFreq * 1.54].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = idx === 0 ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 0.65, now + 0.19);
+                    gain.gain.setValueAtTime(idx === 0 ? 0.15 : 0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                });
+
+                const beepOsc = ctx.createOscillator();
+                const beepGain = ctx.createGain();
+                beepOsc.type = 'sine';
+                beepOsc.frequency.setValueAtTime(1760, now + 0.12);
+                beepGain.gain.setValueAtTime(0.04, now + 0.12);
+                beepGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                beepOsc.connect(beepGain);
+                beepGain.connect(ctx.destination);
+                beepOsc.start(now + 0.12);
+                beepOsc.stop(now + 0.21);
+            } else if (type === 'beep') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1046.5, now);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.11);
+            } else if (type === 'correct') {
+                [523.25, 659.25, 783.99].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.07);
+                    gain.gain.setValueAtTime(0.09, now + i * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.26);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.07);
+                    osc.stop(now + i * 0.07 + 0.28);
+                });
+            } else if (type === 'wrong') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+        }
+
+        function playBgmNote() {
+            if (!soundEngine.bgmEnabled) return;
+            initAudioContext();
+            if (!soundEngine.ctx) return;
+            const ctx = soundEngine.ctx;
+            const now = ctx.currentTime;
+            const freq = soundEngine.melody[soundEngine.noteIndex % soundEngine.melody.length];
+            soundEngine.noteIndex++;
+
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.03, now + 0.25);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.5);
+        }
+
+        function toggleAudio() {
+            soundEngine.sfxEnabled = !soundEngine.sfxEnabled;
+            const btn = document.getElementById('btnToggleSound');
+            if (soundEngine.sfxEnabled) {
+                btn.innerHTML = '🔊 Âm thanh';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition flex items-center gap-1';
+                playSfx('beep');
+            } else {
+                btn.innerHTML = '🔇 Tắt tiếng';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-500 border border-slate-300 transition flex items-center gap-1';
+            }
+        }
+
+        function toggleBackgroundMusic() {
+            soundEngine.bgmEnabled = !soundEngine.bgmEnabled;
+            const btn = document.getElementById('btnToggleMusic');
+            if (soundEngine.bgmEnabled) {
+                initAudioContext();
+                btn.innerHTML = '🎵 Nhạc nền: Bật';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition flex items-center gap-1';
+                playBgmNote();
+                soundEngine.bgmTimer = setInterval(playBgmNote, 1100);
+            } else {
+                btn.innerHTML = '🎵 Nhạc nền: Tắt';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition flex items-center gap-1';
+                if (soundEngine.bgmTimer) {
+                    clearInterval(soundEngine.bgmTimer);
+                    soundEngine.bgmTimer = null;
+                }
+            }
+        }
+
+        // =====================================================================
+        // 2. LOGIC MÔ PHỎNG TỔNG HỢP THÍ NGHIỆM 1 & THÍ NGHIỆM 2
+        // =====================================================================
+        let canvas = null;
+        let ctx = null;
+
+        const IRON_COLORS = {
+            dark: '#475569', mid: '#94a3b8', light: '#cbd5e1', highlight: '#f1f5f9',
+            stroke: '#334155', topStart: '#94a3b8', topMid: '#e2e8f0', topEnd: '#64748b'
+        };
+        const AL_COLORS = {
+            dark: '#94a3b8', mid: '#cbd5e1', light: '#f1f5f9', highlight: '#ffffff',
+            stroke: '#64748b', topStart: '#cbd5e1', topMid: '#f8fafc', topEnd: '#94a3b8'
+        };
+        const CU_COLORS = {
+            dark: '#78350f', mid: '#b45309', light: '#eab308', highlight: '#fef08a',
+            stroke: '#713f12', topStart: '#ca8a04', topMid: '#fef08a', topEnd: '#854d0e'
+        };
+
+        const sim = {
+            expMode: 1, // 1: Thí nghiệm 1 (V, 2V, 3V sắt), 2: Thí nghiệm 2 (Sắt, Nhôm, Đồng cùng V)
+            baseVolume: 20,
+            displayedMass: 0,
+            targetMass: 0,
+            activeBlockIndex: -1,
+            draggedIndex: -1,
+            dragOffsetX: 0,
+            dragOffsetY: 0,
+            ratioCalculated: false,
+
+            scale: {
+                x: 250,
+                y: 340,
+                panX: 250,
+                panY: 263,
+                panRadiusX: 115,
+                panRadiusY: 24,
+                panDeflection: 0
+            },
+
+            exp1Blocks: [
+                { id: 0, topText: 'V', trayText: 'Thỏi 1 (V)', colName: 'Thỏi 1', density: 7.8, volMult: 1, radius: 34, height: 44, homeX: 525, homeY: 360, x: 525, y: 360, targetX: 525, targetY: 360, measured: false, colors: IRON_COLORS, symbol: '' },
+                { id: 1, topText: '2V', trayText: 'Thỏi 2 (2V)', colName: 'Thỏi 2', density: 7.8, volMult: 2, radius: 34, height: 88, homeX: 650, homeY: 360, x: 650, y: 360, targetX: 650, targetY: 360, measured: false, colors: IRON_COLORS, symbol: '' },
+                { id: 2, topText: '3V', trayText: 'Thỏi 3 (3V)', colName: 'Thỏi 3', density: 7.8, volMult: 3, radius: 34, height: 132, homeX: 775, homeY: 360, x: 775, y: 360, targetX: 775, targetY: 360, measured: false, colors: IRON_COLORS, symbol: '' }
+            ],
+            exp2Blocks: [
+                { id: 0, topText: 'Sắt', trayText: 'Thỏi sắt', colName: 'Thỏi sắt', density: 7.8, volMult: 1, radius: 34, height: 92, homeX: 525, homeY: 360, x: 525, y: 360, targetX: 525, targetY: 360, measured: false, colors: IRON_COLORS, symbol: 'Fe' },
+                { id: 1, topText: 'Nhôm', trayText: 'Thỏi nhôm', colName: 'Thỏi nhôm', density: 2.7, volMult: 1, radius: 34, height: 92, homeX: 650, homeY: 360, x: 650, y: 360, targetX: 650, targetY: 360, measured: false, colors: AL_COLORS, symbol: 'Al' },
+                { id: 2, topText: 'Đồng', trayText: 'Thỏi đồng', colName: 'Thỏi đồng', density: 8.9, volMult: 1, radius: 34, height: 92, homeX: 775, homeY: 360, x: 775, y: 360, targetX: 775, targetY: 360, measured: false, colors: CU_COLORS, symbol: 'Cu' }
+            ]
+        };
+
+        function getActiveBlocks() {
+            return sim.expMode === 1 ? sim.exp1Blocks : sim.exp2Blocks;
+        }
+
+        function setExperimentMode(mode) {
+            sim.expMode = mode;
+            sim.activeBlockIndex = -1;
+            sim.draggedIndex = -1;
+            sim.targetMass = 0;
+            sim.ratioCalculated = false;
+
+            const blocks = getActiveBlocks();
+            blocks.forEach(b => {
+                b.targetX = b.homeX;
+                b.targetY = b.homeY;
+            });
+
+            const btn1 = document.getElementById('btnExp1');
+            const btn2 = document.getElementById('btnExp2');
+            const activeCls = "px-4 py-2 rounded-lg text-sm font-bold bg-sky-600 text-white shadow-sm transition";
+            const normalCls = "px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 transition";
+
+            if (btn1) btn1.className = mode === 1 ? activeCls : normalCls;
+            if (btn2) btn2.className = mode === 2 ? activeCls : normalCls;
+
+            const titleEl = document.getElementById('expInstructionTitle');
+            const listEl = document.getElementById('expInstructionList');
+            const quickEl = document.getElementById('quickActionButtons');
+            const discussionEl = document.getElementById('discussionContent');
+
+            if (mode === 1) {
+                if (titleEl) titleEl.innerHTML = '📋 Thí nghiệm 1 — Chuẩn bị &amp; Tiến hành (Trang 56 SGK):';
+                if (listEl) listEl.innerHTML = `
+                    <li><strong>Chuẩn bị:</strong> Ba thỏi sắt (đặc) có thể tích lần lượt là <i>V</i><sub>1</sub> = <i>V</i>, <i>V</i><sub>2</sub> = 2<i>V</i>, <i>V</i><sub>3</sub> = 3<i>V</i> (Hình 13.1); cân điện tử.</li>
+                    <li><strong>Bước 1:</strong> Dùng cân điện tử để xác định khối lượng từng thỏi sắt tương ứng <i>m</i><sub>1</sub>, <i>m</i><sub>2</sub>, <i>m</i><sub>3</sub> (kéo thả từng thỏi lên đĩa cân hoặc bấm nút cân nhanh).</li>
+                    <li><strong>Bước 2:</strong> Ghi số liệu, tính tỉ số khối lượng và thể tích tương ứng <span class="math-frac text-xs font-bold"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span> vào bảng theo mẫu <strong>Bảng 13.1</strong>.</li>
+                `;
+                if (quickEl) quickEl.innerHTML = `
+                    <span class="text-sm font-bold text-slate-700 mr-1">Cân nhanh:</span>
+                    <button onclick="placeBlockOnScale(0)" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 hover:bg-sky-100 text-slate-800 border border-slate-300 transition">⚖️ Thỏi 1 (V)</button>
+                    <button onclick="placeBlockOnScale(1)" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 hover:bg-sky-100 text-slate-800 border border-slate-300 transition">⚖️ Thỏi 2 (2V)</button>
+                    <button onclick="placeBlockOnScale(2)" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 hover:bg-sky-100 text-slate-800 border border-slate-300 transition">⚖️ Thỏi 3 (3V)</button>
+                `;
+                if (discussionEl) discussionEl.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <strong class="block text-blue-900 mb-1">1. Nhận xét tỉ số khối lượng và thể tích của ba thỏi sắt:</strong>
+                            <p class="text-slate-700">Khi thể tích tăng lên 2 lần, 3 lần thì khối lượng của thỏi sắt cũng tăng lên 2 lần, 3 lần. Do đó <strong>tỉ số <span class="math-frac text-xs font-bold"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span> của cả ba thỏi sắt đều bằng nhau</strong> (<span class="math-frac text-xs font-bold"><span class="num"><i>m</i><sub>1</sub></span><span class="den"><i>V</i><sub>1</sub></span></span> = <span class="math-frac text-xs font-bold"><span class="num"><i>m</i><sub>2</sub></span><span class="den"><i>V</i><sub>2</sub></span></span> = <span class="math-frac text-xs font-bold"><span class="num"><i>m</i><sub>3</sub></span><span class="den"><i>V</i><sub>3</sub></span></span> = 7,8 g/cm<sup>3</sup>).</p>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                            <strong class="block text-amber-900 mb-1">2. Dự đoán về tỉ số này với các vật liệu khác nhau:</strong>
+                            <p class="text-slate-700">Với các vật liệu khác nhau (ví dụ: nhôm, đồng, gỗ...), <strong>tỉ số giữa khối lượng và thể tích (<span class="math-frac text-xs font-bold"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span>) sẽ khác nhau</strong>, đặc trưng riêng cho từng chất.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                if (titleEl) titleEl.innerHTML = '📋 Thí nghiệm 2 — Chuẩn bị &amp; Tiến hành (Trang 57 SGK):';
+                if (listEl) listEl.innerHTML = `
+                    <li><strong>Chuẩn bị:</strong> Ba thỏi <strong>sắt, nhôm, đồng</strong> có cùng thể tích là <i>V</i><sub>1</sub> = <i>V</i><sub>2</sub> = <i>V</i><sub>3</sub> = <i>V</i> (Hình 13.2), cân điện tử.</li>
+                    <li><strong>Bước 1:</strong> Dùng cân điện tử để xác định khối lượng của thỏi sắt, nhôm, đồng tương ứng <i>m</i><sub>1</sub>, <i>m</i><sub>2</sub>, <i>m</i><sub>3</sub>.</li>
+                    <li><strong>Bước 2:</strong> Tính tỉ số giữa khối lượng và thể tích tương ứng <span class="math-frac text-xs font-bold"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span>, ghi số liệu vào bảng theo mẫu <strong>Bảng 13.2</strong>.</li>
+                `;
+                if (quickEl) quickEl.innerHTML = `
+                    <span class="text-sm font-bold text-slate-700 mr-1">Cân nhanh:</span>
+                    <button onclick="placeBlockOnScale(0)" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 hover:bg-sky-100 text-slate-800 border border-slate-300 transition">⚖️ Thỏi sắt</button>
+                    <button onclick="placeBlockOnScale(1)" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 hover:bg-sky-100 text-slate-800 border border-slate-300 transition">⚖️ Thỏi nhôm</button>
+                    <button onclick="placeBlockOnScale(2)" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition">⚖️ Thỏi đồng</button>
+                `;
+                if (discussionEl) discussionEl.innerHTML = `
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 text-sm">
+                        <strong class="block text-blue-900 mb-1">Nhận xét tỉ số giữa khối lượng và thể tích của các thỏi sắt, nhôm, đồng (Trang 57 SGK):</strong>
+                        <p class="text-slate-700">Dù có cùng thể tích <i>V</i>, nhưng ba thỏi làm bằng các chất khác nhau nên có khối lượng khác nhau (<i>m</i><sub>nhôm</sub> &lt; <i>m</i><sub>sắt</sub> &lt; <i>m</i><sub>đồng</sub>). Vì vậy, <strong>tỉ số giữa khối lượng và thể tích (<span class="math-frac text-xs font-bold"><span class="num"><i>m</i></span><span class="den"><i>V</i></span></span>) của các thỏi sắt, nhôm, đồng là khác nhau</strong> (Nhôm: 2,7 g/cm<sup>3</sup>; Sắt: 7,8 g/cm<sup>3</sup>; Đồng: 8,9 g/cm<sup>3</sup>).</p>
+                    </div>
+                `;
+            }
+
+            playSfx('beep');
+            updateDataTable();
+        }
+
+        function toggleDiscussionBox() {
+            const box = document.getElementById('discussionBox');
+            if (box) box.classList.toggle('hidden');
+            playSfx('beep');
+        }
+
+        function updateDataTable() {
+            const V = sim.baseVolume;
+            const blocks = getActiveBlocks();
+            let measuredCount = 0;
+
+            const tableTitle = document.getElementById('tableTitle');
+            if (tableTitle) {
+                tableTitle.textContent = sim.expMode === 1
+                    ? 'Bảng 13.1. Tỉ số giữa khối lượng và thể tích của ba thỏi sắt'
+                    : 'Bảng 13.2. Tỉ số giữa khối lượng và thể tích của các vật làm từ các chất khác nhau';
+            }
+
+            blocks.forEach((b, idx) => {
+                const num = idx + 1;
+                const vol = V * b.volMult;
+                const mass = +(vol * b.density).toFixed(1);
+
+                const thCol = document.getElementById(`th-col${num}`);
+                if (thCol) thCol.textContent = b.colName;
+
+                const vFormula = sim.expMode === 1
+                    ? (b.volMult === 1 ? `<i>V</i><sub>1</sub> = <i>V</i>` : `<i>V</i><sub>${num}</sub> = ${b.volMult}<i>V</i>`)
+                    : `<i>V</i><sub>${num}</sub> = <i>V</i>`;
+                const vCell = document.getElementById(`tbl-v${num}`);
+                if (vCell) vCell.innerHTML = `${vFormula} = <span class="text-sky-700 font-bold">${vol}</span> cm<sup>3</sup>`;
+
+                const mCell = document.getElementById(`tbl-m${num}`);
+                const rCell = document.getElementById(`tbl-r${num}`);
+                if (!mCell || !rCell) return;
+
+                if (b.measured) {
+                    measuredCount++;
+                    mCell.innerHTML = `<i>m</i><sub>${num}</sub> = <span class="text-emerald-700 font-extrabold text-base sm:text-lg">${mass} g</span>`;
+                    mCell.classList.remove('text-slate-500');
+                    mCell.classList.add('bg-emerald-50/70');
+
+                    if (sim.ratioCalculated) {
+                        const ratio = +(mass / vol).toFixed(2);
+                        rCell.innerHTML = `<span class="math-frac text-sm"><span class="num">${mass}</span><span class="den">${vol}</span></span> = <span class="text-rose-700 font-extrabold text-base sm:text-lg">${ratio}</span>`;
+                        rCell.classList.add('bg-amber-50');
+                    } else {
+                        rCell.innerHTML = `<span class="math-frac text-sm"><span class="num"><i>m</i><sub>${num}</sub></span><span class="den"><i>V</i><sub>${num}</sub></span></span> = ?`;
+                        rCell.classList.remove('bg-amber-50');
+                    }
+                } else {
+                    mCell.innerHTML = `<i>m</i><sub>${num}</sub> = <span class="italic">?</span>`;
+                    mCell.classList.add('text-slate-500');
+                    mCell.classList.remove('bg-emerald-50/70');
+
+                    rCell.innerHTML = `<span class="math-frac text-sm"><span class="num"><i>m</i><sub>${num}</sub></span><span class="den"><i>V</i><sub>${num}</sub></span></span> = ?`;
+                    rCell.classList.remove('bg-amber-50');
+                }
+            });
+
+            const badge = document.getElementById('measureProgressBadge');
+            if (badge) {
+                badge.textContent = `Đã cân: ${measuredCount} / 3 mẫu vật`;
+                badge.className = measuredCount === 3
+                    ? "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"
+                    : "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+            }
+        }
+
+        function placeBlockOnScale(index) {
+            const blocks = getActiveBlocks();
+            blocks.forEach((b, i) => {
+                if (i !== index) {
+                    b.targetX = b.homeX;
+                    b.targetY = b.homeY;
+                }
+            });
+
+            const targetBlock = blocks[index];
+            sim.activeBlockIndex = index;
+            targetBlock.measured = true;
+
+            const vol = sim.baseVolume * targetBlock.volMult;
+            sim.targetMass = +(vol * targetBlock.density).toFixed(1);
+
+            playSfx('clink', targetBlock.volMult * (targetBlock.density / 2.7));
+            updateDataTable();
+        }
+
+        function changeBaseVolume(newVal) {
+            sim.baseVolume = parseInt(newVal, 10);
+            if (sim.activeBlockIndex !== -1) {
+                const b = getActiveBlocks()[sim.activeBlockIndex];
+                sim.targetMass = +(sim.baseVolume * b.volMult * b.density).toFixed(1);
+            }
+            playSfx('beep');
+            updateDataTable();
+        }
+
+        function calculateAllRatios() {
+            const blocks = getActiveBlocks();
+            if (!blocks.some(b => b.measured)) {
+                placeBlockOnScale(0);
+            } else {
+                playSfx('correct');
+            }
+            sim.ratioCalculated = true;
+            updateDataTable();
+        }
+
+        function resetCurrentExperiment() {
+            sim.activeBlockIndex = -1;
+            sim.targetMass = 0;
+            sim.ratioCalculated = false;
+            getActiveBlocks().forEach(b => {
+                b.targetX = b.homeX;
+                b.targetY = b.homeY;
+                b.measured = false;
+            });
+            playSfx('beep');
+            updateDataTable();
+        }
+
+        function drawLabBench() {
+            if (!ctx || !canvas) return;
+            ctx.save();
+            let bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            bgGrad.addColorStop(0, '#f8fafc');
+            bgGrad.addColorStop(0.76, '#f1f5f9');
+            bgGrad.addColorStop(0.77, '#e2e8f0');
+            bgGrad.addColorStop(1, '#cbd5e1');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(0, 387, canvas.width, 10);
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(0, 397, canvas.width, 53);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.beginPath();
+            ctx.roundRect(455, 350, 390, 32, [8]);
+            ctx.fill();
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            const blocks = getActiveBlocks();
+            blocks.forEach(b => {
+                ctx.fillStyle = 'rgba(100, 116, 139, 0.22)';
+                ctx.beginPath();
+                ctx.ellipse(b.homeX, b.homeY + 4, b.radius + 4, 11, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 13.5px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText(b.trayText, b.homeX, 419);
+            });
+
+            const figLabel = sim.expMode === 1 ? 'Hình 13.1' : 'Hình 13.2';
+            const figDesc = sim.expMode === 1
+                ? 'Ba thỏi sắt (V, 2V, 3V)'
+                : 'Các thỏi sắt, nhôm, đồng có cùng thể tích';
+            const badgeX = sim.expMode === 1 ? 520 : 465;
+
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath();
+            ctx.roundRect(badgeX, 145, 88, 26, [13]);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 13px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText(figLabel, badgeX + 44, 163);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 14px Inter';
+            ctx.textAlign = 'left';
+            ctx.fillText(figDesc, badgeX + 96, 163);
+
+            ctx.fillStyle = '#0369a1';
+            ctx.font = 'italic 13.5px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('💡 Kéo thả từng mẫu vật bên phải đặt lên đĩa cân điện tử bên trái để xác định khối lượng', 450, 30);
+
+            ctx.restore();
+        }
+
+        function drawDigitalScale() {
+            if (!ctx) return;
+            const s = sim.scale;
+            const defY = s.panDeflection;
+            ctx.save();
+
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+            ctx.beginPath();
+            ctx.ellipse(s.x, 387, 165, 18, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(s.x - 135, 377, 28, 10);
+            ctx.fillRect(s.x + 107, 377, 28, 10);
+
+            let lowerGrad = ctx.createLinearGradient(s.x - 160, 315, s.x + 160, 380);
+            lowerGrad.addColorStop(0, '#475569');
+            lowerGrad.addColorStop(0.5, '#334155');
+            lowerGrad.addColorStop(1, '#1e293b');
+            ctx.fillStyle = lowerGrad;
+            ctx.beginPath();
+            ctx.roundRect(s.x - 155, 315, 310, 64, [12]);
+            ctx.fill();
+
+            let upperGrad = ctx.createLinearGradient(0, 270, 0, 330);
+            upperGrad.addColorStop(0, '#ffffff');
+            upperGrad.addColorStop(0.7, '#f1f5f9');
+            upperGrad.addColorStop(1, '#cbd5e1');
+            ctx.fillStyle = upperGrad;
+            ctx.beginPath();
+            ctx.moveTo(s.x - 132, 275);
+            ctx.lineTo(s.x + 132, 275);
+            ctx.lineTo(s.x + 155, 327);
+            ctx.lineTo(s.x - 155, 327);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(s.panX - 18, s.panY + defY, 36, 20 - defY);
+
+            const currentPanY = s.panY + defY;
+            ctx.fillStyle = '#64748b';
+            ctx.beginPath();
+            ctx.ellipse(s.panX, currentPanY + 5, s.panRadiusX, s.panRadiusY, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            let panGrad = ctx.createLinearGradient(s.panX - s.panRadiusX, currentPanY, s.panX + s.panRadiusX, currentPanY);
+            panGrad.addColorStop(0, '#cbd5e1');
+            panGrad.addColorStop(0.3, '#f8fafc');
+            panGrad.addColorStop(0.65, '#e2e8f0');
+            panGrad.addColorStop(1, '#94a3b8');
+            ctx.fillStyle = panGrad;
+            ctx.beginPath();
+            ctx.ellipse(s.panX, currentPanY, s.panRadiusX, s.panRadiusY, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.ellipse(s.panX, currentPanY, s.panRadiusX * 0.72, s.panRadiusY * 0.72, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            const lcdX = s.x - 88, lcdY = 331, lcdW = 142, lcdH = 38;
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.roundRect(lcdX - 3, lcdY - 3, lcdW + 6, lcdH + 6, [6]);
+            ctx.fill();
+
+            ctx.fillStyle = '#a7f3d0';
+            ctx.beginPath();
+            ctx.roundRect(lcdX, lcdY, lcdW, lcdH, [4]);
+            ctx.fill();
+
+            ctx.fillStyle = '#064e3b';
+            ctx.font = 'bold 23px monospace';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(sim.displayedMass.toFixed(1) + ' g', lcdX + lcdW - 10, lcdY + lcdH / 2 + 1);
+
+            ctx.font = 'bold 9px Inter';
+            ctx.textAlign = 'left';
+            ctx.fillText('STABLE', lcdX + 7, lcdY + 10);
+
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath();
+            ctx.roundRect(s.x + 68, 333, 62, 34, [6]);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 11px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('ZERO', s.x + 99, 350);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 14px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('Cân điện tử (Độ chia: 0,1 g)', s.x, 419);
+
+            ctx.restore();
+        }
+
+        function drawCylinderBlock(block, isDragged) {
+            if (!ctx) return;
+            const x = block.x, y = block.y, r = block.radius, h = block.height, ry = 10;
+            const c = block.colors;
+            ctx.save();
+
+            ctx.fillStyle = isDragged ? 'rgba(15, 23, 42, 0.25)' : 'rgba(15, 23, 42, 0.35)';
+            ctx.beginPath();
+            ctx.ellipse(x + (isDragged ? 6 : 2), y + (isDragged ? 10 : 3), r + 2, ry + 1, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            let bodyGrad = ctx.createLinearGradient(x - r, 0, x + r, 0);
+            bodyGrad.addColorStop(0, c.dark);
+            bodyGrad.addColorStop(0.22, c.light);
+            bodyGrad.addColorStop(0.45, c.highlight);
+            bodyGrad.addColorStop(0.75, c.mid);
+            bodyGrad.addColorStop(1, c.dark);
+
+            ctx.fillStyle = bodyGrad;
+            ctx.beginPath();
+            ctx.moveTo(x - r, y - h);
+            ctx.lineTo(x - r, y);
+            ctx.ellipse(x, y, r, ry, 0, Math.PI, 0, true);
+            ctx.lineTo(x + r, y - h);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = c.stroke;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(x - r, y - h);
+            ctx.lineTo(x - r, y);
+            ctx.ellipse(x, y, r, ry, 0, Math.PI, 0, true);
+            ctx.lineTo(x + r, y - h);
+            ctx.stroke();
+
+            let topGrad = ctx.createLinearGradient(x - r, y - h - ry, x + r, y - h + ry);
+            topGrad.addColorStop(0, c.topStart);
+            topGrad.addColorStop(0.5, c.topMid);
+            topGrad.addColorStop(1, c.topEnd);
+
+            ctx.fillStyle = topGrad;
+            ctx.beginPath();
+            ctx.ellipse(x, y - h, r, ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = c.stroke;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 16.5px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText(block.topText, x, y - h - 18);
+
+            if (block.symbol) {
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+                ctx.font = 'bold 14px Inter';
+                ctx.fillText(block.symbol, x, y - h / 2 + 4);
+            }
+
+            if (block.measured) {
+                ctx.fillStyle = '#10b981';
+                ctx.beginPath();
+                ctx.arc(x + r - 4, y - h + 2, 8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 11px Inter';
+                ctx.fillText('✓', x + r - 4, y - h + 6);
+            }
+
+            ctx.restore();
+        }
+
+        function updateSimulation() {
+            const s = sim.scale;
+            const blocks = getActiveBlocks();
+
+            const targetDeflection = sim.activeBlockIndex !== -1
+                ? Math.min(7.5, 1.5 + blocks[sim.activeBlockIndex].volMult * (blocks[sim.activeBlockIndex].density / 5))
+                : 0;
+            s.panDeflection += (targetDeflection - s.panDeflection) * 0.2;
+
+            blocks.forEach((b, idx) => {
+                if (idx === sim.draggedIndex) return;
+                if (idx === sim.activeBlockIndex) {
+                    b.targetX = s.panX;
+                    b.targetY = s.panY + s.panDeflection;
+                } else {
+                    b.targetX = b.homeX;
+                    b.targetY = b.homeY;
+                }
+                b.x += (b.targetX - b.x) * 0.22;
+                b.y += (b.targetY - b.y) * 0.22;
+            });
+
+            sim.displayedMass += (sim.targetMass - sim.displayedMass) * 0.25;
+            if (Math.abs(sim.targetMass - sim.displayedMass) < 0.05) {
+                sim.displayedMass = sim.targetMass;
+            }
+        }
+
+        function animate() {
+            if (ctx && canvas) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                updateSimulation();
+                drawLabBench();
+                drawDigitalScale();
+
+                const blocks = getActiveBlocks();
+                blocks.forEach((b, idx) => {
+                    if (idx !== sim.draggedIndex) drawCylinderBlock(b, false);
+                });
+                if (sim.draggedIndex !== -1) {
+                    drawCylinderBlock(blocks[sim.draggedIndex], true);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function getPointerPos(evt) {
+            if (!canvas) return { x: 0, y: 0 };
+            const rect = canvas.getBoundingClientRect();
+            const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+            const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width),
+                y: (clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function handlePointerDown(e) {
+            const pos = getPointerPos(e);
+            if (pos.x >= sim.scale.x + 68 && pos.x <= sim.scale.x + 130 &&
+                pos.y >= 333 && pos.y <= 367) {
+                e.preventDefault();
+                resetCurrentExperiment();
+                return;
+            }
+
+            const blocks = getActiveBlocks();
+            for (let i = blocks.length - 1; i >= 0; i--) {
+                const b = blocks[i];
+                if (pos.x >= b.x - b.radius - 8 && pos.x <= b.x + b.radius + 8 &&
+                    pos.y >= b.y - b.height - 15 && pos.y <= b.y + 12) {
+                    e.preventDefault();
+                    sim.draggedIndex = i;
+                    sim.dragOffsetX = pos.x - b.x;
+                    sim.dragOffsetY = pos.y - b.y;
+                    if (sim.activeBlockIndex === i) {
+                        sim.activeBlockIndex = -1;
+                        sim.targetMass = 0;
+                    }
+                    playSfx('pickup');
+                    break;
+                }
+            }
+        }
+
+        function handlePointerMove(e) {
+            if (sim.draggedIndex === -1) return;
+            e.preventDefault();
+            const pos = getPointerPos(e);
+            const b = getActiveBlocks()[sim.draggedIndex];
+
+            b.x = Math.max(50, Math.min(850, pos.x - sim.dragOffsetX));
+            b.y = Math.max(b.height + 25, Math.min(405, pos.y - sim.dragOffsetY));
+        }
+
+        function handlePointerUp(e) {
+            if (sim.draggedIndex === -1) return;
+            e.preventDefault();
+
+            const idx = sim.draggedIndex;
+            const b = getActiveBlocks()[idx];
+            sim.draggedIndex = -1;
+
+            const distToPan = Math.hypot(b.x - sim.scale.panX, b.y - sim.scale.panY);
+            if (distToPan < 130) {
+                placeBlockOnScale(idx);
+            } else {
+                b.targetX = b.homeX;
+                b.targetY = b.homeY;
+            }
+        }
+
+        function initCanvasControls() {
+            canvas = document.getElementById('simulationCanvas');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+
+            canvas.addEventListener('mousedown', handlePointerDown);
+            window.addEventListener('mousemove', handlePointerMove);
+            window.addEventListener('mouseup', handlePointerUp);
+
+            canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+            window.addEventListener('touchmove', handlePointerMove, { passive: false });
+            window.addEventListener('touchend', handlePointerUp);
+            window.addEventListener('touchcancel', handlePointerUp);
+        }
+
+        function switchMainTab(tabIndex) {
+            const views = [
+                document.getElementById('tab1View'),
+                document.getElementById('tab2View'),
+                document.getElementById('tab3View')
+            ];
+            const buttons = [
+                document.getElementById('btnTab1'),
+                document.getElementById('btnTab2'),
+                document.getElementById('btnTab3')
+            ];
+
+            const activeCls = "px-4 sm:px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-blue-600 text-white shadow-md";
+            const inactiveCls = "px-4 sm:px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 shadow-sm";
+
+            views.forEach((v, idx) => {
+                if (!v || !buttons[idx]) return;
+                if (idx + 1 === tabIndex) {
+                    v.classList.remove('hidden');
+                    buttons[idx].className = activeCls;
+                } else {
+                    v.classList.add('hidden');
+                    buttons[idx].className = inactiveCls;
+                }
+            });
+            playSfx('beep');
+        }
+
+        // =====================================================================
+        // 3. CHẤM ĐIỂM BÀI TẬP LUYỆN TẬP (13.1 - 13.10) & XÁO TRỘN ĐÁP ÁN
+        // =====================================================================
+        function shuffleQuizOptions() {
+            const letters = ['A.', 'B.', 'C.', 'D.'];
+            document.querySelectorAll('.quiz-options').forEach(group => {
+                const labels = Array.from(group.children);
+                for (let i = labels.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [labels[i], labels[j]] = [labels[j], labels[i]];
+                }
+                labels.forEach((lbl, idx) => {
+                    const letterEl = lbl.querySelector('.opt-letter');
+                    if (letterEl) letterEl.textContent = letters[idx];
+                    group.appendChild(lbl);
+                });
+            });
+        }
+
+        function checkQuizQuestion(containerId, explanation) {
+            const box = document.getElementById(containerId);
+            if (!box) return;
+            const ans = box.getAttribute('data-answer');
+            const selected = box.querySelector(`input[name="${containerId}"]:checked`);
+            const fb = box.querySelector('.feedback');
+
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900', 'bg-amber-100', 'text-amber-900');
+
+            if (!selected) {
+                fb.innerHTML = '⚠️ Vui lòng chọn một phương án trước khi xác nhận.';
+                fb.classList.add('bg-amber-100', 'text-amber-900');
+                fb.classList.remove('hidden');
+                playSfx('beep');
+                return;
+            }
+
+            const chosenLetter = selected.closest('label').querySelector('.opt-letter').textContent.replace('.', '');
+            const correctInput = Array.from(box.querySelectorAll(`input[name="${containerId}"]`)).find(inp => inp.value === ans);
+            const correctLetter = correctInput ? correctInput.closest('label').querySelector('.opt-letter').textContent.replace('.', '') : '';
+
+            if (selected.value === ans) {
+                fb.innerHTML = `✔️ <strong>Chính xác!</strong> Đáp án đúng là <strong>${correctLetter} (${ans})</strong>.<br><span class="text-xs sm:text-sm font-normal mt-1 inline-block">Giải thích: ${explanation}</span>`;
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                playSfx('correct');
+            } else {
+                fb.innerHTML = `❌ <strong>Chưa đúng (bạn chọn ${chosenLetter}).</strong> Đáp án đúng là <strong>${correctLetter} (${ans})</strong>.<br><span class="text-xs sm:text-sm font-normal mt-1 inline-block">Hướng dẫn: ${explanation}</span>`;
+                fb.classList.add('bg-rose-100', 'text-rose-900');
+                playSfx('wrong');
+            }
+            fb.classList.remove('hidden');
+        }
+
+        function checkMultiInputs(fbId, fields, explanation) {
+            const fb = document.getElementById(fbId);
+            if (!fb) return;
+            let allFilled = true;
+            let allCorrect = true;
+
+            fields.forEach(item => {
+                const el = document.getElementById(item.id);
+                if (!el) return;
+                const raw = el.value.trim().replace(',', '.').replace(/\s+/g, '');
+                if (raw === '') {
+                    allFilled = false;
+                    return;
+                }
+                const numVal = parseFloat(raw);
+                if (isNaN(numVal) || Math.abs(numVal - item.ans) > 0.02) {
+                    allCorrect = false;
+                }
+            });
+
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900', 'bg-amber-100', 'text-amber-900');
+
+            if (!allFilled) {
+                fb.innerHTML = '⚠️ Vui lòng nhập đầy đủ kết quả tính toán của em vào ô trống trước khi kiểm tra nhé!';
+                fb.classList.add('bg-amber-100', 'text-amber-900');
+                fb.classList.remove('hidden');
+                playSfx('beep');
+                return;
+            }
+
+            if (allCorrect) {
+                fb.innerHTML = `✔️ <strong>Hoàn toàn chính xác!</strong><br><div class="mt-1.5 font-normal text-emerald-950">${explanation}</div>`;
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                playSfx('correct');
+            } else {
+                fb.innerHTML = `❌ <strong>Kết quả chưa chính xác.</strong> Hãy kiểm tra lại phép tính nhé!<br><div class="mt-1.5 font-normal text-rose-950">${explanation}</div>`;
+                fb.classList.add('bg-rose-100', 'text-rose-900');
+                playSfx('wrong');
+            }
+            fb.classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // 4. MODAL HỒ SƠ THÔNG TIN HỌC LIỆU
+        // =====================================================================
+        function openInfoModal() {
+            const modal = document.getElementById('infoModal');
+            if (modal) modal.classList.remove('hidden');
+            playSfx('beep');
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('infoModal');
+            if (modal) modal.classList.add('hidden');
+            playSfx('beep');
+        }
+
+        window.onload = function () {
+            initCanvasControls();
+            shuffleQuizOptions();
+            setExperimentMode(1);
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>
