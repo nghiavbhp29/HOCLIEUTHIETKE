@@ -3,586 +3,492 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Kho học liệu số - Toán và Khoa học tự nhiên THCS</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;
+    background:#f5f8fc;
+    color:#2f4054;
+    -webkit-font-smoothing:antialiased
 }
 
-html {
-    scroll-behavior: smooth;
+header{
+    background:linear-gradient(135deg,#084985,#0b66b8,#1688c7);
+    color:white;
+    text-align:center;
+    padding:52px 20px 50px;
+    box-shadow:0 4px 16px rgba(25,75,120,.12)
 }
 
-body {
-    margin: 0;
-    font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    background: #f5f8fc;
-    color: #2f4054;
-    -webkit-font-smoothing: antialiased;
+header h1{
+    margin:0 0 11px;
+    font-size:35px;
+    font-weight:700;
+    letter-spacing:.7px
 }
 
-/* TIÊU ĐỀ TRANG */
-
-header {
-    background: linear-gradient(135deg, #084985, #0b66b8, #1688c7);
-    color: white;
-    text-align: center;
-    padding: 52px 20px 50px;
-    box-shadow: 0 4px 16px rgba(25,75,120,.12);
+header h2{
+    margin:0;
+    font-size:21px;
+    font-weight:500;
+    letter-spacing:.2px
 }
 
-header h1 {
-    margin: 0 0 11px;
-    font-size: 35px;
-    font-weight: 700;
-    letter-spacing: .7px;
+header p{
+    margin:15px 0 0;
+    font-size:16px;
+    opacity:.94
 }
 
-header h2 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 500;
-    letter-spacing: .2px;
+.container{
+    max-width:1180px;
+    margin:40px auto;
+    padding:0 20px
 }
 
-header p {
-    margin: 15px 0 0;
-    font-size: 16px;
-    opacity: .94;
+.intro{
+    text-align:center;
+    margin-bottom:34px
 }
 
-/* GIỚI THIỆU */
-
-.container {
-    max-width: 1180px;
-    margin: 40px auto;
-    padding: 0 20px;
+.intro h2{
+    margin:0 0 11px;
+    color:#0a579d;
+    font-size:27px;
+    font-weight:700
 }
 
-.intro {
-    text-align: center;
-    margin-bottom: 34px;
-}
-
-.intro h2 {
-    margin: 0 0 11px;
-    color: #0a579d;
-    font-size: 27px;
-    font-weight: 700;
-}
-
-.intro p {
-    max-width: 850px;
-    margin: 0 auto;
-    color: #526579;
-    font-size: 16px;
-    line-height: 1.7;
+.intro p{
+    max-width:850px;
+    margin:0 auto;
+    color:#526579;
+    font-size:16px;
+    line-height:1.7
 }
 
 /* DANH SÁCH HỌC LIỆU */
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 26px;
-    align-items: stretch;
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:26px;
+    align-items:stretch
 }
 
-.card {
-    position: relative;
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid #e7edf4;
-    border-radius: 18px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 7px 24px rgba(38,65,90,.08);
-    transition: transform .25s, box-shadow .25s;
+.card{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid #e7edf4;
+    border-radius:18px;
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 7px 24px rgba(38,65,90,.08);
+    transition:transform .25s,box-shadow .25s
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 13px 30px rgba(38,65,90,.13);
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 13px 30px rgba(38,65,90,.13)
 }
 
-.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:5px
 }
 
-.card-blue::before {
-    background: linear-gradient(90deg, #0b67bd, #3a9be8);
+.card-blue::before{
+    background:linear-gradient(90deg,#0b67bd,#3a9be8)
 }
 
-.card-orange::before {
-    background: linear-gradient(90deg, #d97716, #efa13d);
+.card-orange::before{
+    background:linear-gradient(90deg,#d97716,#efa13d)
 }
 
-.card-green::before {
-    background: linear-gradient(90deg, #087e74, #2aa89d);
+.card-green::before{
+    background:linear-gradient(90deg,#087e74,#2aa89d)
 }
 
-.card-purple::before {
-    background: linear-gradient(90deg, #6653c9, #a18bf0);
+.card-purple::before{
+    background:linear-gradient(90deg,#6653c9,#a18bf0)
 }
 
-.card-teal::before {
-    background: linear-gradient(90deg, #0c8397, #30b4c0);
+.card-teal::before{
+    background:linear-gradient(90deg,#0c8397,#30b4c0)
 }
 
-.card-rose::before {
-    background: linear-gradient(90deg, #c94c74, #f18ca7);
+.card-rose::before{
+    background:linear-gradient(90deg,#c94c74,#f18ca7)
 }
 
-.card-indigo::before {
-    background: linear-gradient(90deg, #4f46e5, #818cf8);
+.card-indigo::before{
+    background:linear-gradient(90deg,#4f46e5,#818cf8)
 }
 
-.card-violet::before {
-    background: linear-gradient(90deg, #7c3aed, #c084fc);
+.card-violet::before{
+    background:linear-gradient(90deg,#7c3aed,#c084fc)
 }
 
 /* BIỂU TƯỢNG HỌC LIỆU */
 
-.icon-box {
-    width: 58px;
-    height: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 15px;
-    margin: 5px 0 18px;
-    font-size: 34px;
+.icon-box{
+    width:58px;
+    height:58px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:15px;
+    margin:5px 0 18px;
+    font-size:34px
 }
 
-.icon-blue {
-    background: #eaf4fd;
+.icon-blue{background:#eaf4fd}
+.icon-orange{background:#fff2e3}
+.icon-green{background:#e7f6f3}
+.icon-purple{background:#f0edff}
+.icon-teal{background:#e4f6f8}
+.icon-rose{background:#fff0f5}
+
+.icon-indigo{
+    background:#eef2ff;
+    color:#4f46e5;
+    font-weight:700
 }
 
-.icon-orange {
-    background: #fff2e3;
+.icon-violet{
+    background:#f3e8ff;
+    color:#7c3aed
 }
 
-.icon-green {
-    background: #e7f6f3;
+.icon-indigo svg{
+    display:block;
+    width:42px;
+    height:42px;
+    flex-shrink:0
 }
 
-.icon-purple {
-    background: #f0edff;
-}
-
-.icon-teal {
-    background: #e4f6f8;
-}
-
-.icon-rose {
-    background: #fff0f5;
-}
-
-.icon-indigo {
-    background: #eef2ff;
-    color: #4f46e5;
-    font-weight: 700;
-}
-
-.icon-violet {
-    background: #f3e8ff;
-    color: #7c3aed;
-}
-
-.icon-indigo svg {
-    display: block;
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-}
-
-.icon-violet svg {
-    display: block;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
+.icon-violet svg{
+    display:block;
+    width:44px;
+    height:44px;
+    flex-shrink:0
 }
 
 /* NHÃN PHÂN LOẠI */
 
-.tag {
-    display: inline-flex;
-    align-self: flex-start;
-    align-items: center;
-    padding: 7px 13px;
-    margin-bottom: 17px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.3;
+.tag{
+    display:inline-flex;
+    align-self:flex-start;
+    align-items:center;
+    padding:7px 13px;
+    margin-bottom:17px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    line-height:1.3
 }
 
-.tag-blue {
-    background: #eaf3fc;
-    color: #0a579d;
+.tag-blue{
+    background:#eaf3fc;
+    color:#0a579d
 }
 
-.tag-orange {
-    background: #fff1df;
-    color: #a9560e;
+.tag-orange{
+    background:#fff1df;
+    color:#a9560e
 }
 
-.tag-green {
-    background: #e5f5f2;
-    color: #08766d;
+.tag-green{
+    background:#e5f5f2;
+    color:#08766d
 }
 
-.tag-purple {
-    background: #f0edff;
-    color: #5946b1;
+.tag-purple{
+    background:#f0edff;
+    color:#5946b1
 }
 
-.tag-teal {
-    background: #e1f4f7;
-    color: #08778c;
+.tag-teal{
+    background:#e1f4f7;
+    color:#08778c
 }
 
-.tag-rose {
-    background: #fff0f5;
-    color: #a52f59;
+.tag-rose{
+    background:#fff0f5;
+    color:#a52f59
 }
 
-.tag-indigo {
-    background: #eef2ff;
-    color: #4338ca;
+.tag-indigo{
+    background:#eef2ff;
+    color:#4338ca
 }
 
-.tag-violet {
-    background: #f3e8ff;
-    color: #6d28d9;
+.tag-violet{
+    background:#f3e8ff;
+    color:#6d28d9
 }
 
-/* TIÊU ĐỀ VÀ NỘI DUNG HỌC LIỆU */
+/* TIÊU ĐỀ VÀ NỘI DUNG */
 
-.card h3 {
-    margin: 0 0 13px;
-    font-size: 21px;
-    line-height: 1.38;
-    font-weight: 700;
+.card h3{
+    margin:0 0 13px;
+    font-size:21px;
+    line-height:1.38;
+    font-weight:700
 }
 
-.card-blue h3 {
-    color: #0759a5;
-}
+.card-blue h3{color:#0759a5}
+.card-orange h3{color:#a9540b}
+.card-green h3{color:#08766d}
+.card-purple h3{color:#5946b1}
+.card-teal h3{color:#08778c}
+.card-rose h3{color:#a52f59}
+.card-indigo h3{color:#4338ca}
+.card-violet h3{color:#6d28d9}
 
-.card-orange h3 {
-    color: #a9540b;
-}
-
-.card-green h3 {
-    color: #08766d;
-}
-
-.card-purple h3 {
-    color: #5946b1;
-}
-
-.card-teal h3 {
-    color: #08778c;
-}
-
-.card-rose h3 {
-    color: #a52f59;
-}
-
-.card-indigo h3 {
-    color: #4338ca;
-}
-
-.card-violet h3 {
-    color: #6d28d9;
-}
-
-.card p {
-    margin: 0 0 23px;
-    color: #43566a;
-    font-size: 15.5px;
-    line-height: 1.75;
-    flex-grow: 1;
+.card p{
+    margin:0 0 23px;
+    color:#43566a;
+    font-size:15.5px;
+    line-height:1.75;
+    flex-grow:1
 }
 
 /* NÚT TRUY CẬP HỌC LIỆU */
 
-.btn {
-    display: inline-flex;
-    align-self: flex-start;
-    align-items: center;
-    padding: 10px 17px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background .2s, transform .2s, box-shadow .2s;
+.btn{
+    display:inline-flex;
+    align-self:flex-start;
+    align-items:center;
+    padding:10px 17px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    transition:background .2s,transform .2s,box-shadow .2s
 }
 
-.btn:hover {
-    transform: translateY(-1px);
+.btn:hover{
+    transform:translateY(-1px)
 }
 
-.btn-blue {
-    color: #0759a5;
-    background: #edf5fc;
-    border: 1px solid #c9e0f4;
+.btn-blue{
+    color:#0759a5;
+    background:#edf5fc;
+    border:1px solid #c9e0f4
 }
 
-.btn-orange {
-    color: #a9540b;
-    background: #fff4e6;
-    border: 1px solid #f1d2ac;
+.btn-orange{
+    color:#a9540b;
+    background:#fff4e6;
+    border:1px solid #f1d2ac
 }
 
-.btn-green {
-    color: #08766d;
-    background: #eaf7f5;
-    border: 1px solid #bfe2dc;
+.btn-green{
+    color:#08766d;
+    background:#eaf7f5;
+    border:1px solid #bfe2dc
 }
 
-.btn-purple {
-    color: #5946b1;
-    background: #f2efff;
-    border: 1px solid #d8d0fb;
+.btn-purple{
+    color:#5946b1;
+    background:#f2efff;
+    border:1px solid #d8d0fb
 }
 
-.btn-teal {
-    color: #08778c;
-    background: #eaf8fa;
-    border: 1px solid #b7e0e5;
+.btn-teal{
+    color:#08778c;
+    background:#eaf8fa;
+    border:1px solid #b7e0e5
 }
 
-.btn-rose {
-    color: #a52f59;
-    background: #fff0f5;
-    border: 1px solid #f2c5d4;
+.btn-rose{
+    color:#a52f59;
+    background:#fff0f5;
+    border:1px solid #f2c5d4
 }
 
-.btn-indigo {
-    color: #4338ca;
-    background: #eef2ff;
-    border: 1px solid #c7d2fe;
+.btn-indigo{
+    color:#4338ca;
+    background:#eef2ff;
+    border:1px solid #c7d2fe
 }
 
-.btn-violet {
-    color: #6d28d9;
-    background: #f5edff;
-    border: 1px solid #ddc5fc;
+.btn-violet{
+    color:#6d28d9;
+    background:#f5edff;
+    border:1px solid #ddc5fc
 }
 
-.btn-blue:hover {
-    background: #e1f0fb;
+.btn-blue:hover{background:#e1f0fb}
+.btn-orange:hover{background:#ffecd5}
+.btn-green:hover{background:#def2ef}
+.btn-purple:hover{background:#e8e2ff}
+
+.btn-teal:hover{
+    background:#d9f2f5;
+    box-shadow:0 4px 10px rgba(12,131,151,.12)
 }
 
-.btn-orange:hover {
-    background: #ffecd5;
+.btn-rose:hover{
+    background:#ffe5ee;
+    box-shadow:0 4px 10px rgba(201,76,116,.12)
 }
 
-.btn-green:hover {
-    background: #def2ef;
+.btn-indigo:hover{
+    background:#e0e7ff;
+    box-shadow:0 4px 10px rgba(79,70,229,.12)
 }
 
-.btn-purple:hover {
-    background: #e8e2ff;
-}
-
-.btn-teal:hover {
-    background: #d9f2f5;
-    box-shadow: 0 4px 10px rgba(12,131,151,.12);
-}
-
-.btn-rose:hover {
-    background: #ffe5ee;
-    box-shadow: 0 4px 10px rgba(201,76,116,.12);
-}
-
-.btn-indigo:hover {
-    background: #e0e7ff;
-    box-shadow: 0 4px 10px rgba(79,70,229,.12);
-}
-
-.btn-violet:hover {
-    background: #ede0ff;
-    box-shadow: 0 4px 10px rgba(124,58,237,.12);
+.btn-violet:hover{
+    background:#ede0ff;
+    box-shadow:0 4px 10px rgba(124,58,237,.12)
 }
 
 /* GHI CHÚ SỬ DỤNG */
 
-.note {
-    max-width: 920px;
-    margin: 42px auto 0;
-    padding: 22px 25px;
-    background: #fff;
-    border: 1px solid #e2eaf2;
-    border-left: 4px solid #1976b9;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(38,65,90,.05);
+.note{
+    max-width:920px;
+    margin:42px auto 0;
+    padding:22px 25px;
+    background:#fff;
+    border:1px solid #e2eaf2;
+    border-left:4px solid #1976b9;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(38,65,90,.05)
 }
 
-.note p {
-    margin: 6px 0;
-    color: #4c6074;
-    font-size: 15px;
-    line-height: 1.7;
+.note p{
+    margin:6px 0;
+    color:#4c6074;
+    font-size:15px;
+    line-height:1.7
 }
 
-.note strong {
-    color: #0a579d;
-    font-weight: 600;
+.note strong{
+    color:#0a579d;
+    font-weight:600
 }
 
 /* CHÂN TRANG */
 
-footer {
-    margin-top: 52px;
-    padding: 25px 20px 24px;
-    background: #edf3f8;
-    border-top: 1px solid #dce6ef;
-    text-align: center;
-    color: #526579;
+footer{
+    margin-top:52px;
+    padding:25px 20px 24px;
+    background:#edf3f8;
+    border-top:1px solid #dce6ef;
+    text-align:center;
+    color:#526579
 }
 
-.footer-title {
-    color: #0759a5;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: .5px;
-    margin-bottom: 4px;
+.footer-title{
+    color:#0759a5;
+    font-size:17px;
+    font-weight:700;
+    letter-spacing:.5px;
+    margin-bottom:4px
 }
 
-.author-line {
-    color: #42586e;
-    font-size: 15px;
-    line-height: 1.55;
-    margin-bottom: 11px;
+.author-line{
+    color:#42586e;
+    font-size:15px;
+    line-height:1.55;
+    margin-bottom:11px
 }
 
-.author-name {
-    color: #0759a5;
-    font-weight: 700;
+.author-name{
+    color:#0759a5;
+    font-weight:700
 }
 
-.ai-info {
-    max-width: 720px;
-    margin: 0 auto 11px;
-    padding: 10px 18px;
-    background: #f8fafc;
-    border-top: 1px solid #d6e1eb;
-    border-bottom: 1px solid #d6e1eb;
-    text-align: center;
+.ai-info{
+    max-width:720px;
+    margin:0 auto 11px;
+    padding:10px 18px;
+    background:#f8fafc;
+    border-top:1px solid #d6e1eb;
+    border-bottom:1px solid #d6e1eb;
+    text-align:center
 }
 
-.ai-heading {
-    color: #345f85;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 4px;
+.ai-heading{
+    color:#345f85;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:4px
 }
 
-.ai-symbol {
-    color: #547b9d;
-    margin-right: 5px;
+.ai-symbol{
+    color:#547b9d;
+    margin-right:5px
 }
 
-.ai-text {
-    color: #617284;
-    font-size: 13px;
-    line-height: 1.55;
+.ai-text{
+    color:#617284;
+    font-size:13px;
+    line-height:1.55
 }
 
-.ai-text div {
-    margin: 0;
+.ai-text div{margin:0}
+
+.footer-purpose{
+    color:#596c7e;
+    font-size:14px;
+    line-height:1.5;
+    margin-top:0
 }
 
-.footer-purpose {
-    color: #596c7e;
-    font-size: 14px;
-    line-height: 1.5;
-    margin-top: 0;
+.school-year{
+    color:#345f85;
+    font-size:14px;
+    font-weight:600;
+    margin-top:2px
 }
 
-.school-year {
-    color: #345f85;
-    font-size: 14px;
-    font-weight: 600;
-    margin-top: 2px;
-}
+/* TƯƠNG THÍCH THIẾT BỊ */
 
-/* TƯƠNG THÍCH MÁY TÍNH BẢNG VÀ ĐIỆN THOẠI */
-
-@media (max-width: 950px) {
-    .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+@media(max-width:950px){
+    .grid{
+        grid-template-columns:repeat(2,minmax(0,1fr))
     }
 }
 
-@media (max-width: 700px) {
+@media(max-width:700px){
+    header{padding:38px 15px}
+    header h1{font-size:27px}
+    header h2{font-size:18px;line-height:1.5}
+    header p{font-size:15px}
 
-    header {
-        padding: 38px 15px;
+    .container{
+        margin:28px auto;
+        padding:0 15px
     }
 
-    header h1 {
-        font-size: 27px;
+    .intro h2{font-size:24px}
+    .grid{grid-template-columns:1fr}
+    .card{padding:24px}
+    .card h3{font-size:20px}
+    footer{padding:22px 15px}
+
+    .ai-info{
+        max-width:100%;
+        padding:9px 8px;
+        margin-bottom:9px
     }
 
-    header h2 {
-        font-size: 18px;
-        line-height: 1.5;
-    }
-
-    header p {
-        font-size: 15px;
-    }
-
-    .container {
-        margin: 28px auto;
-        padding: 0 15px;
-    }
-
-    .intro h2 {
-        font-size: 24px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .card {
-        padding: 24px;
-    }
-
-    .card h3 {
-        font-size: 20px;
-    }
-
-    footer {
-        padding: 22px 15px;
-    }
-
-    .ai-info {
-        max-width: 100%;
-        padding: 9px 8px;
-        margin-bottom: 9px;
-    }
-
-    .ai-heading {
-        font-size: 13.5px;
-    }
-
-    .ai-text {
-        font-size: 12.5px;
-    }
+    .ai-heading{font-size:13.5px}
+    .ai-text{font-size:12.5px}
 }
 </style>
 </head>
@@ -590,329 +496,321 @@ footer {
 <body>
 
 <header>
-
     <h1>KHO HỌC LIỆU SỐ</h1>
-
     <h2>TOÁN – KHOA HỌC TỰ NHIÊN THCS</h2>
-
     <p>Học liệu hỗ trợ dạy học, luyện tập và tự học</p>
-
 </header>
 
 <main class="container">
 
-    <section class="intro">
+<section class="intro">
 
-        <h2>Học liệu tương tác</h2>
+    <h2>Học liệu tương tác</h2>
+
+    <p>
+        Các học liệu được thiết kế nhằm hỗ trợ tổ chức hoạt động học,
+        hình thành kiến thức, luyện tập, củng cố và vận dụng;
+        góp phần phát triển năng lực và khả năng tự học của học sinh.
+    </p>
+
+</section>
+
+<section class="grid">
+
+    <!-- HỌC LIỆU 1 -->
+
+    <article class="card card-blue">
+
+        <div class="icon-box icon-blue">🚍</div>
+
+        <span class="tag tag-blue">
+            Toán 9 · Luyện tập và vận dụng
+        </span>
+
+        <h3>Chuyến xe Đại số 9</h3>
 
         <p>
-            Các học liệu được thiết kế nhằm hỗ trợ tổ chức hoạt động học,
-            hình thành kiến thức, luyện tập, củng cố và vận dụng;
-            góp phần phát triển năng lực và khả năng tự học của học sinh.
+            Hỗ trợ học sinh củng cố, luyện tập và vận dụng
+            kiến thức Đại số lớp 9 thuộc Chương I thông qua
+            hệ thống nhiệm vụ tương tác; rèn luyện năng lực
+            giải quyết vấn đề toán học, sử dụng công cụ và
+            phương tiện học toán; tăng cường khả năng tự học.
         </p>
 
-    </section>
+        <a class="btn btn-blue" href="Chuyenxe.html">
+            Khám phá học liệu&nbsp; →
+        </a>
 
-    <section class="grid">
+    </article>
 
-        <!-- HỌC LIỆU 1 -->
+    <!-- HỌC LIỆU 2 -->
 
-        <article class="card card-blue">
+    <article class="card card-orange">
 
-            <div class="icon-box icon-blue">🚍</div>
+        <div class="icon-box icon-orange">🧪</div>
 
-            <span class="tag tag-blue">
-                Toán 9 · Luyện tập và vận dụng
-            </span>
+        <span class="tag tag-orange">
+            Toán 9 · Hình thành kiến thức
+        </span>
 
-            <h3>Chuyến xe Đại số 9</h3>
-
-            <p>
-                Hỗ trợ học sinh củng cố, luyện tập và vận dụng
-                kiến thức Đại số lớp 9 thuộc Chương I thông qua
-                hệ thống nhiệm vụ tương tác; rèn luyện năng lực
-                giải quyết vấn đề toán học, sử dụng công cụ và
-                phương tiện học toán; tăng cường khả năng tự học.
-            </p>
-
-            <a class="btn btn-blue" href="Chuyenxe.html">
-                Khám phá học liệu&nbsp; →
-            </a>
-
-        </article>
-
-        <!-- HỌC LIỆU 2 -->
-
-        <article class="card card-orange">
-
-            <div class="icon-box icon-orange">🧪</div>
-
-            <span class="tag tag-orange">
-                Toán 9 · Hình thành kiến thức
-            </span>
-
-            <h3>Phòng thí nghiệm hợp kim</h3>
-
-            <p>
-                Học liệu tương tác hỗ trợ học sinh hình thành
-                quy trình giải bài toán bằng cách lập hệ phương trình.
-                Qua các thử thách, học sinh phân tích dữ kiện,
-                chọn ẩn, lập hệ, giải hệ, kiểm tra nghiệm
-                và trả lời bài toán.
-            </p>
-
-            <a class="btn btn-orange" href="Phongthinghiemhopkim.html">
-                Khám phá học liệu&nbsp; →
-            </a>
-
-        </article>
-
-        <!-- HỌC LIỆU 3 -->
-
-        <article class="card card-green">
-
-            <div class="icon-box icon-green">🔬</div>
-
-            <span class="tag tag-green">
-                KHTN 9 · Khám phá và luyện tập
-            </span>
-
-            <h3>Lens Explorer – Khám phá thấu kính</h3>
-
-            <p>
-                Học liệu tương tác và mô phỏng giúp học sinh
-                khám phá trục chính, quang tâm, tiêu điểm,
-                tiêu cự và đường truyền tia sáng qua thấu kính
-                thông qua chuỗi nhiệm vụ trực quan,
-                có tích hợp tiếng Anh.
-            </p>
-
-            <a class="btn btn-green" href="Khamphathaukinh.html">
-                Khám phá học liệu&nbsp; →
-            </a>
-
-        </article>
-
-        <!-- HỌC LIỆU 4 -->
-
-        <article class="card card-purple">
-
-            <div class="icon-box icon-purple">⚡</div>
-
-            <span class="tag tag-purple">
-                KHTN 9 · Khám phá kiến thức và luyện tập
-            </span>
-
-            <h3>Điện trở – Định luật Ohm</h3>
-
-            <p>
-                Học liệu tương tác giúp học sinh tìm hiểu
-                điện trở và định luật Ohm, khám phá đồ thị
-                cường độ dòng điện theo hiệu điện thế qua mô phỏng;
-                luyện tập 8 dạng bài với câu hỏi trắc nghiệm,
-                lời giải chi tiết và lịch sử kết quả.
-            </p>
-
-            <a class="btn btn-purple" href="DientroDinhluatOhm.html">
-                Khám phá học liệu&nbsp; →
-            </a>
-
-        </article>
-
-        <!-- HỌC LIỆU 5 -->
-
-        <article class="card card-teal">
-
-            <div class="icon-box icon-teal">🔌</div>
-
-            <span class="tag tag-teal">
-                KHTN 9 · Mô phỏng thí nghiệm
-            </span>
-
-            <h3>Thí nghiệm tương tác – Khám phá điện trở</h3>
-
-            <p>
-                Mô phỏng thí nghiệm Bài 11 (trang 53),
-                giúp học sinh lựa chọn các điện trở,
-                thao tác đóng/ngắt công tắc,
-                quan sát độ sáng bóng đèn,
-                ghi nhận kết quả vào Bảng 11.1
-                và rút ra nhận xét về tác dụng cản trở
-                dòng điện của điện trở.
-            </p>
-
-            <a class="btn btn-teal" href="ThinghiemDientroBai11.html">
-                Khám phá học liệu&nbsp; →
-            </a>
-
-        </article>
-
-        <!-- HỌC LIỆU 6 -->
-
-        <article class="card card-rose">
-
-            <div class="icon-box icon-rose">❤️</div>
-
-            <span class="tag tag-rose">
-                Toán 9 · Khám phá, luyện tập và ôn tập
-            </span>
-
-            <h3>Khám phá phương trình</h3>
-
-            <p>
-                Học liệu tương tác hỗ trợ học sinh tự học
-                Bài 4, Chương II: phương trình quy về phương trình
-                bậc nhất một ẩn. Khám phá kiến thức,
-                mô phỏng quy trình giải, luyện tập có hướng dẫn,
-                ôn tập theo ba dạng thức câu hỏi
-                và theo dõi kết quả học tập.
-            </p>
-
-            <a class="btn btn-rose" href="Bai4Toan9.html">
-                Khám phá học liệu&nbsp; →
-            </a>
-
-        </article>
-
-        <!-- HỌC LIỆU 7 -->
-
-        <article class="card card-indigo">
-
-            <div class="icon-box icon-indigo"
-                 role="img"
-                 aria-label="Căn bậc hai của x">
-
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="42"
-                     height="42"
-                     viewBox="0 0 48 48"
-                     aria-hidden="true"
-                     focusable="false">
-
-                    <path d="M4 26 L9 23 L16 37 L24 10 H44"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.8"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"/>
-
-                    <path d="M28 22 L39 33 M39 22 L28 33"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.8"
-                          stroke-linecap="round"/>
-
-                </svg>
-
-            </div>
-
-            <span class="tag tag-indigo">
-                Toán 9 · Mô phỏng và tương tác
-            </span>
-
-            <h3>Bài 7. Căn bậc hai và căn thức bậc hai</h3>
-
-            <p>
-                Học liệu hỗ trợ học sinh khám phá căn bậc hai,
-                thực hành máy tính cầm tay, kiểm chứng hằng đẳng thức,
-                tìm điều kiện xác định của căn thức bậc hai
-                và luyện tập trắc nghiệm.
-                Phục vụ giáo viên tổ chức dạy học
-                và học sinh tự học.
-            </p>
-
-            <a class="btn btn-indigo"
-               href="Bai7Canbachai.Canthucbachai.html">
-                Khám phá học liệu&nbsp; →
-            </a>
-
-        </article>
-
-        <!-- HỌC LIỆU 8: BÀI 9 -->
-
-        <article class="card card-violet">
-
-            <div class="icon-box icon-violet"
-                 role="img"
-                 aria-label="Căn bậc hai của 2x">
-
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="44"
-                     height="44"
-                     viewBox="0 0 52 52"
-                     aria-hidden="true"
-                     focusable="false">
-
-                    <!-- Dấu căn đầy đủ nét móc và nét ngang -->
-
-                    <path d="M4 27 L10 24 L17 42 L25 10 H48"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.8"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"/>
-
-                    <!-- Biểu thức 2x dưới dấu căn -->
-
-                    <path d="M28 23 C28 17 37 17 37 23
-                             C37 27 29 30 28 35 H37
-                             M41 24 L48 35 M48 24 L41 35"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.3"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"/>
-
-                </svg>
-
-            </div>
-
-            <span class="tag tag-violet">
-                Toán 9 · Tự học và ôn thi vào 10
-            </span>
-
-            <h3>
-                Bài 9. Biến đổi đơn giản và rút gọn
-                biểu thức chứa căn thức bậc hai
-            </h3>
-
-            <p>
-                Học liệu tương tác giúp học sinh khám phá
-                và kiểm chứng các quy tắc biến đổi căn thức;
-                luyện tập theo từng dạng bài với gợi ý,
-                lời giải và chấm điểm tự động.
-                Gồm 30 câu luyện tập cơ bản và 10 câu
-                trắc nghiệm đúng – sai ôn thi vào lớp 10,
-                hỗ trợ phân tích lỗi sai và tự đánh giá.
-            </p>
-
-            <a class="btn btn-violet"
-               href="Bai9.Biendoivarutgonbieuthucchuaca.html">
-                Khám phá học liệu&nbsp; →
-            </a>
-
-        </article>
-
-    </section>
-
-    <!-- PHẠM VI SỬ DỤNG -->
-
-    <section class="note">
+        <h3>Phòng thí nghiệm hợp kim</h3>
 
         <p>
-            <strong>Phạm vi sử dụng:</strong>
-            Hỗ trợ tổ chức hoạt động dạy học,
-            hình thành kiến thức, luyện tập, củng cố,
-            vận dụng và tự học.
+            Học liệu tương tác hỗ trợ học sinh hình thành
+            quy trình giải bài toán bằng cách lập hệ phương trình.
+            Qua các thử thách, học sinh phân tích dữ kiện,
+            chọn ẩn, lập hệ, giải hệ, kiểm tra nghiệm
+            và trả lời bài toán.
         </p>
+
+        <a class="btn btn-orange" href="Phongthinghiemhopkim.html">
+            Khám phá học liệu&nbsp; →
+        </a>
+
+    </article>
+
+    <!-- HỌC LIỆU 3 -->
+
+    <article class="card card-green">
+
+        <div class="icon-box icon-green">🔬</div>
+
+        <span class="tag tag-green">
+            KHTN 9 · Khám phá và luyện tập
+        </span>
+
+        <h3>Lens Explorer – Khám phá thấu kính</h3>
 
         <p>
-            Kho học liệu được tiếp tục cập nhật
-            và bổ sung các sản phẩm phù hợp
-            với quá trình dạy học.
+            Học liệu tương tác và mô phỏng giúp học sinh
+            khám phá trục chính, quang tâm, tiêu điểm,
+            tiêu cự và đường truyền tia sáng qua thấu kính
+            thông qua chuỗi nhiệm vụ trực quan,
+            có tích hợp tiếng Anh.
         </p>
 
-    </section>
+        <a class="btn btn-green" href="Khamphathaukinh.html">
+            Khám phá học liệu&nbsp; →
+        </a>
+
+    </article>
+
+    <!-- HỌC LIỆU 4 -->
+
+    <article class="card card-purple">
+
+        <div class="icon-box icon-purple">⚡</div>
+
+        <span class="tag tag-purple">
+            KHTN 9 · Khám phá kiến thức và luyện tập
+        </span>
+
+        <h3>Điện trở – Định luật Ohm</h3>
+
+        <p>
+            Học liệu tương tác giúp học sinh tìm hiểu
+            điện trở và định luật Ohm, khám phá đồ thị
+            cường độ dòng điện theo hiệu điện thế qua mô phỏng;
+            luyện tập 8 dạng bài với câu hỏi trắc nghiệm,
+            lời giải chi tiết và lịch sử kết quả.
+        </p>
+
+        <a class="btn btn-purple" href="DientroDinhluatOhm.html">
+            Khám phá học liệu&nbsp; →
+        </a>
+
+    </article>
+
+    <!-- HỌC LIỆU 5 -->
+
+    <article class="card card-teal">
+
+        <div class="icon-box icon-teal">🔌</div>
+
+        <span class="tag tag-teal">
+            KHTN 9 · Mô phỏng thí nghiệm
+        </span>
+
+        <h3>Thí nghiệm tương tác – Khám phá điện trở</h3>
+
+        <p>
+            Mô phỏng thí nghiệm Bài 11 (trang 53),
+            giúp học sinh lựa chọn các điện trở,
+            thao tác đóng/ngắt công tắc,
+            quan sát độ sáng bóng đèn,
+            ghi nhận kết quả vào Bảng 11.1
+            và rút ra nhận xét về tác dụng cản trở
+            dòng điện của điện trở.
+        </p>
+
+        <a class="btn btn-teal" href="ThinghiemDientroBai11.html">
+            Khám phá học liệu&nbsp; →
+        </a>
+
+    </article>
+
+    <!-- HỌC LIỆU 6 -->
+
+    <article class="card card-rose">
+
+        <div class="icon-box icon-rose">❤️</div>
+
+        <span class="tag tag-rose">
+            Toán 9 · Khám phá, luyện tập và ôn tập
+        </span>
+
+        <h3>Khám phá phương trình</h3>
+
+        <p>
+            Học liệu tương tác hỗ trợ học sinh tự học
+            Bài 4, Chương II: phương trình quy về phương trình
+            bậc nhất một ẩn. Khám phá kiến thức,
+            mô phỏng quy trình giải, luyện tập có hướng dẫn,
+            ôn tập theo ba dạng thức câu hỏi
+            và theo dõi kết quả học tập.
+        </p>
+
+        <a class="btn btn-rose" href="Bai4Toan9.html">
+            Khám phá học liệu&nbsp; →
+        </a>
+
+    </article>
+
+    <!-- HỌC LIỆU 7 -->
+
+    <article class="card card-indigo">
+
+        <div class="icon-box icon-indigo"
+             role="img"
+             aria-label="Căn bậc hai của x">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="42"
+                 height="42"
+                 viewBox="0 0 48 48"
+                 aria-hidden="true"
+                 focusable="false">
+
+                <path d="M4 26 L9 23 L16 37 L24 10 H44"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M28 22 L39 33 M39 22 L28 33"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.8"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </div>
+
+        <span class="tag tag-indigo">
+            Toán 9 · Mô phỏng và tương tác
+        </span>
+
+        <h3>Bài 7. Căn bậc hai và căn thức bậc hai</h3>
+
+        <p>
+            Học liệu hỗ trợ học sinh khám phá căn bậc hai,
+            thực hành máy tính cầm tay, kiểm chứng hằng đẳng thức,
+            tìm điều kiện xác định của căn thức bậc hai
+            và luyện tập trắc nghiệm.
+            Phục vụ giáo viên tổ chức dạy học
+            và học sinh tự học.
+        </p>
+
+        <a class="btn btn-indigo"
+           href="Bai7Canbachai.Canthucbachai.html">
+            Khám phá học liệu&nbsp; →
+        </a>
+
+    </article>
+
+    <!-- HỌC LIỆU 8: BÀI 9 -->
+
+    <article class="card card-violet">
+
+        <div class="icon-box icon-violet"
+             role="img"
+             aria-label="Căn bậc hai của 2x">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="44"
+                 height="44"
+                 viewBox="0 0 52 52"
+                 aria-hidden="true"
+                 focusable="false">
+
+                <path d="M4 27 L10 24 L17 42 L25 10 H48"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M28 23 C28 17 37 17 37 23
+                         C37 27 29 30 28 35 H37
+                         M41 24 L48 35 M48 24 L41 35"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+            </svg>
+
+        </div>
+
+        <span class="tag tag-violet">
+            Toán 9 · Tự học và ôn thi vào 10
+        </span>
+
+        <h3>
+            Bài 9. Biến đổi đơn giản và rút gọn
+            biểu thức chứa căn thức bậc hai
+        </h3>
+
+        <p>
+            Học liệu tương tác giúp học sinh khám phá
+            và kiểm chứng các quy tắc biến đổi căn thức;
+            luyện tập theo từng dạng bài với gợi ý,
+            lời giải và chấm điểm tự động.
+            Gồm 30 câu luyện tập cơ bản và 10 câu
+            trắc nghiệm đúng – sai ôn thi vào lớp 10,
+            hỗ trợ phân tích lỗi sai và tự đánh giá.
+        </p>
+
+        <a class="btn btn-violet"
+           href="Bai9.Biendoivarutgonbieuthucchuacanthucbachai.html">
+            Khám phá học liệu&nbsp; →
+        </a>
+
+    </article>
+
+</section>
+
+<!-- PHẠM VI SỬ DỤNG -->
+
+<section class="note">
+
+    <p>
+        <strong>Phạm vi sử dụng:</strong>
+        Hỗ trợ tổ chức hoạt động dạy học,
+        hình thành kiến thức, luyện tập, củng cố,
+        vận dụng và tự học.
+    </p>
+
+    <p>
+        Kho học liệu được tiếp tục cập nhật
+        và bổ sung các sản phẩm phù hợp
+        với quá trình dạy học.
+    </p>
+
+</section>
 
 </main>
 
