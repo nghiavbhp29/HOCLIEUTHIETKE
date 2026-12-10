@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 7: Căn Bậc Hai Và Căn Thức Bậc Hai - Học Liệu Mô Phỏng &amp; Tương Tác</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- MathJax 3 Configuration & Library -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            svg: { fontCache: 'local' },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; }
+            .shadow-lg, .shadow-md, .shadow-sm, .shadow-xl { box-shadow: none !important; }
+            .border { border-color: #cbd5e1 !important; }
+            .solution-box { display: block !important; }
+        }
+        /* Custom range slider styling */
+        input[type="range"] {
+            accent-color: #4f46e5;
+        }
+        .dark input[type="range"] {
+            accent-color: #818cf8;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.04);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.35);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.65);
+        }
+        /* Calculator key press effect */
+        .calc-key {
+            transition: transform 0.08s ease, background-color 0.12s ease;
+        }
+        .calc-key:active {
+            transform: scale(0.94);
+        }
+        /* MathJax SVG: giữ trọn nét móc và thanh ngang của dấu căn. */
+        mjx-container[jax="SVG"] { line-height: normal; }
+        mjx-container[jax="SVG"] > svg { overflow: visible; }
+        .radical-logo { width: 28px; height: 28px; flex-shrink: 0; overflow: visible; }
+        .radical-key { width: 40px; height: 30px; flex-shrink: 0; overflow: visible; }
+        .hero-formula { font-size: clamp(1.35rem, 6vw, 2.25rem); line-height: 1.65; padding: .2em; max-width: 100%; overflow-x: auto; }
+        .sim-nav-btn { min-width: 0; }
+        .sim-nav-btn > div { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.5; }
+        #calc-expr-display, #calc-result-display {
+            min-height: 64px; padding: 8px 4px; line-height: 1.55;
+            display: block; text-align: right; white-space: nowrap;
+            overflow-x: auto; overflow-y: auto;
+        }
+        #calc-expr-display mjx-container, #calc-result-display mjx-container { margin: .15em .1em; }
+        #question-text, #options-container button > span:last-child, .solution-box,
+        #drop-math-feedback, #sqrt-explore-feedback, #id-flow-1, #id-flow-2,
+        #id-expr-board, #tri-feedback, #dom-feedback, #solutions-list-container > div {
+            min-width: 0; overflow-x: auto; padding-bottom: .25em;
+        }
+        @media (max-width: 480px) {
+            .radical-key { width: 34px; height: 26px; }
+            .sim-nav-btn mjx-container { font-size: 92% !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen font-sans transition-colors duration-200">
+
+    <!-- ================= STICKY TOP NAVIGATION HEADER ================= -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Brand Logo & Title -->
+                <div class="flex items-center space-x-2.5 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                        <svg class="radical-logo" viewBox="0 0 48 48" role="img" aria-label="Căn bậc hai của A" focusable="false">
+                            <path d="M4 25 L9 22 L15 35 L23 10 H44" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M27 32 L34 17 L41 32 M30 26 H38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-base font-extrabold text-slate-900 dark:text-white leading-tight">Bài 7: Căn Bậc Hai &amp; Căn Thức Bậc Hai</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Học Liệu Mô Phỏng &amp; Tương Tác • Toán 9</p>
+                    </div>
+                </div>
+
+                <!-- 4 Main Navigation Tabs -->
+                <nav class="flex items-center space-x-1 overflow-x-auto py-1">
+                    <button onclick="switchTab('sim')" id="tab-btn-sim" class="tab-btn active px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center space-x-1.5 whitespace-nowrap bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                        <i class="fa-solid fa-flask"></i>
+                        <span>Mô Phỏng</span>
+                    </button>
+                    <button onclick="switchTab('theory')" id="tab-btn-theory" class="tab-btn px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center space-x-1.5 whitespace-nowrap text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Kiến Thức</span>
+                    </button>
+                    <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center space-x-1.5 whitespace-nowrap text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span>Trắc Nghiệm</span>
+                    </button>
+                    <button onclick="switchTab('info')" id="tab-btn-info" class="tab-btn px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center space-x-1.5 whitespace-nowrap text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span class="hidden md:inline">Thông Tin &amp; Hướng Dẫn</span>
+                        <span class="md:hidden">Hướng Dẫn</span>
+                    </button>
+                </nav>
+
+                <!-- Utility Actions: Dark Mode & Print -->
+                <div class="flex items-center space-x-1 shrink-0">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="Chuyển chế độ Sáng/Tối">
+                        <i id="theme-toggle-icon" class="fa-solid fa-moon text-base"></i>
+                    </button>
+                    <button onclick="window.print()" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors hidden sm:block" title="In tài liệu">
+                        <i class="fa-solid fa-print text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT CONTAINER ================= -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+
+        <!-- =====================================================================
+             TAB 1: MÔ PHỎNG TƯƠNG TÁC (MẶC ĐỊNH)
+             ===================================================================== -->
+        <div id="tab-sim" class="tab-content space-y-6">
+
+            <!-- Hero Banner (2 Columns on lg+) -->
+            <div class="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <!-- Cột trái (lg:w-2/3) -->
+                    <div class="lg:w-2/3 space-y-3">
+                        <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider">
+                            Học Liệu Số Tương Tác &amp; Mô Phỏng • Toán 9
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black leading-tight">
+                            Bài 7: Căn Bậc Hai Và Căn Thức Bậc Hai
+                        </h2>
+                        <p class="text-brand-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            Trực quan hóa thí nghiệm vật rơi tự do, khám phá khái niệm căn bậc hai, thực hành máy tính cầm tay, kiểm chứng hằng đẳng thức căn bậc hai của một bình phương và dò tìm điều kiện xác định của căn thức bậc hai.
+                        </p>
+                        <div class="pt-1 flex flex-wrap gap-3 no-print">
+                            <button onclick="scrollToSimLab()" class="bg-white text-brand-700 hover:bg-brand-50 px-4 py-2.5 rounded-xl text-sm font-bold shadow-md transition-all flex items-center space-x-2">
+                                <i class="fa-solid fa-flask"></i>
+                                <span>Bắt đầu Mô phỏng ngay</span>
+                            </button>
+                            <button onclick="switchTab('quiz')" class="bg-brand-900/40 hover:bg-brand-900/60 border border-white/30 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-md transition-all flex items-center space-x-2">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span>Luyện tập Trắc nghiệm</span>
+                            </button>
+                        </div>
+                        <p class="pt-2 text-sm sm:text-base font-bold tracking-wide text-amber-200 flex items-center space-x-2">
+                            <i class="fa-solid fa-school"></i>
+                            <span>Học liệu trường THCS Vinh Quang</span>
+                        </p>
+                    </div>
+
+                    <!-- Cột phải (lg:w-1/3): Khung kính mờ hiển thị hằng đẳng thức trọn vẹn -->
+                    <div class="lg:w-1/3 flex items-center justify-center">
+                        <div class="w-full max-w-xs py-6 px-5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 shadow-inner flex flex-col items-center justify-center text-center">
+                            <span class="text-xs uppercase tracking-widest text-brand-100 font-semibold mb-2">Hằng đẳng thức trọng tâm</span>
+                            <div class="hero-formula font-black text-white">
+                                $\sqrt{A^2} = |A|$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh điều hướng nhanh giữa 4 Phòng thí nghiệm Mô phỏng -->
+            <div id="sim-lab-anchor" class="bg-white dark:bg-slate-800 rounded-2xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm no-print">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                    <button onclick="switchSimLab(1)" id="sim-nav-1" class="sim-nav-btn active p-3 rounded-xl text-left transition-all border border-brand-500 bg-brand-50 dark:bg-brand-900/30">
+                        <div class="text-xs font-bold text-brand-600 dark:text-brand-400">Mô phỏng 1</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">Vật rơi tự do ($S=4,9t^2$)</div>
+                    </button>
+                    <button onclick="switchSimLab(2)" id="sim-nav-2" class="sim-nav-btn p-3 rounded-xl text-left transition-all border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                        <div class="text-xs font-bold text-slate-500 dark:text-slate-400">Mô phỏng 2</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">Căn bậc hai &amp; MTCT</div>
+                    </button>
+                    <button onclick="switchSimLab(3)" id="sim-nav-3" class="sim-nav-btn p-3 rounded-xl text-left transition-all border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                        <div class="text-xs font-bold text-slate-500 dark:text-slate-400">Mô phỏng 3</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">Kiểm chứng $\sqrt{A^2}=|A|$</div>
+                    </button>
+                    <button onclick="switchSimLab(4)" id="sim-nav-4" class="sim-nav-btn p-3 rounded-xl text-left transition-all border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                        <div class="text-xs font-bold text-slate-500 dark:text-slate-400">Mô phỏng 4</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">Căn thức &amp; ĐKXĐ</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= MÔ PHỎNG 1: VẬT RƠI TỰ DO ================= -->
+            <section id="sim-lab-1" class="sim-lab-panel bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Mô phỏng 1 • Tình huống mở đầu &amp; Vận dụng</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Thí Nghiệm Vật Rơi Tự Do ($S = 4,9t^2$)</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
+                        Tương tác trực quan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Canvas Mô phỏng bên trái -->
+                    <div class="lg:col-span-5 flex flex-col items-center space-y-3">
+                        <div class="w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 relative" style="height: 360px;">
+                            <canvas id="drop-canvas" class="w-full h-full block"></canvas>
+                            <!-- Live Telemetry Overlay -->
+                            <div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 shadow text-xs space-y-1">
+                                <div class="font-bold text-slate-500 dark:text-slate-400">ĐỒNG HỒ ĐO</div>
+                                <div class="font-mono text-base font-black text-brand-600 dark:text-brand-400" id="drop-live-t">0,00 s</div>
+                                <div class="text-slate-600 dark:text-slate-300">Đã rơi: <strong id="drop-live-s">0,0 m</strong></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 w-full">
+                            <button onclick="startDrop()" id="btn-drop-start" class="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-bold shadow transition flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-play"></i><span>Thả vật</span>
+                            </button>
+                            <button onclick="pauseDrop()" id="btn-drop-pause" class="flex-1 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-bold shadow transition flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-pause"></i><span>Tạm dừng</span>
+                            </button>
+                            <button onclick="resetDrop()" class="px-4 py-2.5 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white rounded-xl text-sm font-bold transition flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-rotate-left"></i><span>Đặt lại</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng điều khiển & Phản hồi Toán học bên phải -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <label for="drop-height-slider" class="text-sm font-bold text-slate-800 dark:text-slate-200">
+                                    Điều chỉnh độ cao thả vật $S$ (mét):
+                                </label>
+                                <span id="drop-height-display" class="px-3 py-1 rounded-lg bg-brand-600 text-white font-mono font-bold text-sm">122,5 m</span>
+                            </div>
+                            <input type="range" id="drop-height-slider" min="4.9" max="200" step="0.1" value="122.5" oninput="onDropHeightChange(this.value)" class="w-full cursor-pointer">
+
+                            <div>
+                                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Chọn nhanh độ cao mẫu:</div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="setDropPreset(19.6)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500 transition">$S = 19,6\text{ m}$</button>
+                                    <button onclick="setDropPreset(44.1)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500 transition">$S = 44,1\text{ m}$</button>
+                                    <button onclick="setDropPreset(122.5)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 border border-brand-400 hover:bg-brand-200 transition">$S = 122,5\text{ m}$ (Tình huống mở đầu)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phản hồi kết quả toán học -->
+                        <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 space-y-3">
+                            <h4 class="font-bold text-brand-700 dark:text-brand-300 text-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-square-root-variable"></i>
+                                <span>Phân tích Toán học &amp; Kết quả kiểm chứng</span>
+                            </h4>
+                            <div id="drop-math-feedback" class="text-sm text-slate-700 dark:text-slate-200 space-y-2 leading-relaxed">
+                                <!-- Dynamic MathJax content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= MÔ PHỎNG 2: CĂN BẬC HAI & MTCT ================= -->
+            <section id="sim-lab-2" class="sim-lab-panel hidden bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Mô phỏng 2 • Khái niệm &amp; Công cụ tính toán</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Khám Phá Căn Bậc Hai ($x^2 = a$) &amp; Máy Tính Cầm Tay</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Phần A: Trực quan hóa x^2 = a -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-4">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-sm flex items-center space-x-2">
+                                <span class="w-6 h-6 rounded-md bg-brand-600 text-white text-xs flex items-center justify-center">A</span>
+                                <span>Trực quan hóa tìm số thực $x$ sao cho $x^2 = a$</span>
+                            </h4>
+
+                            <div class="flex flex-wrap items-center gap-3">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Giá trị $a =$</label>
+                                <input type="number" id="sqrt-a-input" value="49" step="0.1" min="-25" max="150" oninput="updateSqrtExplore(this.value)" class="w-28 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 font-mono font-bold text-sm">
+                                <input type="range" id="sqrt-a-slider" min="-25" max="150" step="1" value="49" oninput="updateSqrtExplore(this.value)" class="flex-1 min-w-[140px] cursor-pointer">
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="updateSqrtExplore(49)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$a = 49$</button>
+                                <button onclick="updateSqrtExplore(81)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$a = 81$</button>
+                                <button onclick="updateSqrtExplore(121)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$a = 121$</button>
+                                <button onclick="updateSqrtExplore(0)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$a = 0$</button>
+                                <button onclick="updateSqrtExplore(-9)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-700">$a = -9$</button>
+                                <button onclick="updateSqrtExplore(11.1)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$a = 11,1$</button>
+                                <button onclick="updateSqrtExplore(7/11, '7/11')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$a = \frac{7}{11}$</button>
+                            </div>
+
+                            <!-- SVG Trục số -->
+                            <div class="w-full bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+                                <svg id="sqrt-numberline-svg" viewBox="0 0 500 105" class="w-full h-auto"></svg>
+                            </div>
+
+                            <!-- Phản hồi phân biệt căn bậc hai & căn bậc hai số học -->
+                            <div id="sqrt-explore-feedback" class="p-3.5 rounded-xl text-sm leading-relaxed"></div>
+                        </div>
+                    </div>
+
+                    <!-- Phần B: Mô phỏng Máy tính cầm tay (MTCT) -->
+                    <div class="lg:col-span-5">
+                        <div class="p-4 rounded-xl bg-slate-800 dark:bg-slate-950 text-white border border-slate-700 shadow-lg space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-xs uppercase tracking-wider text-indigo-300 flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-calculator"></i>
+                                    <span>Phần B: Mô phỏng MTCT</span>
+                                </h4>
+                                <select id="calc-round-mode" onchange="calcEvaluate(false)" class="text-xs bg-slate-700 text-white rounded-lg px-2 py-1 border border-slate-600 outline-none">
+                                    <option value="2">Làm tròn 2 chữ số thập phân</option>
+                                    <option value="4">Làm tròn 4 chữ số thập phân</option>
+                                    <option value="full">Hiển thị đầy đủ</option>
+                                </select>
+                            </div>
+
+                            <!-- Màn hình LCD -->
+                            <div class="bg-emerald-950/90 border-2 border-slate-600 rounded-xl px-3.5 py-2.5 text-right space-y-1 shadow-inner">
+                                <div id="calc-expr-display" class="text-base sm:text-lg text-emerald-200 min-h-[44px] flex items-center justify-end overflow-x-auto">$\sqrt{11,1}$</div>
+                                <div id="calc-result-display" class="font-mono text-xl sm:text-2xl font-bold text-emerald-300 min-h-[36px] flex items-center justify-end overflow-x-auto">3,33</div>
+                            </div>
+
+                            <!-- Nút hướng dẫn mẫu -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="runCalcDemo('11.1')" class="flex-1 py-1.5 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold transition">Mẫu: $\sqrt{11,1}$</button>
+                                <button onclick="runCalcDemo('7/11')" class="flex-1 py-1.5 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold transition">Mẫu: $\sqrt{\frac{7}{11}}$</button>
+                            </div>
+
+                            <!-- Bàn phím MTCT -->
+                            <div class="grid grid-cols-4 gap-2 text-sm font-bold">
+                                <button onclick="calcPress('√')" class="calc-key py-2.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white flex items-center justify-center" title="Căn bậc hai" aria-label="Nhập căn bậc hai">
+                                    <svg viewBox="0 0 48 36" class="radical-key" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M3 19 L9 16 L15 29 L23 5 H45" />
+                                        <rect x="27" y="11" width="13" height="13" rx="1.4" stroke-width="1.7" />
+                                    </svg>
+                                </button>
+                                <button onclick="calcPress('/')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-amber-300">a/b</button>
+                                <button onclick="calcToggleSD()" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-sky-300">S⇔D</button>
+                                <button onclick="calcClear()" class="calc-key py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white">AC</button>
+
+                                <button onclick="calcPress('7')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">7</button>
+                                <button onclick="calcPress('8')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">8</button>
+                                <button onclick="calcPress('9')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">9</button>
+                                <button onclick="calcBackspace()" class="calc-key py-2.5 rounded-lg bg-slate-600 hover:bg-slate-500"><i class="fa-solid fa-delete-left"></i></button>
+
+                                <button onclick="calcPress('4')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">4</button>
+                                <button onclick="calcPress('5')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">5</button>
+                                <button onclick="calcPress('6')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">6</button>
+                                <button onclick="calcPress('.')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">.</button>
+
+                                <button onclick="calcPress('1')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">1</button>
+                                <button onclick="calcPress('2')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">2</button>
+                                <button onclick="calcPress('3')" class="calc-key py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">3</button>
+                                <button onclick="calcEvaluate(true)" class="calc-key row-span-2 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-lg flex items-center justify-center">=</button>
+
+                                <button onclick="calcPress('0')" class="calc-key col-span-3 py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">0</button>
+                            </div>
+
+                            <!-- Kết luận từ MTCT -->
+                            <div id="calc-conclusion" class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-700 text-xs text-slate-200 leading-relaxed">
+                                Bấm <strong>Mẫu</strong> hoặc tự nhập biểu thức rồi bấm <strong>=</strong> để xem kết quả làm tròn và hai căn bậc hai.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= MÔ PHỎNG 3: HẰNG ĐẲNG THỨC √A² = |A| ================= -->
+            <section id="sim-lab-3" class="sim-lab-panel hidden bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Mô phỏng 3 • Kiểm chứng tính chất &amp; Hằng đẳng thức</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Kiểm Chứng $\sqrt{a^2} = |a|$ Và Rút Gọn $\sqrt{(1-x)^2} = |1-x|$</h3>
+                    </div>
+                </div>
+
+                <!-- Phần A: Với số thực a -->
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm flex items-center space-x-2">
+                            <span class="w-6 h-6 rounded-md bg-brand-600 text-white text-xs flex items-center justify-center">A</span>
+                            <span>Kiểm chứng $\sqrt{a^2} = |a|$ với mọi số thực $a$</span>
+                        </h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="updateIdNum(3)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$a = 3$</button>
+                            <button onclick="updateIdNum(-3)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-300">$a = -3$</button>
+                            <button onclick="updateIdNum(5.1)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$a = 5,1$</button>
+                            <button onclick="updateIdNum(-4.9)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-300">$a = -4,9$</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-bold text-slate-700 dark:text-slate-300 shrink-0">Chọn $a$:</span>
+                        <input type="range" id="id-a-slider" min="-10" max="10" step="0.1" value="-3" oninput="updateIdNum(this.value)" class="flex-1 cursor-pointer">
+                        <span id="id-a-badge" class="px-3 py-1 rounded-lg bg-brand-600 text-white font-mono font-bold text-sm min-w-[72px] text-center">-3</span>
+                    </div>
+
+                    <!-- 2 Luồng tính song song -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800 space-y-2">
+                            <div class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400">Luồng 1: Tính $\sqrt{a^2}$</div>
+                            <div id="id-flow-1" class="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed"></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800 space-y-2">
+                            <div class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Luồng 2: Tính $|a|$ (Khoảng cách tới điểm $0$)</div>
+                            <div id="id-flow-2" class="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed"></div>
+                            <svg id="id-dist-svg" viewBox="0 0 360 65" class="w-full h-auto mt-1"></svg>
+                        </div>
+                    </div>
+                    <div id="id-a-conclusion" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 text-sm text-amber-900 dark:text-amber-200 font-medium"></div>
+                </div>
+
+                <!-- Phần B: Biểu thức √(1 - 2x + x²) = |1 - x| -->
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm flex items-center space-x-2">
+                            <span class="w-6 h-6 rounded-md bg-brand-600 text-white text-xs flex items-center justify-center">B</span>
+                            <span>Phá dấu giá trị tuyệt đối: $\sqrt{1 - 2x + x^2} = \sqrt{(1 - x)^2} = |1 - x|$</span>
+                        </h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="updateIdExpr(-1)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-300">$x = -1$ ($x < 1$)</button>
+                            <button onclick="updateIdExpr(1)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600">$x = 1$</button>
+                            <button onclick="updateIdExpr(3)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 border border-orange-300">$x = 3$ ($x > 2$)</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-bold text-slate-700 dark:text-slate-300 shrink-0">Thay đổi $x$:</span>
+                        <input type="range" id="id-x-slider" min="-5" max="6" step="0.1" value="3" oninput="updateIdExpr(this.value)" class="flex-1 cursor-pointer">
+                        <span id="id-x-badge" class="px-3 py-1 rounded-lg bg-brand-600 text-white font-mono font-bold text-sm min-w-[72px] text-center">3</span>
+                    </div>
+
+                    <div id="id-expr-board" class="p-4 rounded-xl border-2 transition-colors space-y-2 text-sm leading-relaxed"></div>
+                </div>
+            </section>
+
+            <!-- ================= MÔ PHỎNG 4: TAM GIÁC VUÔNG & ĐKXĐ ================= -->
+            <section id="sim-lab-4" class="sim-lab-panel hidden bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Mô phỏng 4 • Căn thức bậc hai &amp; Điều kiện xác định</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Hình Thành Căn Thức Bậc Hai &amp; Bộ Dò Điều Kiện Xác Định</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Phần A: Tam giác vuông ABC -->
+                    <div class="lg:col-span-5 p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-4">
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm flex items-center space-x-2">
+                            <span class="w-6 h-6 rounded-md bg-brand-600 text-white text-xs flex items-center justify-center">A</span>
+                            <span>Tam giác vuông $ABC$ ($AB = 3\text{ cm}, AC = x\text{ cm}$)</span>
+                        </h4>
+
+                        <div class="w-full bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+                            <svg id="triangle-svg" viewBox="0 0 320 200" class="w-full h-auto"></svg>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="font-semibold text-slate-700 dark:text-slate-300">Độ dài $AC = x$:</span>
+                                <span id="tri-x-val" class="font-mono font-bold text-brand-600 dark:text-brand-400">4,0 cm</span>
+                            </div>
+                            <input type="range" id="tri-x-slider" min="0.5" max="10" step="0.1" value="4" oninput="updateTriangleSim(this.value)" class="w-full cursor-pointer">
+                        </div>
+
+                        <div id="tri-feedback" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+                    </div>
+
+                    <!-- Phần B: Bộ dò Điều kiện xác định -->
+                    <div class="lg:col-span-7 p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-4">
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm flex items-center space-x-2">
+                            <span class="w-6 h-6 rounded-md bg-brand-600 text-white text-xs flex items-center justify-center">B</span>
+                            <span>Bộ dò Điều kiện xác định của căn thức $\sqrt{A}$</span>
+                        </h4>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button onclick="selectDomainExpr(0)" id="dom-btn-0" class="dom-expr-btn py-2 px-2 rounded-xl text-sm font-bold border-2 border-brand-600 bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">$\sqrt{2x - 1}$</button>
+                            <button onclick="selectDomainExpr(1)" id="dom-btn-1" class="dom-expr-btn py-2 px-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800">$\sqrt{2x + 1}$</button>
+                            <button onclick="selectDomainExpr(2)" id="dom-btn-2" class="dom-expr-btn py-2 px-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800">$\sqrt{5 - 2x}$</button>
+                            <button onclick="selectDomainExpr(3)" id="dom-btn-3" class="dom-expr-btn py-2 px-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800">$\sqrt{x + 10}$</button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">Thử $x =$:</span>
+                            <input type="number" id="dom-x-input" value="5" step="0.5" min="-15" max="15" oninput="updateDomainSim(this.value)" class="w-24 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 font-mono font-bold text-sm">
+                            <input type="range" id="dom-x-slider" min="-15" max="15" step="0.5" value="5" oninput="updateDomainSim(this.value)" class="flex-1 min-w-[120px] cursor-pointer">
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs text-slate-500 self-center mr-1">Thử nhanh:</span>
+                            <button onclick="updateDomainSim(5)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$x = 5$</button>
+                            <button onclick="updateDomainSim(0)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$x = 0$</button>
+                            <button onclick="updateDomainSim(4)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$x = 4$</button>
+                            <button onclick="updateDomainSim(2)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$x = 2$</button>
+                            <button onclick="updateDomainSim(-1)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-brand-500">$x = -1$</button>
+                        </div>
+
+                        <!-- Trục số miền xác định -->
+                        <div class="w-full bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+                            <svg id="domain-svg" viewBox="0 0 500 95" class="w-full h-auto"></svg>
+                        </div>
+
+                        <!-- Kết quả kiểm tra -->
+                        <div id="dom-feedback" class="p-4 rounded-xl text-sm leading-relaxed"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =====================================================================
+             TAB 2: KIẾN THỨC & VÍ DỤ (CHUẨN BÀI 7)
+             ===================================================================== -->
+        <div id="tab-theory" class="tab-content hidden space-y-8">
+            <!-- Phần 1: Căn bậc hai -->
+            <section class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
+                <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">1</span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Căn Bậc Hai</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                        <h4 class="font-bold text-brand-600 dark:text-brand-400 text-sm">Định nghĩa &amp; Nhận xét</h4>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">
+                            <strong>Căn bậc hai</strong> của số thực không âm $a$ là số thực $x$ sao cho $x^2 = a$.
+                        </p>
+                        <ul class="text-sm space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <li>• Số âm <strong>không có</strong> căn bậc hai.</li>
+                            <li>• Số $0$ có một căn bậc hai duy nhất là $0$.</li>
+                            <li>• Số dương $a$ có đúng hai căn bậc hai đối nhau là $\sqrt{a}$ (căn bậc hai số học của $a$) và $-\sqrt{a}$.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                        <h4 class="font-bold text-brand-600 dark:text-brand-400 text-sm">Tính bằng MTCT &amp; Tính chất</h4>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">
+                            Để tính các căn bậc hai của một số $a > 0$, chỉ cần tính $\sqrt{a}$ bằng máy tính cầm tay rồi lấy hai giá trị đối nhau $\sqrt{a}$ và $-\sqrt{a}$.
+                        </p>
+                        <div class="p-3 bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 rounded-r-lg text-sm font-bold text-amber-900 dark:text-amber-200">
+                            Tính chất: $\sqrt{a^2} = |a|$ với mọi số thực $a$.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ví dụ & Thực hành Phần 1 -->
+                <div class="space-y-3 pt-1">
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-chalkboard-user text-brand-600 mr-2"></i> Ví dụ minh họa &amp; Thực hành
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                                <span class="text-brand-600 dark:text-brand-400 font-bold">Ví dụ 1:</span> Tìm căn bậc hai của $81$ và $121$.
+                            </div>
+                            <button onclick="toggleSolution('t-sol-1', this)" class="no-print text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"><i class="fa-solid fa-eye mr-1"></i>Xem lời giải</button>
+                            <div id="t-sol-1" class="solution-box hidden p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
+                                <p>• Ta có $\sqrt{81} = 9$ nên $81$ có hai căn bậc hai là $9$ và $-9$.</p>
+                                <p>• Ta có $\sqrt{121} = 11$ nên $121$ có hai căn bậc hai là $11$ và $-11$.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                                <span class="text-brand-600 dark:text-brand-400 font-bold">Ví dụ 2:</span> Dùng máy tính cầm tay tính căn bậc hai của $11,1$ và $\dfrac{7}{11}$ (làm tròn đến chữ số thập phân thứ hai).
+                            </div>
+                            <button onclick="toggleSolution('t-sol-2', this)" class="no-print text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"><i class="fa-solid fa-eye mr-1"></i>Xem lời giải</button>
+                            <div id="t-sol-2" class="solution-box hidden p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
+                                <p>• Ta có $\sqrt{11,1} \approx 3,33166625 \approx 3,33$. Vậy căn bậc hai của $11,1$ là $3,33$ và $-3,33$.</p>
+                                <p>• Ta có $\sqrt{\dfrac{7}{11}} \approx 0,79772403 \approx 0,80$. Vậy căn bậc hai của $\dfrac{7}{11}$ là $0,80$ và $-0,80$.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                                <span class="text-brand-600 dark:text-brand-400 font-bold">Ví dụ 3:</span> Không sử dụng MTCT, tính:<br>
+                                a) $1 - \sqrt{2} + \sqrt{(1+\sqrt{2})^2}$ &nbsp;&nbsp; b) $\sqrt{(-3)^2} + 3$<br>
+                                c) $\sqrt{6^2}$; $\sqrt{(-5)^2}$; $\sqrt{5} - \sqrt{(\sqrt{5}-1)^2}$
+                            </div>
+                            <button onclick="toggleSolution('t-sol-3', this)" class="no-print text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"><i class="fa-solid fa-eye mr-1"></i>Xem lời giải</button>
+                            <div id="t-sol-3" class="solution-box hidden p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
+                                <p>a) $\sqrt{(1+\sqrt{2})^2} = |1+\sqrt{2}| = 1+\sqrt{2}$ nên $1 - \sqrt{2} + (1+\sqrt{2}) = 2$.</p>
+                                <p>b) $\sqrt{(-3)^2} = |-3| = 3$ nên $\sqrt{(-3)^2} + 3 = 3 + 3 = 6$.</p>
+                                <p>c) $\sqrt{6^2} = |6| = 6$; $\sqrt{(-5)^2} = |-5| = 5$;<br>
+                                Vì $\sqrt{5} > 1$ nên $\sqrt{5} - 1 > 0$, do đó $\sqrt{5} - \sqrt{(\sqrt{5}-1)^2} = \sqrt{5} - (\sqrt{5}-1) = 1$.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                                <span class="text-brand-600 dark:text-brand-400 font-bold">Ví dụ 4:</span> So sánh $3$ và $\sqrt{10}$ bằng hai cách.
+                            </div>
+                            <button onclick="toggleSolution('t-sol-4', this)" class="no-print text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"><i class="fa-solid fa-eye mr-1"></i>Xem lời giải</button>
+                            <div id="t-sol-4" class="solution-box hidden p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
+                                <p>• <strong>Cách 1 (Dùng MTCT):</strong> Ta có $\sqrt{10} \approx 3,162 > 3$ nên $3 < \sqrt{10}$.</p>
+                                <p>• <strong>Cách 2 (Dùng tính chất):</strong> Ta có $3 = \sqrt{9}$. Vì $0 \le 9 < 10$ nên $\sqrt{9} < \sqrt{10}$, suy ra $3 < \sqrt{10}$.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phần 2: Căn thức bậc hai và Hằng đẳng thức -->
+            <section class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
+                <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">2</span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Căn Thức Bậc Hai &amp; Hằng Đẳng Thức $\sqrt{A^2} = |A|$</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <h4 class="font-bold text-brand-600 dark:text-brand-400 text-sm">Căn thức bậc hai &amp; Điều kiện xác định</h4>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">
+                            <strong>Căn thức bậc hai</strong> là biểu thức có dạng $\sqrt{A}$, trong đó $A$ là một biểu thức đại số ($A$ gọi là biểu thức lấy căn hay biểu thức dưới dấu căn).
+                        </p>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">
+                            $\sqrt{A}$ xác định khi $A$ lấy giá trị không âm và ta thường viết là $A \ge 0$. Ta nói $A \ge 0$ là <strong>điều kiện xác định</strong> (hay điều kiện có nghĩa) của $\sqrt{A}$.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <h4 class="font-bold text-brand-600 dark:text-brand-400 text-sm">Hằng đẳng thức $\sqrt{A^2} = |A|$</h4>
+                        <div class="p-3 bg-indigo-50 dark:bg-indigo-900/20 border-l-4 border-brand-500 rounded-r-lg text-sm font-semibold text-brand-900 dark:text-brand-200 space-y-1.5">
+                            <div>• Với $A \ge 0$ ta có $\sqrt{A} \ge 0$ và $(\sqrt{A})^2 = A$.</div>
+                            <div>• Với mọi biểu thức $A$, ta có $\sqrt{A^2} = |A|$.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ví dụ & Thực hành Phần 2 -->
+                <div class="space-y-3 pt-1">
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-chalkboard-user text-brand-600 mr-2"></i> Ví dụ minh họa, Thực hành &amp; Vận dụng
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                                <span class="text-brand-600 dark:text-brand-400 font-bold">Ví dụ 5:</span> Tìm điều kiện xác định và tính giá trị các căn thức:<br>
+                                a) $\sqrt{2x+1}$ tại $x = 0$ và $x = 4$.<br>
+                                b) $\sqrt{5-2x}$ tại $x = 2$.<br>
+                                c) $\sqrt{x+10}$ tại $x = -1$.
+                            </div>
+                            <button onclick="toggleSolution('t-sol-5', this)" class="no-print text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"><i class="fa-solid fa-eye mr-1"></i>Xem lời giải</button>
+                            <div id="t-sol-5" class="solution-box hidden p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
+                                <p>a) ĐKXĐ: $2x + 1 \ge 0$ hay $x \ge -\frac{1}{2}$. Tại $x = 0$ giá trị là $\sqrt{1} = 1$; tại $x = 4$ giá trị là $\sqrt{9} = 3$.</p>
+                                <p>b) ĐKXĐ: $5 - 2x \ge 0$ hay $x \le \frac{5}{2}$. Tại $x = 2$ (thỏa mãn ĐKXĐ), giá trị là $\sqrt{5 - 2\cdot 2} = 1$.</p>
+                                <p>c) ĐKXĐ: $x + 10 \ge 0$ hay $x \ge -10$. Tại $x = -1$ (thỏa mãn ĐKXĐ), giá trị là $\sqrt{-1 + 10} = \sqrt{9} = 3$.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                                <span class="text-brand-600 dark:text-brand-400 font-bold">Ví dụ 6:</span> Rút gọn các biểu thức sau:<br>
+                                a) $(\sqrt{1-x})^2$ với $x < 0$.<br>
+                                b) $\sqrt{1 - 2x + x^2}$ với $x > 2$.<br>
+                                c) $x\sqrt{x^6}$ với $x < 0$.
+                            </div>
+                            <button onclick="toggleSolution('t-sol-6', this)" class="no-print text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"><i class="fa-solid fa-eye mr-1"></i>Xem lời giải</button>
+                            <div id="t-sol-6" class="solution-box hidden p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
+                                <p>a) Vì $x < 0$ nên $1 - x > 0$. Do đó $(\sqrt{1-x})^2 = 1 - x$.</p>
+                                <p>b) $\sqrt{1 - 2x + x^2} = \sqrt{(1-x)^2} = |1-x|$. Vì $x > 2$ nên $1 - x < 0$, do đó $|1-x| = -(1-x) = x - 1$.</p>
+                                <p>c) $x\sqrt{x^6} = x\sqrt{(x^3)^2} = x|x^3|$. Vì $x < 0$ nên $x^3 < 0$, suy ra $|x^3| = -x^3$. Vậy $x\sqrt{x^6} = x(-x^3) = -x^4$.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                                <span class="text-brand-600 dark:text-brand-400 font-bold">Ví dụ 7:</span> Rút gọn các biểu thức sau:<br>
+                                a) $\sqrt{(2 - \sqrt{5})^2}$ &nbsp;&nbsp; b) $3\sqrt{x^2} - x + 1$ ($x < 0$)<br>
+                                c) $\sqrt{x^2 - 4x + 4}$ ($x < 2$)<br>
+                                d) Rút gọn và tính $x + \sqrt{4x^2 - 4x + 1}$ tại $x = -2,5$.
+                            </div>
+                            <button onclick="toggleSolution('t-sol-7', this)" class="no-print text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"><i class="fa-solid fa-eye mr-1"></i>Xem lời giải</button>
+                            <div id="t-sol-7" class="solution-box hidden p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
+                                <p>a) $\sqrt{(2 - \sqrt{5})^2} = |2 - \sqrt{5}| = \sqrt{5} - 2$ (vì $2 < \sqrt{5}$ nên $2 - \sqrt{5} < 0$).</p>
+                                <p>b) $3\sqrt{x^2} - x + 1 = 3|x| - x + 1 = -3x - x + 1 = -4x + 1$ (vì $x < 0$).</p>
+                                <p>c) $\sqrt{x^2 - 4x + 4} = \sqrt{(x - 2)^2} = |x - 2| = 2 - x$ (vì $x < 2$ nên $x - 2 < 0$).</p>
+                                <p>d) $x + \sqrt{(2x - 1)^2} = x + |2x - 1|$. Tại $x = -2,5$, ta có $2x - 1 = -6 < 0$ nên biểu thức bằng $x + (1 - 2x) = 1 - x = 1 - (-2,5) = 3,5$.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                                <span class="text-brand-600 dark:text-brand-400 font-bold">Ví dụ 8 (Chứng minh &amp; Thực tế):</span><br>
+                                a) Không dùng MTCT, chứng tỏ $A = \sqrt{(1 + 2\sqrt{2})^2} - \sqrt{(1 - 2\sqrt{2})^2}$ có giá trị là số nguyên.<br>
+                                b) Các ô đất hình tròn trồng cây trên vỉa hè có diện tích khoảng $2\text{ m}^2$. Hãy ước lượng (với độ chính xác $0,005$) đường kính của các ô đất đó.
+                            </div>
+                            <button onclick="toggleSolution('t-sol-8', this)" class="no-print text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"><i class="fa-solid fa-eye mr-1"></i>Xem lời giải</button>
+                            <div id="t-sol-8" class="solution-box hidden p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
+                                <p>a) Ta có $A = |1 + 2\sqrt{2}| - |1 - 2\sqrt{2}|$. Vì $1 + 2\sqrt{2} > 0$ và $1 - 2\sqrt{2} < 0$ nên $A = (1 + 2\sqrt{2}) - (2\sqrt{2} - 1) = 2$ (là số nguyên).</p>
+                                <p>b) Diện tích hình tròn $S = \frac{\pi d^2}{4} = 2$ nên $d^2 = \frac{8}{\pi}$, suy ra $d = \sqrt{\frac{8}{\pi}} \approx 1,595769...$ Làm tròn với độ chính xác $0,005$ (đến hàng phần trăm), đường kính ô đất khoảng $1,60\text{ m}$.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =====================================================================
+             TAB 3: LUYỆN TẬP TRẮC NGHIỆM (20 CÂU BÀI 7 + LỊCH SỬ)
+             ===================================================================== -->
+        <div id="tab-quiz" class="tab-content hidden space-y-6">
+
+            <!-- Quiz Setup Panel -->
+            <div id="quiz-setup-card" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-md max-w-3xl mx-auto space-y-6">
+                <div class="text-center space-y-2 border-b border-slate-100 dark:border-slate-700 pb-4">
+                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">Luyện Tập Trắc Nghiệm Bài 7</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        20 câu hỏi bám sát nội dung Bài 7, tự động xáo trộn câu hỏi và phương án trả lời.
+                    </p>
+                </div>
+
+                <form onsubmit="event.preventDefault(); initQuizFromForm();" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
+                            <i class="fa-solid fa-list-check mr-2 text-brand-600"></i>Chọn Dạng Toán Luyện Tập:
+                        </label>
+                        <select id="select-category" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none">
+                            <option value="all">🌟 Tất cả các Dạng (Tổng hợp - 20 câu)</option>
+                            <option value="c1">Dạng 1: Căn bậc hai &amp; Tính chất (7 câu)</option>
+                            <option value="c2">Dạng 2: Căn thức bậc hai &amp; ĐKXĐ (6 câu)</option>
+                            <option value="c3">Dạng 3: Hằng đẳng thức √(A²) = |A| &amp; Vận dụng (7 câu)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
+                            <i class="fa-solid fa-hashtag mr-2 text-brand-600"></i>Số lượng câu hỏi:
+                        </label>
+                        <div class="grid grid-cols-4 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="question_count" value="5" class="peer hidden" checked>
+                                <div class="py-3 text-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:border-brand-600 font-bold transition">5 Câu</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="question_count" value="10" class="peer hidden">
+                                <div class="py-3 text-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:border-brand-600 font-bold transition">10 Câu</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="question_count" value="15" class="peer hidden">
+                                <div class="py-3 text-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:border-brand-600 font-bold transition">15 Câu</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="question_count" value="20" class="peer hidden">
+                                <div class="py-3 text-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:border-brand-600 font-bold transition">20 Câu</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-black text-base sm:text-lg rounded-xl shadow-lg transition-all transform active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-play"></i>
+                        <span>BẮT ĐẦU LÀM BÀI</span>
+                    </button>
+                </form>
+
+                <!-- Lịch sử làm bài tích hợp -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-700 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center space-x-2">
+                            <i class="fa-solid fa-clock-rotate-left text-brand-600"></i>
+                            <span>Lịch Sử Làm Bài Gần Đây</span>
+                        </h3>
+                        <button onclick="clearQuizHistory()" class="text-xs text-rose-500 hover:text-rose-700 font-semibold">
+                            <i class="fa-solid fa-trash mr-1"></i>Xóa lịch sử
+                        </button>
+                    </div>
+                    <div id="history-table-container" class="overflow-x-auto"></div>
+                </div>
+            </div>
+
+            <!-- Active Quiz Arena -->
+            <div id="quiz-arena" class="hidden space-y-5">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-20 z-30">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2 text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-3 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800">
+                            <i class="fa-solid fa-stopwatch text-lg animate-pulse"></i>
+                            <span id="quiz-timer" class="font-mono text-lg font-bold">00:00</span>
+                        </div>
+                        <div class="text-sm font-semibold text-slate-600 dark:text-slate-300">
+                            Câu: <span id="current-question-num" class="text-brand-600 dark:text-brand-400 font-bold">1</span> / <span id="total-questions-num">10</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="confirmSubmitQuiz()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg shadow transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-paper-plane"></i><span>Nộp Bài</span>
+                        </button>
+                        <button onclick="quitQuiz()" class="px-3 py-2 text-slate-500 hover:text-rose-600 text-sm font-semibold">Hủy</button>
+                    </div>
+                </div>
+
+                <div id="question-nav-grid" class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap gap-2 justify-center"></div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-md space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
+                        <span id="question-category-badge" class="px-3 py-1 bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 rounded-full text-xs font-bold"></span>
+                        <span id="question-index-label" class="text-xs font-bold text-slate-400"></span>
+                    </div>
+                    <div id="question-text" class="text-base sm:text-lg font-medium text-slate-900 dark:text-white leading-relaxed"></div>
+                    <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2"></div>
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-100 dark:border-slate-700">
+                        <button id="btn-prev-q" onclick="navigateQuestion(-1)" class="px-4 py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-bold hover:bg-slate-200 transition disabled:opacity-40">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Câu trước
+                        </button>
+                        <button id="btn-next-q" onclick="navigateQuestion(1)" class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-bold hover:bg-brand-700 transition">
+                            Câu tiếp <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Results Summary -->
+            <div id="quiz-results-card" class="hidden space-y-6">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-lg text-center space-y-4">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center text-3xl font-black shadow-inner">
+                        <span id="res-score">0.0</span>
+                    </div>
+                    <div>
+                        <h2 id="res-status-text" class="text-2xl font-extrabold text-slate-900 dark:text-white">Hoàn Thành!</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Hãy xem lại lời giải chi tiết từng câu bên dưới để nắm vững kiến thức.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            <div class="text-xs text-slate-500">Số câu đúng</div>
+                            <div id="res-correct-count" class="text-lg font-bold text-emerald-600">0 / 0</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            <div class="text-xs text-slate-500">Số câu sai</div>
+                            <div id="res-wrong-count" class="text-lg font-bold text-rose-500">0</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            <div class="text-xs text-slate-500">Thời gian</div>
+                            <div id="res-time-taken" class="text-lg font-bold text-amber-500">00:00</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            <div class="text-xs text-slate-500">Độ chính xác</div>
+                            <div id="res-accuracy" class="text-lg font-bold text-indigo-500">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 pt-3">
+                        <button onclick="restartQuiz()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow transition flex items-center space-x-2">
+                            <i class="fa-solid fa-rotate-right"></i><span>Làm Lại</span>
+                        </button>
+                        <button onclick="backToQuizConfig()" class="px-5 py-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-800 dark:text-white font-bold rounded-xl transition flex items-center space-x-2">
+                            <i class="fa-solid fa-list"></i><span>Chọn Dạng Khác</span>
+                        </button>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center space-x-2">
+                    <i class="fa-solid fa-file-lines text-brand-600"></i>
+                    <span>Lời Giải Chi Tiết Từng Câu</span>
+                </h3>
+                <div id="solutions-list-container" class="space-y-5"></div>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             TAB 4: THÔNG TIN & HƯỚNG DẪN (TIÊU CHÍ 4 & 5 PHỤ LỤC 3)
+             ===================================================================== -->
+        <div id="tab-info" class="tab-content hidden space-y-6">
+            <!-- Thông tin mô tả học liệu -->
+            <section class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold"><i class="fa-solid fa-id-card"></i></span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Thông Tin Mô Tả Học Liệu</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 space-y-1.5">
+                        <div class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider flex items-center space-x-1.5">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                            <span>Tên học liệu</span>
+                        </div>
+                        <div class="font-semibold text-slate-700 dark:text-slate-200 leading-snug">
+                            Học liệu mô phỏng &amp; tương tác
+                        </div>
+                        <div class="font-bold text-brand-700 dark:text-brand-300 leading-snug">
+                            Bài 7 - Căn bậc hai và căn thức bậc hai
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-sky-50/60 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/60 space-y-1.5">
+                        <div class="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider flex items-center space-x-1.5">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Môn học • Lớp / Cấp học</span>
+                        </div>
+                        <div class="font-bold text-sky-900 dark:text-sky-200 text-base leading-snug pt-0.5">
+                            Môn Toán • Lớp 9 (Cấp THCS)
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
+                        <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider flex items-center space-x-1.5">
+                            <i class="fa-solid fa-school"></i>
+                            <span>Đơn vị biên soạn &amp; Phiên bản</span>
+                        </div>
+                        <div class="font-bold text-emerald-900 dark:text-emerald-200 leading-snug">
+                            Trường THCS Vinh Quang
+                        </div>
+                        <div class="font-semibold text-slate-800 dark:text-slate-200 leading-snug">
+                            Thiết kế: <span class="text-brand-700 dark:text-brand-300 font-bold">Bùi Thị Nghĩa</span>
+                        </div>
+                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                            Phiên bản v1.0 (Cập nhật 12/2026)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mục tiêu & Yêu cầu cần đạt -->
+            <section class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold"><i class="fa-solid fa-bullseye"></i></span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Mục Tiêu &amp; Yêu Cầu Cần Đạt</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                    <li class="flex items-start space-x-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                        <span>Nhận biết căn bậc hai của một số thực không âm. Tính được giá trị đúng (hoặc gần đúng) căn bậc hai của một số thực dương bằng máy tính cầm tay.</span>
+                    </li>
+                    <li class="flex items-start space-x-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                        <span>Nhận biết căn thức bậc hai của một biểu thức đại số, điều kiện xác định của căn thức bậc hai; tính được giá trị căn thức bậc hai tại những giá trị đã cho của biến.</span>
+                    </li>
+                    <li class="flex items-start space-x-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                        <span>Sử dụng hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai.</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Hướng dẫn khai thác -->
+            <section class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <span class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold"><i class="fa-solid fa-compass"></i></span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Hướng Dẫn Khai Thác Trong Dạy Học &amp; Tự Học</h3>
+                </div>
+                <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300 flex items-start space-x-2.5">
+                    <i class="fa-solid fa-link text-brand-600 dark:text-brand-400 mt-0.5"></i>
+                    <span><strong>Cách truy cập:</strong> Học liệu hoạt động trực tuyến trên nền tảng web; giáo viên và học sinh chỉ cần mở đường dẫn (link) chia sẻ trực tiếp bằng trình duyệt trên máy tính, máy tính bảng hoặc điện thoại thông minh mà không cần cài đặt phần mềm.</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <h4 class="font-bold text-brand-600 dark:text-brand-400">Dành cho Giáo viên (Trực tiếp / Trực tuyến)</h4>
+                        <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <li>• <strong>Khởi động:</strong> Trình chiếu <em>Mô phỏng 1</em> (vật rơi tự do từ độ cao $122,5\text{ m}$) để đặt vấn đề.</li>
+                            <li>• <strong>Hình thành kiến thức:</strong> Sử dụng <em>Mô phỏng 2, 3, 4</em> để học sinh quan sát trực quan, kiểm chứng giả thuyết và tự rút ra quy tắc.</li>
+                            <li>• <strong>Luyện tập:</strong> Chiếu các ví dụ ở <em>Tab Kiến Thức</em> (ẩn lời giải trước khi gọi học sinh trình bày) và tổ chức thi nhanh trên <em>Tab Trắc Nghiệm</em>.</li>
+                            <li>• <strong>Vận dụng:</strong> Quay lại <em>Mô phỏng 1</em> thay đổi độ cao $S$ và bài toán thực tế ô đất trồng cây.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <h4 class="font-bold text-emerald-600 dark:text-emerald-400">Dành cho Học sinh (Tự học tại nhà)</h4>
+                        <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <li>• Kéo các thanh trượt và bấm các nút thử nhanh trong 4 phòng thí nghiệm để hiểu bản chất thay vì học thuộc lòng máy móc.</li>
+                            <li>• Tự làm các ví dụ ở <em>Tab Kiến Thức</em> ra giấy nháp trước khi bấm nút <strong>Xem lời giải</strong> để đối chiếu.</li>
+                            <li>• Làm bài trên <em>Tab Trắc Nghiệm</em>, đọc kỹ lời giải chi tiết ở những câu làm sai và theo dõi sự tiến bộ qua bảng <strong>Lịch sử làm bài</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cam kết bản quyền, kỹ thuật & an toàn -->
+            <section class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <span class="w-8 h-8 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold"><i class="fa-solid fa-shield-halved"></i></span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Cam Kết Bản Quyền, Kỹ Thuật &amp; An Toàn</h3>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                    <p><strong class="text-brand-700 dark:text-brand-400"><i class="fa-solid fa-copyright mr-1.5"></i>Nguồn nội dung &amp; Bản quyền:</strong> Nội dung kiến thức, ví dụ, bài tập và các tình huống mô phỏng bám sát SGK Toán 9 (trang 44–48), được giáo viên biên soạn và thiết kế trực quan hóa nhằm phục vụ mục đích dạy học. Học liệu sử dụng các thư viện mã nguồn mở hợp pháp (Tailwind CSS, FontAwesome, MathJax 3), bảo đảm đúng quy định về quyền sở hữu trí tuệ.</p>
+                    <p><strong class="text-sky-700 dark:text-sky-400"><i class="fa-solid fa-globe mr-1.5"></i>Triển khai trực tuyến &amp; Tương thích kỹ thuật:</strong> Học liệu web độc lập, được xuất bản và chia sẻ trực tuyến qua đường dẫn (link) an toàn; hoạt động ổn định, hiển thị chuẩn công thức toán học và tương thích tốt trên máy tính, máy tính bảng và điện thoại thông minh, dễ dàng rà soát và cập nhật khi cần thiết.</p>
+                    <p><strong class="text-emerald-700 dark:text-emerald-400"><i class="fa-solid fa-lock mr-1.5"></i>An toàn &amp; Quyền riêng tư:</strong> Học liệu hoàn toàn không chứa quảng cáo, không có liên kết ngoài không phù hợp và không yêu cầu hay thu thập bất kỳ dữ liệu cá nhân nào của người học (lịch sử làm bài chỉ được lưu cục bộ trên trình duyệt của thiết bị).</p>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Custom Modal Dialog (Replacing alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <h4 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Thông báo</h4>
+            <p id="modal-message" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            <div id="modal-actions" class="flex justify-end space-x-3 pt-2"></div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           HELPER UTILITIES
+           ========================================================================== */
+        function fmtVN(num, decimals = 2) {
+            if (Number.isInteger(num)) return String(num);
+            return Number(num.toFixed(decimals)).toString().replace('.', ',');
+        }
+
+        let mathRenderQueue = Promise.resolve();
+        function typeset(el) {
+            const mj = window.MathJax;
+            if (!mj || !mj.startup || !mj.startup.promise) return;
+            mathRenderQueue = mathRenderQueue.catch(() => {}).then(() => mj.startup.promise).then(() => {
+                if (el && !el.isConnected) return;
+                return mj.typesetPromise(el ? [el] : undefined);
+            }).catch(err => console.warn('MathJax:', err));
+        }
+
+        function scrollToSimLab() {
+            document.getElementById('sim-lab-anchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-toggle-icon');
+            icon.className = document.documentElement.classList.contains('dark')
+                ? 'fa-solid fa-sun text-amber-400 text-base'
+                : 'fa-solid fa-moon text-base';
+            drawDropCanvas();
+        }
+
+        function toggleSolution(id, btn) {
+            const box = document.getElementById(id);
+            if (!box) return;
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                box.classList.remove('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash mr-1"></i>Ẩn lời giải';
+                typeset(box);
+            } else {
+                box.classList.add('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye mr-1"></i>Xem lời giải';
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-brand-50', 'dark:bg-brand-900/40', 'text-brand-600', 'dark:text-brand-400');
+                btn.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+
+            const target = document.getElementById(`tab-${tabName}`);
+            target.classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'bg-brand-50', 'dark:bg-brand-900/40', 'text-brand-600', 'dark:text-brand-400');
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            }
+
+            if (tabName === 'sim') {
+                resizeDropCanvas();
+            } else if (tabName === 'quiz') {
+                renderHistoryTable();
+            }
+            typeset(target);
+        }
+
+        function switchSimLab(num) {
+            document.querySelectorAll('.sim-lab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.sim-nav-btn').forEach(b => {
+                b.classList.remove('active', 'border-brand-500', 'bg-brand-50', 'dark:bg-brand-900/30');
+                b.classList.add('border-slate-200', 'dark:border-slate-700');
+            });
+            const panel = document.getElementById(`sim-lab-${num}`);
+            panel.classList.remove('hidden');
+            const btn = document.getElementById(`sim-nav-${num}`);
+            btn.classList.add('active', 'border-brand-500', 'bg-brand-50', 'dark:bg-brand-900/30');
+            btn.classList.remove('border-slate-200', 'dark:border-slate-700');
+
+            if (num === 1) resizeDropCanvas();
+            typeset(panel);
+        }
+
+        /* ==========================================================================
+           MÔ PHỎNG 1: VẬT RƠI TỰ DO (S = 4.9 t^2)
+           ========================================================================== */
+        let dropState = {
+            height: 122.5,
+            t: 0,
+            sFallen: 0,
+            running: false,
+            lastTs: null,
+            rafId: null
+        };
+
+        function resizeDropCanvas() {
+            const canvas = document.getElementById('drop-canvas');
+            if (!canvas || !canvas.parentElement) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                drawDropCanvas();
+            }
+        }
+
+        function drawDropCanvas() {
+            const canvas = document.getElementById('drop-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const isDark = document.documentElement.classList.contains('dark');
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Sky background
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+            if (isDark) {
+                skyGrad.addColorStop(0, '#0f172a');
+                skyGrad.addColorStop(1, '#1e293b');
+            } else {
+                skyGrad.addColorStop(0, '#e0f2fe');
+                skyGrad.addColorStop(1, '#f8fafc');
+            }
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            const groundY = h - 34;
+            const topY = 34;
+            const dropSpanPx = groundY - topY;
+            const maxScaleH = Math.max(dropState.height, 20);
+
+            // Ground
+            ctx.fillStyle = isDark ? '#065f46' : '#10b981';
+            ctx.fillRect(0, groundY, w, h - groundY);
+            ctx.fillStyle = isDark ? '#34d399' : '#047857';
+            ctx.fillRect(0, groundY, w, 4);
+
+            // Tower / Ruler
+            const towerX = 56;
+            ctx.fillStyle = isDark ? '#334155' : '#cbd5e1';
+            ctx.fillRect(towerX - 18, topY, 18, dropSpanPx);
+
+            // Ruler ticks
+            ctx.strokeStyle = isDark ? '#94a3b8' : '#475569';
+            ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
+            ctx.font = '11px Inter, sans-serif';
+            ctx.textAlign = 'right';
+            const steps = 5;
+            for (let i = 0; i <= steps; i++) {
+                const frac = i / steps;
+                const yPos = groundY - frac * dropSpanPx;
+                const meterVal = (frac * dropState.height).toFixed(1).replace('.', ',');
+                ctx.beginPath();
+                ctx.moveTo(towerX - 18, yPos);
+                ctx.lineTo(towerX - 8, yPos);
+                ctx.stroke();
+                ctx.fillText(meterVal + 'm', towerX - 22, yPos + 4);
+            }
+
+            // Platform arm at top
+            ctx.fillStyle = isDark ? '#64748b' : '#475569';
+            ctx.fillRect(towerX, topY, 64, 6);
+
+            // Dashed drop path
+            const ballX = towerX + 52;
+            ctx.save();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = isDark ? '#475569' : '#94a3b8';
+            ctx.beginPath();
+            ctx.moveTo(ballX, topY + 6);
+            ctx.lineTo(ballX, groundY);
+            ctx.stroke();
+            ctx.restore();
+
+            // Ball position
+            const ratio = Math.min(dropState.sFallen / dropState.height, 1);
+            const ballRadius = 11;
+            const ballY = topY + 6 + ratio * (dropSpanPx - ballRadius - 6);
+
+            // Ball shadow on ground
+            ctx.fillStyle = 'rgba(0,0,0,0.2)';
+            ctx.beginPath();
+            ctx.ellipse(ballX, groundY + 2, 10 + ratio * 6, 3, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Ball
+            const ballGrad = ctx.createRadialGradient(ballX - 4, ballY - 4, 2, ballX, ballY, ballRadius);
+            ballGrad.addColorStop(0, '#fbbf24');
+            ballGrad.addColorStop(1, '#d97706');
+            ctx.fillStyle = ballGrad;
+            ctx.beginPath();
+            ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#92400e';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+        }
+
+        function updateDropMathFeedback() {
+            const S = dropState.height;
+            const ratio = S / 4.9;
+            const tTotal = Math.sqrt(ratio);
+            const isPerfect = Math.abs(tTotal - Math.round(tTotal)) < 1e-6;
+            const tStr = isPerfect ? String(Math.round(tTotal)) : fmtVN(tTotal, 2);
+
+            const fb = document.getElementById('drop-math-feedback');
+            fb.innerHTML = `
+                <p>Từ công thức $S = 4,9t^2$, ta có $t^2 = \\dfrac{S}{4,9}$. Vì thời gian $t > 0$ nên $t = \\sqrt{\\dfrac{S}{4,9}}$.</p>
+                <p>Với độ cao $S = ${fmtVN(S, 1)}\\text{ m}$, thời gian rơi là:</p>
+                <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-center font-bold text-brand-700 dark:text-brand-300">
+                    $t = \\sqrt{\\dfrac{${fmtVN(S, 1)}}{4,9}} = \\sqrt{${fmtVN(ratio, 2)}} ${isPerfect ? '=' : '\\approx'} ${tStr}\\text{ (giây)}$
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Kết luận: Vật chạm đất sau khoảng <strong>${tStr} giây</strong>.</p>
+            `;
+            typeset(fb);
+        }
+
+        function onDropHeightChange(val) {
+            dropState.height = parseFloat(val);
+            document.getElementById('drop-height-display').innerText = fmtVN(dropState.height, 1) + ' m';
+            resetDrop();
+            updateDropMathFeedback();
+        }
+
+        function setDropPreset(val) {
+            document.getElementById('drop-height-slider').value = val;
+            onDropHeightChange(val);
+        }
+
+        function startDrop() {
+            if (dropState.running) return;
+            const tTotal = Math.sqrt(dropState.height / 4.9);
+            if (dropState.t >= tTotal) {
+                dropState.t = 0;
+                dropState.sFallen = 0;
+            }
+            dropState.running = true;
+            dropState.lastTs = null;
+            dropState.rafId = requestAnimationFrame(stepDrop);
+        }
+
+        function stepDrop(ts) {
+            if (!dropState.running) return;
+            if (!dropState.lastTs) dropState.lastTs = ts;
+            const dt = (ts - dropState.lastTs) / 1000;
+            dropState.lastTs = ts;
+
+            const tTotal = Math.sqrt(dropState.height / 4.9);
+            dropState.t = Math.min(dropState.t + dt, tTotal);
+            dropState.sFallen = Math.min(4.9 * dropState.t * dropState.t, dropState.height);
+
+            document.getElementById('drop-live-t').innerText = fmtVN(dropState.t, 2) + ' s';
+            document.getElementById('drop-live-s').innerText = fmtVN(dropState.sFallen, 1) + ' m';
+            drawDropCanvas();
+
+            if (dropState.t < tTotal) {
+                dropState.rafId = requestAnimationFrame(stepDrop);
+            } else {
+                dropState.running = false;
+            }
+        }
+
+        function pauseDrop() {
+            dropState.running = false;
+            if (dropState.rafId) cancelAnimationFrame(dropState.rafId);
+        }
+
+        function resetDrop() {
+            pauseDrop();
+            dropState.t = 0;
+            dropState.sFallen = 0;
+            document.getElementById('drop-live-t').innerText = '0,00 s';
+            document.getElementById('drop-live-s').innerText = '0,0 m';
+            drawDropCanvas();
+        }
+
+        /* ==========================================================================
+           MÔ PHỎNG 2: KHÁM PHÁ CĂN BẬC HAI & MTCT
+           ========================================================================== */
+        function updateSqrtExplore(val, customLabel = null) {
+            const a = parseFloat(val);
+            if (isNaN(a)) return;
+            document.getElementById('sqrt-a-input').value = customLabel ? Number(a.toFixed(4)) : a;
+            document.getElementById('sqrt-a-slider').value = Math.max(-25, Math.min(150, a));
+
+            const svg = document.getElementById('sqrt-numberline-svg');
+            const fb = document.getElementById('sqrt-explore-feedback');
+            const aLabel = customLabel ? `\\dfrac{7}{11}` : fmtVN(a, 2);
+
+            let svgHtml = `
+                <line x1="25" y1="60" x2="475" y2="60" stroke="#94a3b8" stroke-width="2" />
+                <polygon points="475,55 485,60 475,65" fill="#94a3b8" />
+                <line x1="250" y1="50" x2="250" y2="70" stroke="#64748b" stroke-width="2" />
+                <text x="250" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">0</text>
+            `;
+
+            if (a < 0) {
+                svgHtml += `
+                    <text x="250" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#e11d48">
+                        Không có số thực x nào để x² = ${fmtVN(a, 2)}
+                    </text>
+                `;
+                fb.className = 'p-3.5 rounded-xl text-sm leading-relaxed bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200';
+                fb.innerHTML = `<strong>Cảnh báo:</strong> Vì $a = ${aLabel} < 0$ là số âm nên <strong>không có căn bậc hai</strong> (mọi số thực $x$ đều có $x^2 \\ge 0$).`;
+            } else if (a === 0) {
+                svgHtml += `
+                    <circle cx="250" cy="60" r="7" fill="#4f46e5" />
+                    <text x="250" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#4f46e5">x = 0</text>
+                `;
+                fb.className = 'p-3.5 rounded-xl text-sm leading-relaxed bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-slate-800 dark:text-slate-200';
+                fb.innerHTML = `Số $0$ có một căn bậc hai duy nhất là $0$ (vì $0^2 = 0$).`;
+            } else {
+                const r = Math.sqrt(a);
+                const isInt = Math.abs(r - Math.round(r)) < 1e-6;
+                const rDisp = isInt ? String(Math.round(r)) : fmtVN(r, 2);
+                const maxRange = Math.max(13, Math.ceil(r) + 1);
+                const dx = (r / maxRange) * 200;
+
+                svgHtml += `
+                    <line x1="${250 - dx}" y1="60" x2="${250 + dx}" y2="60" stroke="#6366f1" stroke-width="3" opacity="0.4" />
+                    <circle cx="${250 - dx}" cy="60" r="7" fill="#f59e0b" />
+                    <text x="${250 - dx}" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">-${rDisp}</text>
+                    <circle cx="${250 + dx}" cy="60" r="7" fill="#10b981" />
+                    <text x="${250 + dx}" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">${rDisp}</text>
+                `;
+                fb.className = 'p-3.5 rounded-xl text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-slate-800 dark:text-slate-200 space-y-1';
+                fb.innerHTML = `
+                    <div>• <strong>Căn bậc hai số học</strong> của $${aLabel}$ là $\\sqrt{${aLabel}} ${isInt ? '=' : '\\approx'} ${rDisp}$ (số dương).</div>
+                    <div>• <strong>Hai căn bậc hai</strong> của $${aLabel}$ là hai số đối nhau: <strong>$${rDisp}$ và $-${rDisp}$</strong>.</div>
+                `;
+            }
+
+            svg.innerHTML = svgHtml;
+            typeset(fb);
+        }
+
+        // Calculator state
+        let calcInput = '√11.1';
+        let calcLastValue = Math.sqrt(11.1);
+        let calcShowDecimal = true;
+
+        // Chuyển biểu thức nhập trên MTCT sang định dạng LaTeX tự nhiên (Natural Display)
+        function formatCalcToLatex(expr) {
+            const raw = (expr || '').trim();
+            if (!raw || raw === '0') return '$0$';
+            const hasSqrt = raw.startsWith('√');
+            const inner = (hasSqrt ? raw.slice(1) : raw).replace(/\./g, ',');
+
+            let innerLatex = '';
+            if (inner === '') {
+                innerLatex = '\\square';
+            } else if (inner.includes('/')) {
+                const parts = inner.split('/');
+                const num = parts[0] === '' ? '\\square' : parts[0];
+                const den = (parts[1] === undefined || parts[1] === '') ? '\\square' : parts[1];
+                innerLatex = `\\dfrac{${num}}{${den}}`;
+            } else {
+                innerLatex = inner;
+            }
+            return hasSqrt ? `$\\sqrt{${innerLatex}}$` : `$${innerLatex}$`;
+        }
+
+        function renderCalcExpr() {
+            const el = document.getElementById('calc-expr-display');
+            if (!el) return;
+            el.innerHTML = formatCalcToLatex(calcInput);
+            typeset(el);
+        }
+
+        function calcPress(ch) {
+            if (calcInput === '0') calcInput = '';
+            if (ch === '√') {
+                if (calcInput.startsWith('√')) return;
+                calcInput = '√' + calcInput;
+            } else {
+                calcInput += ch;
+            }
+            calcShowDecimal = true;
+            renderCalcExpr();
+        }
+
+        function calcClear() {
+            calcInput = '';
+            calcLastValue = null;
+            calcShowDecimal = true;
+            renderCalcExpr();
+            document.getElementById('calc-result-display').innerText = '0';
+            document.getElementById('calc-conclusion').innerText = 'Đã xóa màn hình. Hãy nhập số cần tính căn bậc hai.';
+        }
+
+        function calcBackspace() {
+            calcInput = calcInput.slice(0, -1);
+            calcShowDecimal = true;
+            renderCalcExpr();
+        }
+
+        function calcToggleSD() {
+            calcShowDecimal = !calcShowDecimal;
+            calcEvaluate(false);
+        }
+
+        function runCalcDemo(valStr) {
+            calcInput = '√' + valStr;
+            calcShowDecimal = true;
+            renderCalcExpr();
+            calcEvaluate(true);
+        }
+
+        function calcEvaluate(reparse = true) {
+            const resEl = document.getElementById('calc-result-display');
+            try {
+                if (reparse) {
+                    let expr = calcInput.trim();
+                    if (!expr) return;
+                    let hasSqrt = expr.startsWith('√');
+                    let inner = hasSqrt ? expr.slice(1) : expr;
+                    let numVal;
+                    if (inner.includes('/')) {
+                        const parts = inner.split('/');
+                        numVal = parseFloat(parts[0]) / parseFloat(parts[1]);
+                    } else {
+                        numVal = parseFloat(inner);
+                    }
+                    if (isNaN(numVal)) throw new Error('Invalid');
+                    if (hasSqrt && numVal < 0) {
+                        resEl.innerText = 'Math ERROR';
+                        document.getElementById('calc-conclusion').innerHTML = 'Số âm không có căn bậc hai trong tập số thực.';
+                        return;
+                    }
+                    calcLastValue = hasSqrt ? Math.sqrt(numVal) : numVal;
+                }
+                if (calcLastValue === null) return;
+
+                const mode = document.getElementById('calc-round-mode').value;
+                if (!calcShowDecimal) {
+                    resEl.innerHTML = formatCalcToLatex(calcInput);
+                    typeset(resEl);
+                } else {
+                    let resStr = '';
+                    if (mode === 'full') {
+                        resStr = calcLastValue.toFixed(8).replace(/\.?0+$/, '').replace('.', ',');
+                    } else {
+                        const d = parseInt(mode);
+                        resStr = calcLastValue.toFixed(d).replace('.', ',');
+                    }
+                    resEl.innerText = resStr;
+                }
+
+                const rounded2 = calcLastValue.toFixed(2).replace('.', ',');
+                document.getElementById('calc-conclusion').innerHTML =
+                    `Kết quả làm tròn đến chữ số thập phân thứ hai là <strong>${rounded2}</strong>. Vậy hai căn bậc hai tương ứng là <strong>${rounded2}</strong> và <strong>-${rounded2}</strong>.`;
+            } catch (e) {
+                resEl.innerText = 'Syntax ERROR';
+            }
+        }
+
+        /* ==========================================================================
+           MÔ PHỎNG 3: KIỂM CHỨNG √a² = |a| VÀ √(1-x)² = |1-x|
+           ========================================================================== */
+        function updateIdNum(val) {
+            const a = parseFloat(val);
+            document.getElementById('id-a-slider').value = a;
+            document.getElementById('id-a-badge').innerText = fmtVN(a, 1);
+
+            const a2 = a * a;
+            const absA = Math.abs(a);
+            const aStr = a < 0 ? `(${fmtVN(a, 1)})` : fmtVN(a, 1);
+
+            const f1 = document.getElementById('id-flow-1');
+            const f2 = document.getElementById('id-flow-2');
+            const conc = document.getElementById('id-a-conclusion');
+
+            f1.innerHTML = `Với $a = ${fmtVN(a, 1)}$, ta có $a^2 = ${aStr}^2 = ${fmtVN(a2, 2)}$, nên $\\sqrt{a^2} = \\sqrt{${fmtVN(a2, 2)}} = ${fmtVN(absA, 1)}$.`;
+            f2.innerHTML = `$|a| = |${fmtVN(a, 1)}| = ${fmtVN(absA, 1)}$`;
+
+            // Draw distance on SVG number line
+            const svg = document.getElementById('id-dist-svg');
+            const cx = 180;
+            const px = cx + (a / 10) * 145;
+            svg.innerHTML = `
+                <line x1="20" y1="42" x2="340" y2="42" stroke="#94a3b8" stroke-width="2" />
+                <line x1="${cx}" y1="35" x2="${cx}" y2="49" stroke="#64748b" stroke-width="2" />
+                <text x="${cx}" y="62" text-anchor="middle" font-size="11" fill="#64748b">0</text>
+                <line x1="${cx}" y1="42" x2="${px}" y2="42" stroke="#10b981" stroke-width="4" />
+                <circle cx="${px}" cy="42" r="5" fill="#4f46e5" />
+                <text x="${(cx + px) / 2}" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#059669">Khoảng cách = ${fmtVN(absA, 1)}</text>
+            `;
+
+            if (a < 0) {
+                conc.innerHTML = `Nhận xét: Vì $a = ${fmtVN(a, 1)} < 0$ nên $\\sqrt{${aStr}^2} = |${fmtVN(a, 1)}| = ${fmtVN(absA, 1)}$ (là số đối của $a$, không phải bằng $${fmtVN(a, 1)}$).`;
+            } else {
+                conc.innerHTML = `Nhận xét: Vì $a = ${fmtVN(a, 1)} \\ge 0$ nên $\\sqrt{${aStr}^2} = |${fmtVN(a, 1)}| = ${fmtVN(absA, 1)}$.`;
+            }
+
+            typeset(f1);
+            typeset(f2);
+            typeset(conc);
+        }
+
+        function updateIdExpr(val) {
+            const x = parseFloat(val);
+            document.getElementById('id-x-slider').value = x;
+            document.getElementById('id-x-badge').innerText = fmtVN(x, 1);
+
+            const inner = 1 - x;
+            const board = document.getElementById('id-expr-board');
+
+            if (inner >= 0) {
+                board.className = 'p-4 rounded-xl border-2 border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/30 space-y-2 text-sm leading-relaxed text-slate-800 dark:text-slate-200';
+                board.innerHTML = `
+                    <div class="font-bold text-emerald-700 dark:text-emerald-300">Trường hợp $1 - x \\ge 0$ (tức là $x \\le 1$):</div>
+                    <div>Tại $x = ${fmtVN(x, 1)}$, biểu thức $1 - x = 1 - (${fmtVN(x, 1)}) = ${fmtVN(inner, 1)} \\ge 0$.</div>
+                    <div>Do đó khi bỏ dấu giá trị tuyệt đối ta giữ nguyên dấu: $\\sqrt{(1 - x)^2} = |1 - x| = 1 - x = ${fmtVN(inner, 1)}$.</div>
+                `;
+            } else {
+                board.className = 'p-4 rounded-xl border-2 border-orange-400 bg-orange-50/70 dark:bg-orange-950/30 space-y-2 text-sm leading-relaxed text-slate-800 dark:text-slate-200';
+                board.innerHTML = `
+                    <div class="font-bold text-orange-700 dark:text-orange-300">Trường hợp $1 - x < 0$ (tức là $x > 1$):</div>
+                    <div>Tại $x = ${fmtVN(x, 1)}$, biểu thức $1 - x = 1 - ${fmtVN(x, 1)} = ${fmtVN(inner, 1)} < 0$.</div>
+                    <div>Do đó khi bỏ dấu giá trị tuyệt đối ta đổi dấu: $\\sqrt{(1 - x)^2} = |1 - x| = -(1 - x) = x - 1 = ${fmtVN(x - 1, 1)}$.</div>
+                `;
+            }
+            typeset(board);
+        }
+
+        /* ==========================================================================
+           MÔ PHỎNG 4: TAM GIÁC VUÔNG & BỘ DÒ ĐIỀU KIỆN XÁC ĐỊNH
+           ========================================================================== */
+        function updateTriangleSim(val) {
+            const x = parseFloat(val);
+            document.getElementById('tri-x-val').innerText = fmtVN(x, 1) + ' cm';
+            const bc = Math.sqrt(x * x + 9);
+
+            const svg = document.getElementById('triangle-svg');
+            const ax = 55, ay = 165;
+            const scale = 21;
+            const bx = ax;
+            const by = ay - 3 * scale;
+            const cx = Math.min(ax + x * scale, 290);
+            const cy = ay;
+
+            svg.innerHTML = `
+                <polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="rgba(99,102,241,0.15)" stroke="#4f46e5" stroke-width="2.5" />
+                <rect x="${ax}" y="${ay - 12}" width="12" height="12" fill="none" stroke="#4f46e5" stroke-width="1.5" />
+                <text x="${ax - 14}" y="${ay + 12}" font-size="13" font-weight="bold" fill="#4f46e5">A</text>
+                <text x="${bx - 14}" y="${by + 4}" font-size="13" font-weight="bold" fill="#4f46e5">B</text>
+                <text x="${cx + 6}" y="${cy + 12}" font-size="13" font-weight="bold" fill="#4f46e5">C</text>
+                <text x="${ax - 38}" y="${(ay + by) / 2 + 4}" font-size="12" font-weight="bold" fill="#64748b">3 cm</text>
+                <text x="${(ax + cx) / 2}" y="${ay + 18}" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">x = ${fmtVN(x, 1)} cm</text>
+                <text x="${(bx + cx) / 2 + 12}" y="${(by + cy) / 2 - 6}" font-size="12" font-weight="bold" fill="#d97706">BC ≈ ${fmtVN(bc, 2)} cm</text>
+            `;
+
+            const fb = document.getElementById('tri-feedback');
+            fb.innerHTML = `Theo định lí Pythagore, độ dài cạnh huyền là căn thức bậc hai: $BC = \\sqrt{x^2 + 9}$.<br>Với $x = ${fmtVN(x, 1)}\\text{ cm}$, ta có $BC = \\sqrt{${fmtVN(x, 1)}^2 + 9} = \\sqrt{${fmtVN(x * x + 9, 2)}} \\approx ${fmtVN(bc, 2)}\\text{ cm}$.`;
+            typeset(fb);
+        }
+
+        const DOMAIN_EXPRS = [
+            {
+                latex: '\\sqrt{2x - 1}',
+                innerLatex: '2x - 1',
+                condLatex: '2x - 1 \\ge 0 \\text{ hay } x \\ge 0,5',
+                bound: 0.5,
+                dir: 'right',
+                evalInner: x => 2 * x - 1
+            },
+            {
+                latex: '\\sqrt{2x + 1}',
+                innerLatex: '2x + 1',
+                condLatex: '2x + 1 \\ge 0 \\text{ hay } x \\ge -0,5',
+                bound: -0.5,
+                dir: 'right',
+                evalInner: x => 2 * x + 1
+            },
+            {
+                latex: '\\sqrt{5 - 2x}',
+                innerLatex: '5 - 2x',
+                condLatex: '5 - 2x \\ge 0 \\text{ hay } x \\le 2,5',
+                bound: 2.5,
+                dir: 'left',
+                evalInner: x => 5 - 2 * x
+            },
+            {
+                latex: '\\sqrt{x + 10}',
+                innerLatex: 'x + 10',
+                condLatex: 'x + 10 \\ge 0 \\text{ hay } x \\ge -10',
+                bound: -10,
+                dir: 'right',
+                evalInner: x => x + 10
+            }
+        ];
+
+        let currentDomIdx = 0;
+
+        function selectDomainExpr(idx) {
+            currentDomIdx = idx;
+            document.querySelectorAll('.dom-expr-btn').forEach((b, i) => {
+                if (i === idx) {
+                    b.className = 'dom-expr-btn py-2 px-2 rounded-xl text-sm font-bold border-2 border-brand-600 bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300';
+                } else {
+                    b.className = 'dom-expr-btn py-2 px-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800';
+                }
+            });
+            updateDomainSim(document.getElementById('dom-x-input').value);
+        }
+
+        function updateDomainSim(val) {
+            const x = parseFloat(val);
+            if (isNaN(x)) return;
+            document.getElementById('dom-x-input').value = x;
+            document.getElementById('dom-x-slider').value = Math.max(-15, Math.min(15, x));
+
+            const expr = DOMAIN_EXPRS[currentDomIdx];
+            const innerVal = expr.evalInner(x);
+            const isValid = innerVal >= -1e-9;
+
+            // Draw Domain Number Line SVG (-15 to 15)
+            const mapX = v => 30 + ((v + 15) / 30) * 440;
+            const boundPx = mapX(expr.bound);
+            const currPx = mapX(Math.max(-15, Math.min(15, x)));
+
+            const validStart = expr.dir === 'right' ? boundPx : 30;
+            const validEnd = expr.dir === 'right' ? 470 : boundPx;
+            const invalidStart = expr.dir === 'right' ? 30 : boundPx;
+            const invalidEnd = expr.dir === 'right' ? boundPx : 470;
+
+            const svg = document.getElementById('domain-svg');
+            svg.innerHTML = `
+                <rect x="${validStart}" y="46" width="${Math.max(0, validEnd - validStart)}" height="12" fill="#10b981" opacity="0.35" />
+                <rect x="${invalidStart}" y="46" width="${Math.max(0, invalidEnd - invalidStart)}" height="12" fill="#f43f5e" opacity="0.28" />
+                <line x1="25" y1="52" x2="475" y2="52" stroke="#64748b" stroke-width="2" />
+                <polygon points="475,47 485,52 475,57" fill="#64748b" />
+                <line x1="${boundPx}" y1="40" x2="${boundPx}" y2="64" stroke="#059669" stroke-width="3" />
+                <text x="${boundPx}" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#059669">${fmtVN(expr.bound, 1)}</text>
+                <circle cx="${currPx}" cy="52" r="7" fill="${isValid ? '#4f46e5' : '#e11d48'}" />
+                <text x="${currPx}" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="${isValid ? '#4f46e5' : '#e11d48'}">x = ${fmtVN(x, 1)}</text>
+            `;
+
+            const fb = document.getElementById('dom-feedback');
+            if (isValid) {
+                const res = Math.sqrt(Math.max(0, innerVal));
+                const isInt = Math.abs(res - Math.round(res)) < 1e-6;
+                fb.className = 'p-4 rounded-xl text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-slate-800 dark:text-slate-200 space-y-1';
+                fb.innerHTML = `
+                    <div>• <strong>Điều kiện xác định:</strong> $${expr.condLatex}$.</div>
+                    <div>• Tại $x = ${fmtVN(x, 1)}$, biểu thức dưới dấu căn $A = ${fmtVN(innerVal, 2)} \\ge 0$ (thỏa mãn ĐKXĐ).</div>
+                    <div>• Giá trị của căn thức là: $${expr.latex} = \\sqrt{${fmtVN(innerVal, 2)}} ${isInt ? '=' : '\\approx'} ${isInt ? Math.round(res) : fmtVN(res, 2)}$.</div>
+                `;
+            } else {
+                fb.className = 'p-4 rounded-xl text-sm leading-relaxed bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200 space-y-1';
+                fb.innerHTML = `
+                    <div>• <strong>Điều kiện xác định:</strong> $${expr.condLatex}$.</div>
+                    <div>• Tại $x = ${fmtVN(x, 1)}$, biểu thức dưới dấu căn $A = ${fmtVN(innerVal, 2)} < 0$.</div>
+                    <div>• <strong>Không tính được giá trị</strong> của căn thức vì số âm không có căn bậc hai.</div>
+                `;
+            }
+            typeset(fb);
+        }
+
+        /* ==========================================================================
+           TAB 3: NGÂN HÀNG 20 CÂU HỎI TRẮC NGHIỆM BÀI 7
+           ========================================================================== */
+        const QUIZ_BANK = {
+            c1: [
+                {
+                    cat: "Dạng 1: Căn bậc hai & Tính chất",
+                    q: "Căn bậc hai của $81$ là:",
+                    opts: ["$9$ và $-9$", "$9$", "$-9$", "$81$ và $-81$"],
+                    ans: 0,
+                    exp: "Ta có $\\sqrt{81} = 9$ nên số dương $81$ có hai căn bậc hai đối nhau là $9$ và $-9$."
+                },
+                {
+                    cat: "Dạng 1: Căn bậc hai & Tính chất",
+                    q: "Căn bậc hai của $121$ là:",
+                    opts: ["$11$ và $-11$", "$11$", "$-11$", "$12$ và $-12$"],
+                    ans: 0,
+                    exp: "Ta có $\\sqrt{121} = 11$ nên $121$ có hai căn bậc hai là $11$ và $-11$."
+                },
+                {
+                    cat: "Dạng 1: Căn bậc hai & Tính chất",
+                    q: "Khẳng định nào sau đây là <strong>đúng</strong>?",
+                    opts: [
+                        "Số âm không có căn bậc hai",
+                        "Số âm có hai căn bậc hai đối nhau",
+                        "Số $0$ không có căn bậc hai",
+                        "Số dương chỉ có một căn bậc hai duy nhất"
+                    ],
+                    ans: 0,
+                    exp: "Theo nhận xét về căn bậc hai: số âm không có căn bậc hai; số $0$ có một căn bậc hai duy nhất là $0$; số dương $a$ có đúng hai căn bậc hai đối nhau."
+                },
+                {
+                    cat: "Dạng 1: Căn bậc hai & Tính chất",
+                    q: "Sử dụng máy tính cầm tay, căn bậc hai của $24,5$ (làm tròn đến chữ số thập phân thứ hai) là:",
+                    opts: ["$4,95$ và $-4,95$", "$4,94$ và $-4,94$", "$4,95$", "$4,96$ và $-4,96$"],
+                    ans: 0,
+                    exp: "Ta có $\\sqrt{24,5} \\approx 4,9497... \\approx 4,95$. Vậy căn bậc hai của $24,5$ (làm tròn đến chữ số thập phân thứ hai) là $4,95$ và $-4,95$."
+                },
+                {
+                    cat: "Dạng 1: Căn bậc hai & Tính chất",
+                    q: "Sử dụng máy tính cầm tay, căn bậc hai của $\\dfrac{9}{10}$ (làm tròn đến chữ số thập phân thứ hai) là:",
+                    opts: ["$0,95$ và $-0,95$", "$0,94$ và $-0,94$", "$0,95$", "$0,30$ và $-0,30$"],
+                    ans: 0,
+                    exp: "Ta có $\\sqrt{\\dfrac{9}{10}} = \\sqrt{0,9} \\approx 0,94868... \\approx 0,95$. Vậy căn bậc hai của $\\dfrac{9}{10}$ là $0,95$ và $-0,95$."
+                },
+                {
+                    cat: "Dạng 1: Căn bậc hai & Tính chất",
+                    q: "Giá trị của biểu thức $\\sqrt{(-3)^2} + 3$ là:",
+                    opts: ["$6$", "$0$", "$-6$", "$12$"],
+                    ans: 0,
+                    exp: "Áp dụng tính chất $\\sqrt{a^2} = |a|$, ta có $\\sqrt{(-3)^2} = |-3| = 3$. Do đó $\\sqrt{(-3)^2} + 3 = 3 + 3 = 6$."
+                },
+                {
+                    cat: "Dạng 1: Căn bậc hai & Tính chất",
+                    q: "Giá trị của các biểu thức $\\sqrt{5,1^2}$; $\\sqrt{(-4,9)^2}$; $-\\sqrt{(-0,001)^2}$ lần lượt là:",
+                    opts: ["$5,1$; $4,9$; $-0,001$", "$5,1$; $-4,9$; $0,001$", "$5,1$; $4,9$; $0,001$", "$-5,1$; $4,9$; $-0,001$"],
+                    ans: 0,
+                    exp: "Áp dụng $\\sqrt{a^2} = |a|$, ta được $\\sqrt{5,1^2} = 5,1$; $\\sqrt{(-4,9)^2} = |-4,9| = 4,9$; $-\\sqrt{(-0,001)^2} = -|-0,001| = -0,001$."
+                }
+            ],
+            c2: [
+                {
+                    cat: "Dạng 2: Căn thức bậc hai & ĐKXĐ",
+                    q: "Điều kiện xác định của căn thức $\\sqrt{2x - 1}$ là:",
+                    opts: ["$x \\ge \\dfrac{1}{2}$", "$x > \\dfrac{1}{2}$", "$x \\le \\dfrac{1}{2}$", "$x \\ge -\\dfrac{1}{2}$"],
+                    ans: 0,
+                    exp: "Căn thức $\\sqrt{2x - 1}$ xác định khi $2x - 1 \\ge 0$, tức là $2x \\ge 1$ hay $x \\ge \\dfrac{1}{2}$."
+                },
+                {
+                    cat: "Dạng 2: Căn thức bậc hai & ĐKXĐ",
+                    q: "Điều kiện xác định của căn thức $\\sqrt{2x + 1}$ là:",
+                    opts: ["$x \\ge -\\dfrac{1}{2}$", "$x \\ge \\dfrac{1}{2}$", "$x > -\\dfrac{1}{2}$", "$x \\le -\\dfrac{1}{2}$"],
+                    ans: 0,
+                    exp: "Căn thức $\\sqrt{2x + 1}$ xác định khi $2x + 1 \\ge 0$ hay $x \\ge -\\dfrac{1}{2}$."
+                },
+                {
+                    cat: "Dạng 2: Căn thức bậc hai & ĐKXĐ",
+                    q: "Điều kiện xác định của căn thức $\\sqrt{5 - 2x}$ là:",
+                    opts: ["$x \\le \\dfrac{5}{2}$", "$x \\ge \\dfrac{5}{2}$", "$x < \\dfrac{5}{2}$", "$x \\le -\\dfrac{5}{2}$"],
+                    ans: 0,
+                    exp: "Căn thức $\\sqrt{5 - 2x}$ xác định khi $5 - 2x \\ge 0$, tức là $2x \\le 5$ hay $x \\le \\dfrac{5}{2}$."
+                },
+                {
+                    cat: "Dạng 2: Căn thức bậc hai & ĐKXĐ",
+                    q: "Giá trị của căn thức $\\sqrt{2x + 1}$ tại $x = 4$ là:",
+                    opts: ["$3$", "$9$", "$\\sqrt{5}$", "$1$"],
+                    ans: 0,
+                    exp: "Tại $x = 4$ (thỏa mãn điều kiện xác định $x \\ge -\\dfrac{1}{2}$), căn thức có giá trị là $\\sqrt{2 \\cdot 4 + 1} = \\sqrt{9} = 3$."
+                },
+                {
+                    cat: "Dạng 2: Căn thức bậc hai & ĐKXĐ",
+                    q: "Điều kiện xác định của căn thức $\\sqrt{x + 10}$ và giá trị của nó tại $x = -1$ lần lượt là:",
+                    opts: ["$x \\ge -10$ và bằng $3$", "$x \\ge 10$ và bằng $3$", "$x \\ge -10$ và bằng $9$", "$x > -10$ và bằng $-3$"],
+                    ans: 0,
+                    exp: "Điều kiện xác định là $x + 10 \\ge 0$ hay $x \\ge -10$. Tại $x = -1$ (thỏa mãn ĐKXĐ), giá trị của căn thức là $\\sqrt{-1 + 10} = \\sqrt{9} = 3$."
+                },
+                {
+                    cat: "Dạng 2: Căn thức bậc hai & ĐKXĐ",
+                    q: "Tam giác vuông $ABC$ vuông tại $A$ có $AB = 3\\text{ cm}$ và $AC = x\\text{ cm}$. Biểu thức tính độ dài cạnh huyền $BC$ theo $x$ là:",
+                    opts: ["$\\sqrt{x^2 + 9}$", "$\\sqrt{x^2 + 3}$", "$x + 3$", "$\\sqrt{x + 9}$"],
+                    ans: 0,
+                    exp: "Áp dụng định lí Pythagore trong tam giác vuông $ABC$, ta có $BC^2 = AB^2 + AC^2 = 3^2 + x^2 = x^2 + 9$, nên $BC = \\sqrt{x^2 + 9}$."
+                }
+            ],
+            c3: [
+                {
+                    cat: "Dạng 3: Hằng đẳng thức & Vận dụng",
+                    q: "Rút gọn biểu thức $\\sqrt{(2 - \\sqrt{5})^2}$ ta được:",
+                    opts: ["$\\sqrt{5} - 2$", "$2 - \\sqrt{5}$", "$2 + \\sqrt{5}$", "$-2 - \\sqrt{5}$"],
+                    ans: 0,
+                    exp: "Ta có $\\sqrt{(2 - \\sqrt{5})^2} = |2 - \\sqrt{5}|$. Vì $2 = \\sqrt{4} < \\sqrt{5}$ nên $2 - \\sqrt{5} < 0$, do đó $|2 - \\sqrt{5}| = \\sqrt{5} - 2$."
+                },
+                {
+                    cat: "Dạng 3: Hằng đẳng thức & Vận dụng",
+                    q: "Rút gọn biểu thức $1 - \\sqrt{2} + \\sqrt{(1 + \\sqrt{2})^2}$ ta được:",
+                    opts: ["$2$", "$2\\sqrt{2}$", "$0$", "$2 - 2\\sqrt{2}$"],
+                    ans: 0,
+                    exp: "Vì $1 + \\sqrt{2} > 0$ nên $\\sqrt{(1 + \\sqrt{2})^2} = |1 + \\sqrt{2}| = 1 + \\sqrt{2}$. Do đó $1 - \\sqrt{2} + (1 + \\sqrt{2}) = 2$."
+                },
+                {
+                    cat: "Dạng 3: Hằng đẳng thức & Vận dụng",
+                    q: "Rút gọn biểu thức $3\\sqrt{x^2} - x + 1$ với $x < 0$ ta được:",
+                    opts: ["$-4x + 1$", "$2x + 1$", "$4x + 1$", "$-2x + 1$"],
+                    ans: 0,
+                    exp: "Ta có $3\\sqrt{x^2} - x + 1 = 3|x| - x + 1$. Vì $x < 0$ nên $|x| = -x$, suy ra $3(-x) - x + 1 = -4x + 1$."
+                },
+                {
+                    cat: "Dạng 3: Hằng đẳng thức & Vận dụng",
+                    q: "Rút gọn biểu thức $\\sqrt{x^2 - 4x + 4}$ với $x < 2$ ta được:",
+                    opts: ["$2 - x$", "$x - 2$", "$x + 2$", "$-x - 2$"],
+                    ans: 0,
+                    exp: "Ta có $\\sqrt{x^2 - 4x + 4} = \\sqrt{(x - 2)^2} = |x - 2|$. Vì $x < 2$ nên $x - 2 < 0$, do đó $|x - 2| = 2 - x$."
+                },
+                {
+                    cat: "Dạng 3: Hằng đẳng thức & Vận dụng",
+                    q: "Rút gọn biểu thức $x\\sqrt{x^6}$ với $x < 0$ ta được:",
+                    opts: ["$-x^4$", "$x^4$", "$-x^3$", "$x^3$"],
+                    ans: 0,
+                    exp: "Ta có $x\\sqrt{x^6} = x\\sqrt{(x^3)^2} = x|x^3|$. Vì $x < 0$ nên $x^3 < 0$, suy ra $|x^3| = -x^3$. Vậy $x\\sqrt{x^6} = -x^4$."
+                },
+                {
+                    cat: "Dạng 3: Hằng đẳng thức & Vận dụng",
+                    q: "Giá trị của biểu thức $A = \\sqrt{(1 + 2\\sqrt{2})^2} - \\sqrt{(1 - 2\\sqrt{2})^2}$ là:",
+                    opts: ["$2$", "$4\\sqrt{2}$", "$-2$", "$0$"],
+                    ans: 0,
+                    exp: "Ta có $A = |1 + 2\\sqrt{2}| - |1 - 2\\sqrt{2}|$. Vì $1 + 2\\sqrt{2} > 0$ và $1 - 2\\sqrt{2} < 0$ nên $A = (1 + 2\\sqrt{2}) - (2\\sqrt{2} - 1) = 2$."
+                },
+                {
+                    cat: "Dạng 3: Hằng đẳng thức & Vận dụng",
+                    q: "Một vật rơi tự do theo công thức $S = 4,9t^2$ ($S$ tính bằng mét, $t$ tính bằng giây). Thời gian để vật chạm đất khi thả rơi từ độ cao $122,5\\text{ m}$ là:",
+                    opts: ["$5\\text{ giây}$", "$25\\text{ giây}$", "$4,9\\text{ giây}$", "$10\\text{ giây}$"],
+                    ans: 0,
+                    exp: "Từ $S = 4,9t^2$ ta có $t = \\sqrt{\\dfrac{S}{4,9}}$. Thay $S = 122,5$ ta được $t = \\sqrt{\\dfrac{122,5}{4,9}} = \\sqrt{25} = 5\\text{ (giây)}$."
+                }
+            ]
+        };
+
+        let quizState = {
+            questions: [],
+            userAnswers: [],
+            currentIndex: 0,
+            timerInterval: null,
+            secondsElapsed: 0,
+            category: 'all',
+            count: 5
+        };
+
+        function shuffleArray(arr) {
+            let a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function prepareQuestion(raw) {
+            let opts = raw.opts.map((text, idx) => ({ text, isCorrect: idx === raw.ans }));
+            opts = shuffleArray(opts);
+            return {
+                cat: raw.cat,
+                q: raw.q,
+                opts: opts.map(o => o.text),
+                ans: opts.findIndex(o => o.isCorrect),
+                exp: raw.exp
+            };
+        }
+
+        function initQuizFromForm() {
+            const cat = document.getElementById('select-category').value;
+            const cnt = parseInt(document.querySelector('input[name="question_count"]:checked').value);
+            startQuiz(cat, cnt);
+        }
+
+        function startQuiz(category, reqCount) {
+            document.getElementById('quiz-setup-card').classList.add('hidden');
+            document.getElementById('quiz-results-card').classList.add('hidden');
+            document.getElementById('quiz-arena').classList.remove('hidden');
+
+            let pool = category === 'all'
+                ? [...QUIZ_BANK.c1, ...QUIZ_BANK.c2, ...QUIZ_BANK.c3]
+                : [...(QUIZ_BANK[category] || [])];
+            pool = shuffleArray(pool);
+            const actualCount = Math.min(reqCount, pool.length);
+
+            quizState.questions = pool.slice(0, actualCount).map(prepareQuestion);
+            quizState.userAnswers = new Array(actualCount).fill(null);
+            quizState.currentIndex = 0;
+            quizState.secondsElapsed = 0;
+            quizState.category = category;
+            quizState.count = actualCount;
+
+            document.getElementById('quiz-timer').innerText = '00:00';
+            if (quizState.timerInterval) clearInterval(quizState.timerInterval);
+            quizState.timerInterval = setInterval(() => {
+                quizState.secondsElapsed++;
+                const m = String(Math.floor(quizState.secondsElapsed / 60)).padStart(2, '0');
+                const s = String(quizState.secondsElapsed % 60).padStart(2, '0');
+                document.getElementById('quiz-timer').innerText = `${m}:${s}`;
+            }, 1000);
+
+            renderQuestionNavGrid();
+            renderActiveQuestion();
+        }
+
+        function renderQuestionNavGrid() {
+            const grid = document.getElementById('question-nav-grid');
+            grid.innerHTML = '';
+            quizState.questions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => { quizState.currentIndex = idx; renderQuestionNavGrid(); renderActiveQuestion(); };
+                btn.className = `w-9 h-9 text-xs font-bold rounded-lg transition border flex items-center justify-center ${
+                    idx === quizState.currentIndex
+                        ? 'bg-brand-600 text-white border-brand-600 shadow ring-2 ring-brand-300'
+                        : (quizState.userAnswers[idx] !== null
+                            ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+                            : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100')
+                }`;
+                btn.innerText = idx + 1;
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderActiveQuestion() {
+            const q = quizState.questions[quizState.currentIndex];
+            document.getElementById('current-question-num').innerText = quizState.currentIndex + 1;
+            document.getElementById('total-questions-num').innerText = quizState.questions.length;
+            document.getElementById('question-category-badge').innerText = q.cat;
+            document.getElementById('question-index-label').innerText = `CÂU ${quizState.currentIndex + 1}`;
+            document.getElementById('question-text').innerHTML = q.q;
+
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+            const prefixes = ['A', 'B', 'C', 'D'];
+            q.opts.forEach((optText, optIdx) => {
+                const isSelected = quizState.userAnswers[quizState.currentIndex] === optIdx;
+                const btn = document.createElement('button');
+                btn.onclick = () => {
+                    quizState.userAnswers[quizState.currentIndex] = optIdx;
+                    renderQuestionNavGrid();
+                    renderActiveQuestion();
+                };
+                btn.className = `p-4 rounded-xl border text-left transition flex items-center space-x-3 ${
+                    isSelected
+                        ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/30 text-brand-900 dark:text-brand-100 font-semibold ring-2 ring-brand-500/20'
+                        : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 hover:bg-slate-100 dark:hover:bg-slate-700/50 text-slate-800 dark:text-slate-200'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg ${isSelected ? 'bg-brand-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'} flex items-center justify-center font-bold text-sm shrink-0">${prefixes[optIdx]}</span>
+                    <span class="text-sm leading-snug">${optText}</span>
+                `;
+                optContainer.appendChild(btn);
+            });
+
+            document.getElementById('btn-prev-q').disabled = quizState.currentIndex === 0;
+            const nextBtn = document.getElementById('btn-next-q');
+            if (quizState.currentIndex === quizState.questions.length - 1) {
+                nextBtn.innerHTML = 'Nộp bài <i class="fa-solid fa-paper-plane ml-1"></i>';
+                nextBtn.onclick = confirmSubmitQuiz;
+            } else {
+                nextBtn.innerHTML = 'Câu tiếp <i class="fa-solid fa-chevron-right ml-1"></i>';
+                nextBtn.onclick = () => navigateQuestion(1);
+            }
+
+            typeset(document.getElementById('quiz-arena'));
+        }
+
+        function navigateQuestion(step) {
+            const nextIdx = quizState.currentIndex + step;
+            if (nextIdx >= 0 && nextIdx < quizState.questions.length) {
+                quizState.currentIndex = nextIdx;
+                renderQuestionNavGrid();
+                renderActiveQuestion();
+            }
+        }
+
+        function confirmSubmitQuiz() {
+            const unanswered = quizState.userAnswers.filter(a => a === null).length;
+            const msg = unanswered > 0
+                ? `Bạn còn ${unanswered} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`
+                : 'Bạn đã hoàn thành tất cả các câu hỏi. Bạn có chắc chắn muốn nộp bài ngay bây giờ?';
+            showModal('Xác Nhận Nộp Bài', msg, [
+                { text: 'Làm Tiếp', class: 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white' },
+                { text: 'Nộp Bài Ngay', class: 'bg-emerald-600 text-white', onClick: submitQuiz }
+            ]);
+        }
+
+        function submitQuiz() {
+            clearInterval(quizState.timerInterval);
+            let correctCount = 0;
+            quizState.questions.forEach((q, idx) => {
+                if (quizState.userAnswers[idx] === q.ans) correctCount++;
+            });
+
+            const total = quizState.questions.length;
+            const score = Math.round((correctCount / total) * 100) / 10;
+            const accuracy = Math.round((correctCount / total) * 100);
+            const m = String(Math.floor(quizState.secondsElapsed / 60)).padStart(2, '0');
+            const s = String(quizState.secondsElapsed % 60).padStart(2, '0');
+            const timeStr = `${m}:${s}`;
+
+            document.getElementById('res-score').innerText = score.toFixed(1);
+            document.getElementById('res-correct-count').innerText = `${correctCount} / ${total}`;
+            document.getElementById('res-wrong-count').innerText = total - correctCount;
+            document.getElementById('res-time-taken').innerText = timeStr;
+            document.getElementById('res-accuracy').innerText = `${accuracy}%`;
+
+            let statusText = 'Cần Cố Gắng Thêm!';
+            if (score >= 9.0) statusText = 'Xuất Sắc! Rất Giỏi!';
+            else if (score >= 7.0) statusText = 'Thành Tích Tốt!';
+            else if (score >= 5.0) statusText = 'Đạt Yêu Cầu!';
+            document.getElementById('res-status-text').innerText = statusText;
+
+            // Detailed Solutions
+            const container = document.getElementById('solutions-list-container');
+            container.innerHTML = '';
+            const prefixes = ['A', 'B', 'C', 'D'];
+            quizState.questions.forEach((q, idx) => {
+                const userChoice = quizState.userAnswers[idx];
+                const isCorrect = userChoice === q.ans;
+                const card = document.createElement('div');
+                card.className = `p-5 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/30 dark:bg-emerald-950/20' : 'border-rose-200 bg-rose-50/30 dark:bg-rose-950/20'} space-y-3`;
+
+                const userAnsText = userChoice !== null ? `${prefixes[userChoice]}. ${q.opts[userChoice]}` : '<span class="text-slate-400">Chưa chọn đáp án</span>';
+                const correctAnsText = `${prefixes[q.ans]}. ${q.opts[q.ans]}`;
+
+                card.innerHTML = `
+                    <div class="flex items-center space-x-2 border-b border-slate-200 dark:border-slate-700 pb-2">
+                        <span class="px-2.5 py-0.5 rounded-md ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'} text-xs font-bold">Câu ${idx + 1}: ${isCorrect ? 'ĐÚNG' : 'SAI'}</span>
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${q.cat}</span>
+                    </div>
+                    <div class="text-base font-medium text-slate-900 dark:text-white">${q.q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <span class="text-xs font-bold text-slate-500 block mb-1">Lựa chọn của bạn:</span>
+                            <div class="font-semibold ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${userAnsText}</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <span class="text-xs font-bold text-slate-500 block mb-1">Đáp án chính xác:</span>
+                            <div class="font-semibold text-emerald-600 dark:text-emerald-400">${correctAnsText}</div>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300">
+                        <strong class="text-brand-600 dark:text-brand-400"><i class="fa-solid fa-lightbulb mr-1"></i>Lời giải chi tiết:</strong>
+                        <div class="mt-1 leading-relaxed">${q.exp}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            saveQuizResult({
+                date: new Date().toLocaleString('vi-VN'),
+                category: quizState.category,
+                score: score.toFixed(1),
+                correct: `${correctCount}/${total}`,
+                time: timeStr
+            });
+
+            document.getElementById('quiz-arena').classList.add('hidden');
+            document.getElementById('quiz-results-card').classList.remove('hidden');
+            typeset(container);
+        }
+
+        function restartQuiz() { startQuiz(quizState.category, quizState.count); }
+
+        function backToQuizConfig() {
+            if (quizState.timerInterval) clearInterval(quizState.timerInterval);
+            document.getElementById('quiz-arena').classList.add('hidden');
+            document.getElementById('quiz-results-card').classList.add('hidden');
+            document.getElementById('quiz-setup-card').classList.remove('hidden');
+            renderHistoryTable();
+        }
+
+        function quitQuiz() {
+            showModal('Hủy Bài Làm', 'Bạn có chắc chắn muốn dừng bài làm? Tiến trình hiện tại sẽ không được lưu.', [
+                { text: 'Tiếp Tục', class: 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white' },
+                { text: 'Đồng Ý Hủy', class: 'bg-rose-600 text-white', onClick: backToQuizConfig }
+            ]);
+        }
+
+        // LocalStorage History
+        const HISTORY_KEY = 'bai7_can_bac_hai_sim_history';
+
+        function saveQuizResult(rec) {
+            let list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+            list.unshift(rec);
+            if (list.length > 15) list.pop();
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+        }
+
+        function renderHistoryTable() {
+            const container = document.getElementById('history-table-container');
+            const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Chưa có lịch sử làm bài.</p>`;
+                return;
+            }
+            const names = {
+                all: 'Tổng hợp tất cả các Dạng',
+                c1: 'Dạng 1: Căn bậc hai & Tính chất',
+                c2: 'Dạng 2: Căn thức bậc hai & ĐKXĐ',
+                c3: 'Dạng 3: Hằng đẳng thức & Vận dụng'
+            };
+            let html = `<table class="w-full text-xs text-left text-slate-600 dark:text-slate-300">
+                <thead class="uppercase bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                    <tr><th class="px-3 py-2 rounded-l-lg">Thời gian</th><th class="px-3 py-2">Dạng Toán</th><th class="px-3 py-2">Đúng</th><th class="px-3 py-2">TG</th><th class="px-3 py-2 rounded-r-lg">Điểm</th></tr>
+                </thead><tbody class="divide-y divide-slate-200 dark:divide-slate-700">`;
+            list.forEach(item => {
+                html += `<tr>
+                    <td class="px-3 py-2 font-medium text-slate-900 dark:text-white">${item.date}</td>
+                    <td class="px-3 py-2">${names[item.category] || item.category}</td>
+                    <td class="px-3 py-2 font-semibold text-emerald-600">${item.correct}</td>
+                    <td class="px-3 py-2">${item.time}</td>
+                    <td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 font-bold">${item.score}</span></td>
+                </tr>`;
+            });
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        }
+
+        function clearQuizHistory() {
+            showModal('Xóa Lịch Sử', 'Bạn có chắc chắn muốn xóa toàn bộ lịch sử làm bài?', [
+                { text: 'Hủy', class: 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white' },
+                { text: 'Xóa Hết', class: 'bg-rose-600 text-white', onClick: () => {
+                    localStorage.removeItem(HISTORY_KEY);
+                    renderHistoryTable();
+                }}
+            ]);
+        }
+
+        // Custom Modal
+        function showModal(title, message, buttons) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            const actions = document.getElementById('modal-actions');
+            actions.innerHTML = '';
+            buttons.forEach(b => {
+                const el = document.createElement('button');
+                el.className = `px-4 py-2 rounded-lg text-sm font-bold transition ${b.class}`;
+                el.innerText = b.text;
+                el.onclick = () => {
+                    document.getElementById('custom-modal').classList.add('hidden');
+                    if (b.onClick) b.onClick();
+                };
+                actions.appendChild(el);
+            });
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        /* ==========================================================================
+           INITIALIZATION ON WINDOW LOAD
+           ========================================================================== */
+        window.addEventListener('resize', resizeDropCanvas);
+
+        window.onload = function() {
+            resizeDropCanvas();
+            updateDropMathFeedback();
+            updateSqrtExplore(49);
+            renderCalcExpr();
+            calcEvaluate(true);
+            updateIdNum(-3);
+            updateIdExpr(3);
+            updateTriangleSim(4);
+            selectDomainExpr(0);
+            renderHistoryTable();
+            typeset();
+        };
+    </script>
+</body>
+</html>
