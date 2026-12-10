@@ -145,6 +145,10 @@ header p {
     background: linear-gradient(90deg, #4f46e5, #818cf8);
 }
 
+.card-violet::before {
+    background: linear-gradient(90deg, #7c3aed, #c084fc);
+}
+
 /* BIỂU TƯỢNG HỌC LIỆU */
 
 .icon-box {
@@ -188,10 +192,22 @@ header p {
     font-weight: 700;
 }
 
+.icon-violet {
+    background: #f3e8ff;
+    color: #7c3aed;
+}
+
 .icon-indigo svg {
     display: block;
     width: 42px;
     height: 42px;
+    flex-shrink: 0;
+}
+
+.icon-violet svg {
+    display: block;
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
 }
 
@@ -244,6 +260,11 @@ header p {
     color: #4338ca;
 }
 
+.tag-violet {
+    background: #f3e8ff;
+    color: #6d28d9;
+}
+
 /* TIÊU ĐỀ VÀ NỘI DUNG HỌC LIỆU */
 
 .card h3 {
@@ -279,6 +300,10 @@ header p {
 
 .card-indigo h3 {
     color: #4338ca;
+}
+
+.card-violet h3 {
+    color: #6d28d9;
 }
 
 .card p {
@@ -349,6 +374,12 @@ header p {
     border: 1px solid #c7d2fe;
 }
 
+.btn-violet {
+    color: #6d28d9;
+    background: #f5edff;
+    border: 1px solid #ddc5fc;
+}
+
 .btn-blue:hover {
     background: #e1f0fb;
 }
@@ -378,6 +409,11 @@ header p {
 .btn-indigo:hover {
     background: #e0e7ff;
     box-shadow: 0 4px 10px rgba(79,70,229,.12);
+}
+
+.btn-violet:hover {
+    background: #ede0ff;
+    box-shadow: 0 4px 10px rgba(124,58,237,.12);
 }
 
 /* GHI CHÚ SỬ DỤNG */
@@ -491,6 +527,7 @@ footer {
 }
 
 @media (max-width: 700px) {
+
     header {
         padding: 38px 15px;
     }
@@ -553,20 +590,27 @@ footer {
 <body>
 
 <header>
+
     <h1>KHO HỌC LIỆU SỐ</h1>
+
     <h2>TOÁN – KHOA HỌC TỰ NHIÊN THCS</h2>
+
     <p>Học liệu hỗ trợ dạy học, luyện tập và tự học</p>
+
 </header>
 
 <main class="container">
 
     <section class="intro">
+
         <h2>Học liệu tương tác</h2>
+
         <p>
             Các học liệu được thiết kế nhằm hỗ trợ tổ chức hoạt động học,
             hình thành kiến thức, luyện tập, củng cố và vận dụng;
             góp phần phát triển năng lực và khả năng tự học của học sinh.
         </p>
+
     </section>
 
     <section class="grid">
@@ -730,7 +774,7 @@ footer {
 
         </article>
 
-        <!-- HỌC LIỆU 7: CĂN BẬC HAI VÀ CĂN THỨC BẬC HAI -->
+        <!-- HỌC LIỆU 7 -->
 
         <article class="card card-indigo">
 
@@ -779,6 +823,71 @@ footer {
 
             <a class="btn btn-indigo"
                href="Bai7Canbachai.Canthucbachai.html">
+                Khám phá học liệu&nbsp; →
+            </a>
+
+        </article>
+
+        <!-- HỌC LIỆU 8: BÀI 9 -->
+
+        <article class="card card-violet">
+
+            <div class="icon-box icon-violet"
+                 role="img"
+                 aria-label="Căn bậc hai của 2x">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="44"
+                     height="44"
+                     viewBox="0 0 52 52"
+                     aria-hidden="true"
+                     focusable="false">
+
+                    <!-- Dấu căn đầy đủ nét móc và nét ngang -->
+
+                    <path d="M4 27 L10 24 L17 42 L25 10 H48"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                    <!-- Biểu thức 2x dưới dấu căn -->
+
+                    <path d="M28 23 C28 17 37 17 37 23
+                             C37 27 29 30 28 35 H37
+                             M41 24 L48 35 M48 24 L41 35"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                </svg>
+
+            </div>
+
+            <span class="tag tag-violet">
+                Toán 9 · Tự học và ôn thi vào 10
+            </span>
+
+            <h3>
+                Bài 9. Biến đổi đơn giản và rút gọn
+                biểu thức chứa căn thức bậc hai
+            </h3>
+
+            <p>
+                Học liệu tương tác giúp học sinh khám phá
+                và kiểm chứng các quy tắc biến đổi căn thức;
+                luyện tập theo từng dạng bài với gợi ý,
+                lời giải và chấm điểm tự động.
+                Gồm 30 câu luyện tập cơ bản và 10 câu
+                trắc nghiệm đúng – sai ôn thi vào lớp 10,
+                hỗ trợ phân tích lỗi sai và tự đánh giá.
+            </p>
+
+            <a class="btn btn-violet"
+               href="Bai9.Biendoivarutgonbieuthucchuaca.html">
                 Khám phá học liệu&nbsp; →
             </a>
 
