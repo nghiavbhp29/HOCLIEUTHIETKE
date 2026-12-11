@@ -23,7 +23,6 @@
                 ignoreHtmlClass: 'tex2jax_ignore',
                 processHtmlClass: 'tex2jax_process'
             },
-            svg: { fontCache: 'local' },
             startup: {
                 pageReady: () => {
                     return MathJax.startup.defaultPageReady();
@@ -31,7 +30,7 @@
             }
         };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <script>
         tailwind.config = {
@@ -95,9 +94,9 @@
         .calc-key:active {
             transform: scale(0.94);
         }
-        /* MathJax SVG: giữ trọn nét móc và thanh ngang của dấu căn. */
-        mjx-container[jax="SVG"] { line-height: normal; }
-        mjx-container[jax="SVG"] > svg { overflow: visible; }
+        /* MathJax CHTML: giữ công thức inline thẳng hàng tự nhiên, không ngắt dòng vụn. */
+        mjx-container { display: inline-block !important; line-height: normal !important; vertical-align: middle; }
+        mjx-container[display="true"] { display: block !important; margin: 0.6em 0 !important; }
         .radical-logo { width: 28px; height: 28px; flex-shrink: 0; overflow: visible; }
         .radical-key { width: 40px; height: 30px; flex-shrink: 0; overflow: visible; }
         .hero-formula { font-size: clamp(1.35rem, 6vw, 2.25rem); line-height: 1.65; padding: .2em; max-width: 100%; overflow-x: auto; }
@@ -713,14 +712,14 @@
                         <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
                             <div class="text-sm font-semibold text-slate-900 dark:text-white">
                                 <span class="text-brand-600 dark:text-brand-400 font-bold">Ví dụ 6:</span> Rút gọn các biểu thức sau:<br>
-                                a) $(\sqrt{1-x})^2$ với $x < 0$.<br>
+                                a) $\sqrt{(1 - x)^2}$ với $x < 0$.<br>
                                 b) $\sqrt{1 - 2x + x^2}$ với $x > 2$.<br>
                                 c) $x\sqrt{x^6}$ với $x < 0$.
                             </div>
                             <button onclick="toggleSolution('t-sol-6', this)" class="no-print text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"><i class="fa-solid fa-eye mr-1"></i>Xem lời giải</button>
                             <div id="t-sol-6" class="solution-box hidden p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
-                                <p>a) Vì $x < 0$ nên $1 - x > 0$. Do đó $(\sqrt{1-x})^2 = 1 - x$.</p>
-                                <p>b) $\sqrt{1 - 2x + x^2} = \sqrt{(1-x)^2} = |1-x|$. Vì $x > 2$ nên $1 - x < 0$, do đó $|1-x| = -(1-x) = x - 1$.</p>
+                                <p>a) Áp dụng hằng đẳng thức $\sqrt{A^2} = |A|$, ta có $\sqrt{(1 - x)^2} = |1 - x|$. Vì $x < 0$ nên $1 - x > 0$, do đó $|1 - x| = 1 - x$. Vậy $\sqrt{(1 - x)^2} = 1 - x$ với $x < 0$.</p>
+                                <p>b) $\sqrt{1 - 2x + x^2} = \sqrt{(1 - x)^2} = |1 - x|$. Vì $x > 2$ nên $1 - x < 0$, do đó $|1 - x| = -(1 - x) = x - 1$.</p>
                                 <p>c) $x\sqrt{x^6} = x\sqrt{(x^3)^2} = x|x^3|$. Vì $x < 0$ nên $x^3 < 0$, suy ra $|x^3| = -x^3$. Vậy $x\sqrt{x^6} = x(-x^3) = -x^4$.</p>
                             </div>
                         </div>
